@@ -4,7 +4,6 @@ import { Sparkles, Star } from "lucide-react";
 import { PricingCard, SizePicker } from "@/components/pricing-card";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { WorkGallery } from "@/components/work-gallery";
-import { localBusinessJsonLd } from "@/lib/seo";
 import { ADDONS, AREAS, CERAMIC_POINTS, FAQS, GOOGLE_REVIEWS, HOURS_LINE, PACKAGES, POLICIES, REVIEWS, type SizeKey } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
@@ -27,12 +26,6 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: "https://rhinoridesllc.com/brand/logo-og.png" },
     ],
     links: [{ rel: "canonical", href: "https://rhinoridesllc.com/" }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify(localBusinessJsonLd),
-      },
-    ],
   }),
 });
 

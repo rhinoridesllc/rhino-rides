@@ -11,9 +11,11 @@ import { grokPwaPlugin } from "./scripts/grok-pwa-plugin.mjs";
 // @ts-expect-error JS plugin alongside the TS vite config
 import { legacyRedirectsPlugin } from "./scripts/legacy-redirects-plugin.mjs";
 // @ts-expect-error JS plugin alongside the TS vite config
+import { agentRoutesPlugin } from "./scripts/agent-routes-plugin.mjs";
+// @ts-expect-error JS plugin alongside the TS vite config
 import { appEnvPlugin } from "./scripts/app-env-plugin.mjs";
 import { isMigrationFile } from "./scripts/migration-plan.mjs";
-import { LEGACY_REDIRECT_PATHS, LEGACY_REDIRECT_TARGET } from "./scripts/legacy-redirects.mjs";
+import { LEGACY_REDIRECTS } from "./scripts/legacy-redirects.mjs";
 
 /** The files `src/lib/db.ts` globs — same directory, same non-recursive scope. */
 function hasGlobbedMigrations(root: string): boolean {
@@ -168,6 +170,7 @@ export default defineConfig(({ command, isPreview }) => ({
     appEnvPlugin(),
     // Before tanstackStart so old WordPress URLs 301 before the app.
     legacyRedirectsPlugin(),
+    agentRoutesPlugin(),
     // PWA head + ?install=1 tutorial page; runs before Start/Nitro.
     grokPwaPlugin(),
     tailwindcss(),
@@ -183,10 +186,10 @@ export default defineConfig(({ command, isPreview }) => ({
             // false, so removing this silently unwires /?install=1 on deploys.
             serverDir: "./server",
             routeRules: Object.fromEntries(
-              LEGACY_REDIRECT_PATHS.flatMap((path) =>
+              Object.entries(LEGACY_REDIRECTS).flatMap(([path, target]) =>
                 [path, `${path}/`].map((route) => [
                   route,
-                  { redirect: { to: LEGACY_REDIRECT_TARGET, status: 301 } },
+                  { redirect: { to: target, status: 301 } },
                 ]),
               ),
             ),

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "name": "Rhino Rides",
+  "version": "1.0.0",
+  "endpoint": "https://rhinoridesllc.com/mcp",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "rhino-rides",
+    "title": "Rhino Rides",
+    "version": "1.0.0"
+  },
+  "description": "Packages, prices, hours, and booking links for Rhino Rides mobile auto detailing.",
+  "documentationUrl": "https://rhinoridesllc.com/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://rhinoridesllc.com/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "get_business_info",
+      "description": "Phone, email, hours, and service area for Rhino Rides.",
+      "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+    },
+    {
+      "name": "list_packages",
+      "description": "List detailing packages and the price for a vehicle size.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "size": { "type": "string", "enum": ["small", "medium", "large", "xl"] } },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_booking_link",
+      "description": "Booking URL for a package id: recharge, reset, armor, cabin, or refresh.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "packageId": { "type": "string" } },
+        "required": ["packageId"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

@@ -99,6 +99,17 @@ export function SiteFooter() {
           <a href="#policies" className="mt-4 inline-flex text-sm font-semibold text-fg">
             Policies
           </a>
+          <nav aria-label="Company" className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+            <a href="/about" className="text-fg">
+              About
+            </a>
+            <a href="/contact" className="text-fg">
+              Contact
+            </a>
+            <a href="/terms" className="text-fg">
+              Terms
+            </a>
+          </nav>
         </div>
         <div>
           <p className="text-sm font-semibold tracking-wide uppercase">Find us</p>

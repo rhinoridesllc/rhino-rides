@@ -1,31 +1,34 @@
-/** Old WordPress URLs that should permanently land on the homepage. */
+/** Old WordPress URLs. /about, /contact, and /terms are real pages now. */
 export const LEGACY_REDIRECT_TARGET = "https://rhinoridesllc.com/";
 
-export const LEGACY_REDIRECT_PATHS = [
+const HOME = [
   "/hamptonroads",
   "/hamptonroads-ceramic",
   "/hamptonroads-services",
   "/hamptonroads-contactus",
   "/hamptonroadsextra",
   "/careers",
-  "/terms-and-conditions",
-  "/about",
-  "/about-us",
   "/services",
-  "/contact",
-  "/contact-us",
   "/gallery",
   "/blog",
   "/education",
   "/landing",
 ];
 
-const LEGACY = new Set(LEGACY_REDIRECT_PATHS);
+/** pathname -> absolute or site path */
+export const LEGACY_REDIRECTS = Object.fromEntries([
+  ...HOME.map((path) => [path, LEGACY_REDIRECT_TARGET]),
+  ["/about-us", "/about"],
+  ["/contact-us", "/contact"],
+  ["/terms-and-conditions", "/terms"],
+]);
 
-/** Pathname with or without a trailing slash. Returns the homepage, or "". */
+export const LEGACY_REDIRECT_PATHS = Object.keys(LEGACY_REDIRECTS);
+
+/** Pathname with or without a trailing slash. Returns a redirect target, or "". */
 /** @param {string} pathname */
 export function legacyRedirectTarget(pathname) {
   const path = String(pathname ?? "/");
   const bare = path.length > 1 ? path.replace(/\/+$/, "") : path;
-  return LEGACY.has(bare) ? LEGACY_REDIRECT_TARGET : "";
+  return LEGACY_REDIRECTS[bare] ?? "";
 }

@@ -1,34 +1,146 @@
-import { ADDRESS, EMAIL, GOOGLE_REVIEWS, PHONE_TEL, SOCIALS } from "@/lib/site";
+import { ADDRESS, EMAIL, FAQS, PACKAGES, SOCIALS } from "@/lib/site";
+
+const SITE = "https://rhinoridesllc.com";
+const ORG_ID = `${SITE}/#organization`;
+const BUSINESS_ID = `${SITE}/#business`;
+const WEBSITE_ID = `${SITE}/#website`;
+
+const sameAs = SOCIALS.map((link) => link.href);
+
+const address = {
+  "@type": "PostalAddress",
+  streetAddress: ADDRESS.street,
+  addressLocality: ADDRESS.city,
+  addressRegion: ADDRESS.region,
+  postalCode: ADDRESS.postal,
+  addressCountry: "US",
+};
+
+const contactPoint = {
+  "@type": "ContactPoint",
+  telephone: "+1-757-276-1298",
+  email: EMAIL,
+  contactType: "customer service",
+  availableLanguage: "English",
+  areaServed: "US",
+};
 
 export const localBusinessJsonLd = {
   "@context": "https://schema.org",
-  "@type": "AutoDetailing",
-  name: "Rhino Rides Mobile Auto Detailing and Ceramic Coating",
-  image: "https://rhinoridesllc.com/brand/logo-og.png",
-  url: "https://rhinoridesllc.com/",
-  telephone: PHONE_TEL.replace("tel:", ""),
-  email: EMAIL,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: ADDRESS.street,
-    addressLocality: ADDRESS.city,
-    addressRegion: ADDRESS.region,
-    postalCode: ADDRESS.postal,
-    addressCountry: "US",
-  },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Saturday", "Sunday"],
-    opens: "08:00",
-    closes: "20:00",
-  },
-  areaServed: [
-    "Chesapeake",
-    "Virginia Beach",
-    "Norfolk",
-    "Portsmouth",
-    "Hampton",
-    "Portions of North Carolina",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": ORG_ID,
+      name: "Rhino Rides LLC",
+      legalName: "Rhino Rides LLC",
+      url: `${SITE}/`,
+      logo: `${SITE}/brand/logo-og.png`,
+      image: `${SITE}/brand/logo-og.png`,
+      email: EMAIL,
+      telephone: "+1-757-276-1298",
+      address,
+      contactPoint,
+      sameAs,
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": BUSINESS_ID,
+      additionalType: "https://schema.org/AutomotiveBusiness",
+      name: "Rhino Rides Mobile Auto Detailing and Ceramic Coating",
+      description:
+        "Veteran-owned mobile auto detailing and ceramic coating in Chesapeake, Virginia. We come to homes and job sites across Hampton Roads.",
+      image: `${SITE}/brand/logo-og.png`,
+      url: `${SITE}/`,
+      telephone: "+1-757-276-1298",
+      email: EMAIL,
+      priceRange: "$$",
+      address,
+      contactPoint,
+      parentOrganization: { "@id": ORG_ID },
+      sameAs,
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          opens: "08:00",
+          closes: "20:00",
+          description: "Calls and messages",
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Saturday", "Sunday"],
+          opens: "08:00",
+          closes: "20:00",
+          description: "Detailing appointments",
+        },
+      ],
+      areaServed: [
+        { "@type": "City", name: "Chesapeake" },
+        { "@type": "City", name: "Virginia Beach" },
+        { "@type": "City", name: "Norfolk" },
+        { "@type": "City", name: "Portsmouth" },
+        { "@type": "City", name: "Hampton" },
+        { "@type": "AdministrativeArea", name: "North Carolina" },
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Detailing packages",
+        itemListElement: PACKAGES.map((pkg) => ({
+          "@type": "Offer",
+          name: pkg.name,
+          description: pkg.blurb,
+          url: pkg.bookUrl,
+          priceCurrency: "USD",
+          price: String(pkg.prices.small),
+          availability: "https://schema.org/InStock",
+        })),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": WEBSITE_ID,
+      url: `${SITE}/`,
+      name: "Rhino Rides",
+      description: "Mobile auto detailing and ceramic coating in Chesapeake, VA.",
+      publisher: { "@id": ORG_ID },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${SITE}/#webpage`,
+      url: `${SITE}/`,
+      name: "Mobile Auto Detailing & Ceramic Coating in Chesapeake, VA",
+      description:
+        "Rhino Rides Mobile Auto Detailing and Ceramic Coating in Chesapeake, VA. Calls every day, 8 am-8 pm. Detailing Saturday & Sunday, 8 am-8 pm.",
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": BUSINESS_ID },
+      primaryImageOfPage: `${SITE}/media/cybertruck.jpg`,
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE}/#faq`,
+      url: `${SITE}/#faq`,
+      isPartOf: { "@id": WEBSITE_ID },
+      mainEntity: FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
+    {
+      "@type": "ContactPage",
+      "@id": `${SITE}/contact#webpage`,
+      url: `${SITE}/contact`,
+      name: "Contact Rhino Rides",
+      about: { "@id": BUSINESS_ID },
+    },
+    {
+      "@type": "AboutPage",
+      "@id": `${SITE}/about#webpage`,
+      url: `${SITE}/about`,
+      name: "About Rhino Rides",
+      about: { "@id": BUSINESS_ID },
+    },
   ],
-  sameAs: [GOOGLE_REVIEWS, ...SOCIALS.filter((link) => link.label !== "Google").map((link) => link.href)],
 };

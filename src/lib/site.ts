@@ -107,7 +107,7 @@ export const FAQS = [
   },
   {
     q: "What does it cost?",
-    a: "Armor Shine and Cabin Comfort start at $170. Rhino Reset, the full interior and exterior, starts at $290. Rhino Recharge ceramic coating starts at $790. The price on each card updates when you change the size.",
+    a: "Armor Shine and Cabin Comfort start at $170. Rhino Reset, the full interior and exterior, starts at $290. Rhino Recharge ceramic coating starts at $790. The price on each card updates when you change the size. Rhino Refresh, interior and exterior maintenance, starts at $175.",
   },
   {
     q: "We live near the water. What actually helps?",
@@ -276,6 +276,33 @@ export const PACKAGES: Package[] = [
     note: "Pet hair and sand may incur an additional charge.",
     bookUrl:
       "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5442779/new",
+  },
+  {
+    id: "refresh",
+    name: "Rhino Refresh",
+    subtitle: "Interior & Exterior Maintenance",
+    ribbon: "Maintenance Detail · Every 60–90 Days",
+    image: "/media/rhino-refresh.jpg",
+    prices: { small: 175, medium: 210, large: 240, xl: 275 },
+    blurb:
+      "Our interior and exterior maintenance detail for vehicles that are already in good shape. Recommended every 60–90 days to keep your vehicle fresh between full details.",
+    items: [
+      "Clean door jambs, gas access & trunk lid",
+      "Tire and rim cleaning",
+      "Foam pre-soak hand wash",
+      "Hand drying",
+      "Exterior trim cleaned and dressed",
+      "Polymer sealant or silica top-up for ceramic-coated vehicles",
+      "Clean, condition, and dress all hard surfaces and crevices",
+      "Clean, condition, and dress leather seats",
+      "Vent cleaning",
+      "Vacuum and light agitation of carpets and seats",
+      "Steam cleaning of hard surfaces",
+      "Streak-free windows and mirrors",
+    ],
+    note: "Requires a Rhino Reset, Rhino Recharge, or Rhino Refresh within the last 90 days. Pet hair and sand may incur additional charge.",
+    bookUrl:
+      "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5443180/new",
   },
 ];
 

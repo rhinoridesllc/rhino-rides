@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Mobile Car Detailing in Hampton Roads | Rhino Rides",
+      "hasCanvas": false,
+      "bodyTextLen": 6975,
+      "bodyTextHash": "d36ea15a12022fa95bf1409a6453aa2d731805c4981ac070b68946640759fa30",
+      "bodyTextPrefix": "Packages Ceramic Reviews Service areas Questions 757.276.1293 BO",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Mobile Car Detailing in Hampton Roads | Rhino Rides",
+      "hasCanvas": false,
+      "bodyTextLen": 6904,
+      "bodyTextHash": "860d684b1583d3677eb82b7263245794f5b4896a262fd99ae488b7d34836563b",
+      "bodyTextPrefix": "VETERAN OWNED · HAMPTON ROADS MOBILE CAR DETAILING IN HAMPTON RO",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

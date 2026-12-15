@@ -187,34 +187,6 @@ export type Package = {
 
 export const PACKAGES: Package[] = [
   {
-    id: "recharge",
-    name: "Rhino Recharge",
-    subtitle: "Exterior Ceramic Coating",
-    image: "/media/rhino-recharge.jpg",
-    photo: "/media/ceramic.jpg",
-    prices: { small: 790, medium: 890, large: 1040, xl: 1190 },
-    blurb: "For a car that sits outside in salt air and summer sun. A real ceramic coating, not a spray wax from a tunnel wash.",
-    items: [
-      "Gentle hand wash with grit-guard",
-      "Hand drying with microfiber towels",
-      "Iron decontamination and fallout removal",
-      "Claybar",
-      "One-step paint polish",
-      "3-year ceramic coating (7-year upgrade available)",
-      "Clean, condition, and dress tires and rims",
-      "Streak-free window and mirror clean",
-    ],
-    benefits: [
-      "Long-lasting hydrophobic protection",
-      "UV and weather resistance",
-      "Easier cleaning",
-      "Enhanced gloss and depth",
-      "Repels dirt and contaminants",
-    ],
-    bookUrl:
-      "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5442767/new",
-  },
-  {
     id: "reset",
     name: "Rhino Reset",
     subtitle: "Complete Interior & Exterior",
@@ -303,6 +275,34 @@ export const PACKAGES: Package[] = [
     note: "Requires a Rhino Reset, Rhino Recharge, or Rhino Refresh within the last 90 days. Pet hair and sand may incur additional charge.",
     bookUrl:
       "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5443180/new",
+  },
+  {
+    id: "recharge",
+    name: "Rhino Recharge",
+    subtitle: "Exterior Ceramic Coating",
+    image: "/media/rhino-recharge.jpg",
+    photo: "/media/ceramic.jpg",
+    prices: { small: 790, medium: 890, large: 1040, xl: 1190 },
+    blurb: "For a car that sits outside in salt air and summer sun. A real ceramic coating, not a spray wax from a tunnel wash.",
+    items: [
+      "Gentle hand wash with grit-guard",
+      "Hand drying with microfiber towels",
+      "Iron decontamination and fallout removal",
+      "Claybar",
+      "One-step paint polish",
+      "3-year ceramic coating (7-year upgrade available)",
+      "Clean, condition, and dress tires and rims",
+      "Streak-free window and mirror clean",
+    ],
+    benefits: [
+      "Long-lasting hydrophobic protection",
+      "UV and weather resistance",
+      "Easier cleaning",
+      "Enhanced gloss and depth",
+      "Repels dirt and contaminants",
+    ],
+    bookUrl:
+      "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5442767/new",
   },
 ];
 

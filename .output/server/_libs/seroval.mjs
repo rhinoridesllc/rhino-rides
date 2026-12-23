@@ -1,6 +1,6 @@
 import { $ as SerovalUnsupportedNodeError, B as SYM_IS_CONCAT_SPREADABLE, C as CONSTANT_VAL, G as SerovalDeserializationError, H as SYM_TO_STRING_TAG, J as SerovalMissingPluginError, K as SerovalMalformedNodeError, L as SYMBOL_REF, O as PROMISE_CONSTRUCTOR, U as SerovalConflictedNodeIdError, V as SYM_ITERATOR, W as SerovalDepthLimitError, X as SerovalPluginValidationError, _t as streamToAsyncIterable, ft as isSequence, ht as sequenceToIterator, it as createSequence, lt as getReference, mt as resolvePlugins, nt as TEMPORAL_TYPE_NAME, pt as isStream, q as SerovalMissingInstanceError, st as deserializeString, tt as Stream, w as ERROR_CONSTRUCTOR, z as SYM_ASYNC_ITERATOR } from "./@tanstack/react-router+[...].mjs";
 import { l as decodeArrayBuffer, u as getTypedArrayConstructor } from "./@tanstack/router-core+[...].mjs";
-// node_modules/seroval/dist/read-46rAKdts.js
+// node_modules/seroval/dist/read-C4xU9VWO.js
 function isValidKey(key) {
 	switch (key) {
 		case "constructor":
@@ -21,6 +21,34 @@ function isValidSymbol(symbol) {
 		case SYM_ITERATOR: return true;
 		default: return false;
 	}
+}
+function isThenable(value) {
+	return !!value && (typeof value === "object" || typeof value === "function") && "then" in value && typeof value.then === "function";
+}
+function isNativePromise(value) {
+	return value instanceof Promise && Object.getPrototypeOf(value) === Promise.prototype && !Object.hasOwn(value, "then");
+}
+function isForeignThenable(value) {
+	return isThenable(value) && !isNativePromise(value);
+}
+function isThenMethod(key, value) {
+	return key === "then" && typeof value === "function";
+}
+/**
+* Ids that a reader accepts beyond the ids declared so far. A serializer hands
+* out ids in order, but a node can arrive after nodes with later ids, such as
+* a value that a promise or a stream sends later.
+*/
+var ID_RANGE_FLOOR = 2 ** 20;
+/**
+* Tells whether an id from the input is close enough to the count of ids
+* already declared. The readers key their tables by id, and the engine hashes
+* small integers without a seed, so input that picks ids freely can put them
+* all in one bucket. Keeping ids below a bound that grows with the table keeps
+* the number of ids that can share a bucket small.
+*/
+function isIdInRange(id, declared) {
+	return id < ID_RANGE_FLOOR + 4 * declared;
 }
 var DEFAULT_MAX_BASE64_LENGTH = 1e6;
 var MAX_BIGINT_LENGTH = 1e4;
@@ -49,13 +77,38 @@ function createBaseDeserializerContext(options) {
 		depthLimit: options.depthLimit || DEFAULT_DEPTH_LIMIT,
 		maxBase64Length,
 		regexpPropertyEscapes: MAX_REGEXP_PROPERTY_ESCAPES,
-		settlements: []
+		settlements: [],
+		declaredIds: refs.size
 	};
+}
+/**
+* Keeps the marked ids sorted and searches them. They come from the input,
+* so they are not hashed: see `isIdInRange`.
+*/
+function createMarkedIds(source) {
+	const ids = [];
+	for (const id of source) ids.push(id);
+	ids.sort(compareNumbers);
+	return { has(id) {
+		let low = 0;
+		let high = ids.length - 1;
+		while (low <= high) {
+			const middle = low + high >>> 1;
+			const value = ids[middle];
+			if (value === id) return true;
+			if (value < id) low = middle + 1;
+			else high = middle - 1;
+		}
+		return false;
+	} };
+}
+function compareNumbers(a, b) {
+	return a - b;
 }
 function createVanillaDeserializerContext(options) {
 	return {
 		base: createBaseDeserializerContext(options),
-		marked: new Set(options.markedRefs)
+		marked: createMarkedIds(options.markedRefs)
 	};
 }
 function guardIndexedValue(ctx, id) {
@@ -64,10 +117,9 @@ function guardIndexedValue(ctx, id) {
 		i: id
 	};
 	if (id < 0 || !Number.isInteger(id)) throw new SerovalMalformedNodeError(node);
+	if (!isIdInRange(id, ctx.declaredIds)) throw new SerovalMalformedNodeError(node);
 	if (ctx.refs.has(id)) throw new SerovalConflictedNodeIdError(node);
-}
-function isThennable(value) {
-	return !!value && (typeof value === "object" || typeof value === "function") && "then" in value && typeof value.then === "function";
+	ctx.declaredIds++;
 }
 var ignoreRejection = () => {};
 function assignIndexedValue(ctx, id, value) {
@@ -82,7 +134,9 @@ function deserializeKnownValue(node, record, key) {
 	throw new SerovalMalformedNodeError(node);
 }
 function deserializeReference(ctx, node) {
-	return assignIndexedValue(ctx, node.i, getReference(deserializeString(node.s)));
+	const value = getReference(deserializeString(node.s));
+	if (isForeignThenable(value)) throw new SerovalMalformedNodeError(node);
+	return assignIndexedValue(ctx, node.i, value);
 }
 function validateNodeList(node, list) {
 	if (!Array.isArray(list)) throw new SerovalMalformedNodeError(node);
@@ -99,7 +153,8 @@ function deserializeArray(ctx, depth, node) {
 	applyObjectFlag(result, node.o);
 	return result;
 }
-function assignStringProperty(object, key, value) {
+function assignStringProperty(node, object, key, value) {
+	if (isThenMethod(key, value)) throw new SerovalMalformedNodeError(node);
 	if (isValidKey(key)) object[key] = value;
 	else Object.defineProperty(object, key, {
 		value,
@@ -115,13 +170,13 @@ function validatePropertyValue(key, value) {
 function assignProperty(ctx, depth, object, key, value) {
 	if (typeof key === "string") {
 		validatePropertyValue(SYM_NONE, value);
-		assignStringProperty(object, deserializeString(key), deserialize$1(ctx, depth, value));
+		assignStringProperty(value, object, deserializeString(key), deserialize$1(ctx, depth, value));
 	} else {
 		const actual = deserialize$1(ctx, depth, key);
 		switch (typeof actual) {
 			case "string":
 				validatePropertyValue(SYM_NONE, value);
-				assignStringProperty(object, actual, deserialize$1(ctx, depth, value));
+				assignStringProperty(value, object, actual, deserialize$1(ctx, depth, value));
 				break;
 			case "symbol":
 				if (isValidSymbol(actual)) {
@@ -274,13 +329,15 @@ function deserializePlugin(ctx, depth, node) {
 			const plugin = currentPlugins[i];
 			if (plugin.tag === tag) {
 				const checks = plugin.validate ? getPluginFieldChecks(node, plugin.validate) : void 0;
-				return assignIndexedValue(ctx, node.i, plugin.deserialize(node.s, { deserialize: (current) => {
+				const result = plugin.deserialize(node.s, { deserialize: (current) => {
 					const value = deserialize$1(ctx, depth, current);
 					if (checks) {
 						for (const [fieldNode, field, check] of checks) if (fieldNode === current && !check(value)) throw new SerovalPluginValidationError(tag, field);
 					}
 					return value;
-				} }, { id: node.i }));
+				} }, { id: node.i });
+				if (isForeignThenable(result)) throw new SerovalMalformedNodeError(node);
+				return assignIndexedValue(ctx, node.i, result);
 			}
 		}
 	}
@@ -404,7 +461,7 @@ function deserialize$1(ctx, depth, node) {
 }
 function settlePromises(ctx) {
 	const settlements = ctx.base.settlements;
-	for (const settlement of settlements) if (isThennable(settlement.value)) throw new SerovalMalformedNodeError(settlement.node);
+	for (const settlement of settlements) if (isThenable(settlement.value)) throw new SerovalMalformedNodeError(settlement.node);
 	for (const settlement of settlements) {
 		if (settlement.success) settlement.resolver.s(settlement.value);
 		else settlement.resolver.f(settlement.value);

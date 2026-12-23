@@ -1,12 +1,5 @@
 import { SIZES, formatPrice, type Package, type SizeKey } from "@/lib/site";
 
-const REFRESH_SIZE_LABELS: Record<SizeKey, string> = {
-  small: "Small (Sedan / Coupe)",
-  medium: "Medium (2-Row Crossover / Small Truck)",
-  large: "Large (3-Row SUV / Full-Size Truck / Minivan)",
-  xl: "Extra Large (Large Van / Heavy-Duty Truck)",
-};
-
 export function SizePicker({
   size,
   onChange,
@@ -43,16 +36,17 @@ export function SizePicker({
 export function PricingCard({ pkg, size }: { pkg: Package; size: SizeKey }) {
   const price = pkg.prices[size];
   const sizeLabel = SIZES.find((option) => option.key === size)?.label ?? "Small";
+  const featured = pkg.id === "reset" && Boolean(pkg.ribbon);
 
   return (
     <article
       id={pkg.id}
       className={
         "relative flex scroll-mt-24 flex-col overflow-hidden rounded-[var(--radius-card)] border bg-surface transition-colors duration-200 hover:border-primary " +
-        (pkg.ribbon ? "border-primary" : "border-border")
+        (featured ? "border-primary" : "border-border")
       }
     >
-      {pkg.ribbon ? (
+      {featured ? (
         <p className="bg-primary px-4 py-2 text-center text-xs font-bold tracking-widest text-primary-ink uppercase">
           Our pick · {pkg.ribbon}
         </p>
@@ -66,16 +60,6 @@ export function PricingCard({ pkg, size }: { pkg: Package; size: SizeKey }) {
         <p className="text-xs font-semibold tracking-widest text-muted uppercase">Starting at</p>
         <p className="font-display text-6xl leading-none text-primary">{formatPrice(price)}</p>
         <p className="text-sm text-muted">for a {sizeLabel.toLowerCase()} vehicle</p>
-        {pkg.id === "refresh" ? (
-          <ul className="divide-y divide-border border-y border-border text-sm">
-            {SIZES.map((option) => (
-              <li key={option.key} className="flex items-baseline justify-between gap-3 py-2">
-                <span className="text-muted">{REFRESH_SIZE_LABELS[option.key]}</span>
-                <span className="font-semibold text-primary">{formatPrice(pkg.prices[option.key])}</span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
         <img
           src={pkg.image}
           alt={`${pkg.name}: what’s included`}

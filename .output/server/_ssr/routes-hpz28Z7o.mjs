@@ -1,17 +1,11 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { a as CERAMIC_POINTS, c as FAQS, d as PACKAGES, g as SIZES, h as REVIEWS, i as AREAS, l as GOOGLE_REVIEWS, m as POLICIES, n as ADDONS, u as HOURS_LINE, v as WORK, y as formatPrice } from "./router-DnLxkxvQ.mjs";
-import { n as SiteHeader, t as SiteFooter } from "./site-chrome-BZi8_sR-.mjs";
+import { a as CERAMIC_POINTS, c as FAQS, d as PACKAGES, g as SIZES, h as REVIEWS, i as AREAS, l as GOOGLE_REVIEWS, m as POLICIES, n as ADDONS, u as HOURS_LINE, v as WORK, y as formatPrice } from "./router-DVjXw-GT.mjs";
+import { n as SiteHeader, t as SiteFooter } from "./site-chrome-BA36-j3T.mjs";
 import { Ht as require_react, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { c as ChevronLeft, i as Sparkles, r as Star, s as ChevronRight } from "../_libs/lucide-react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/routes-DNbTMWRi.js
+// node_modules/.nitro/vite/services/ssr/assets/routes-hpz28Z7o.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-var REFRESH_SIZE_LABELS = {
-	small: "Small (Sedan / Coupe)",
-	medium: "Medium (2-Row Crossover / Small Truck)",
-	large: "Large (3-Row SUV / Full-Size Truck / Minivan)",
-	xl: "Extra Large (Large Van / Heavy-Duty Truck)"
-};
 function SizePicker({ size, onChange }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		role: "radiogroup",
@@ -33,10 +27,11 @@ function SizePicker({ size, onChange }) {
 function PricingCard({ pkg, size }) {
 	const price = pkg.prices[size];
 	const sizeLabel = SIZES.find((option) => option.key === size)?.label ?? "Small";
+	const featured = pkg.id === "reset" && Boolean(pkg.ribbon);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
 		id: pkg.id,
-		className: "relative flex scroll-mt-24 flex-col overflow-hidden rounded-[var(--radius-card)] border bg-surface transition-colors duration-200 hover:border-primary " + (pkg.ribbon ? "border-primary" : "border-border"),
-		children: [pkg.ribbon ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+		className: "relative flex scroll-mt-24 flex-col overflow-hidden rounded-[var(--radius-card)] border bg-surface transition-colors duration-200 hover:border-primary " + (featured ? "border-primary" : "border-border"),
+		children: [featured ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 			className: "bg-primary px-4 py-2 text-center text-xs font-bold tracking-widest text-primary-ink uppercase",
 			children: ["Our pick · ", pkg.ribbon]
 		}) : null, /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -69,19 +64,6 @@ function PricingCard({ pkg, size }) {
 						" vehicle"
 					]
 				}),
-				pkg.id === "refresh" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
-					className: "divide-y divide-border border-y border-border text-sm",
-					children: SIZES.map((option) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-						className: "flex items-baseline justify-between gap-3 py-2",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-muted",
-							children: REFRESH_SIZE_LABELS[option.key]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "font-semibold text-primary",
-							children: formatPrice(pkg.prices[option.key])
-						})]
-					}, option.key))
-				}) : null,
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 					src: pkg.image,
 					alt: `${pkg.name}: what’s included`,

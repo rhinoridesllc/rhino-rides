@@ -1,4 +1,54 @@
-import { ADDRESS, EMAIL, FAQS, PACKAGES, SOCIALS } from "@/lib/site";
+import { ADDRESS, EMAIL, FAQS, PACKAGES, SIZES, SOCIALS, type Package } from "@/lib/site";
+
+type CatalogOffer = {
+  "@type": "Offer" | "AggregateOffer";
+  name: string;
+  description: string;
+  url: string;
+  priceCurrency: string;
+  availability: string;
+  price?: string;
+  lowPrice?: string;
+  highPrice?: string;
+  offerCount?: number;
+};
+
+function catalogOffers(pkg: Package): CatalogOffer[] {
+  const base = {
+    description: pkg.blurb,
+    url: pkg.bookUrl,
+    priceCurrency: "USD",
+    availability: "https://schema.org/InStock",
+  };
+
+  if (pkg.id !== "refresh") {
+    return [
+      {
+        "@type": "Offer" as const,
+        name: pkg.name,
+        ...base,
+        price: String(pkg.prices.small),
+      },
+    ];
+  }
+
+  return [
+    {
+      "@type": "AggregateOffer" as const,
+      name: pkg.name,
+      ...base,
+      lowPrice: String(pkg.prices.small),
+      highPrice: String(pkg.prices.xl),
+      offerCount: SIZES.length,
+    },
+    ...SIZES.map((size) => ({
+      "@type": "Offer" as const,
+      name: size.label,
+      ...base,
+      price: String(pkg.prices[size.key]),
+    })),
+  ];
+}
 
 const SITE = "https://rhinoridesllc.com";
 const ORG_ID = `${SITE}/#organization`;
@@ -85,15 +135,7 @@ export const localBusinessJsonLd = {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Detailing packages",
-        itemListElement: PACKAGES.map((pkg) => ({
-          "@type": "Offer",
-          name: pkg.name,
-          description: pkg.blurb,
-          url: pkg.bookUrl,
-          priceCurrency: "USD",
-          price: String(pkg.prices.small),
-          availability: "https://schema.org/InStock",
-        })),
+        itemListElement: PACKAGES.flatMap((pkg) => catalogOffers(pkg)),
       },
     },
     {

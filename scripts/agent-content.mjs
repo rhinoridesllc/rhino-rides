@@ -16,7 +16,7 @@ export const packages = [
   { id: "reset", name: "Rhino Reset", subtitle: "Complete Interior & Exterior", prices: { small: 290, medium: 340, large: 390, xl: 440 }, bookUrl: "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5442766/new" },
   { id: "armor", name: "Armor Shine", subtitle: "Exterior-Only", prices: { small: 170, medium: 190, large: 210, xl: 230 }, bookUrl: "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5442772/new" },
   { id: "cabin", name: "Cabin Comfort", subtitle: "Interior-Only", prices: { small: 170, medium: 190, large: 210, xl: 230 }, bookUrl: "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5442779/new" },
-  { id: "refresh", name: "Rhino Refresh", subtitle: "Interior & Exterior Maintenance", prices: { small: 175, medium: 210, large: 240, xl: 275 }, bookUrl: "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5443180/new" },
+  { id: "refresh", name: "Rhino Refresh", subtitle: "Interior & Exterior Maintenance", prices: { small: 150, medium: 165, large: 185, xl: 200 }, bookUrl: "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5443180/new" },
 ];
 
 const toolDefs = [
@@ -60,10 +60,12 @@ export const serverCard = {
   tools: toolDefs,
 };
 
+/** @param {{ prices: { small: number, medium: number, large: number, xl: number } }} pkg */
 function pricesLine(pkg) {
   return `Small $${pkg.prices.small}, Medium $${pkg.prices.medium}, Large $${pkg.prices.large}, Extra Large $${pkg.prices.xl}`;
 }
 
+/** @param {string} pathname */
 export function markdownFor(pathname) {
   const path = pathname.replace(/\/$/, "") || "/";
   const links = `- [Home](${SITE}/): packages and prices
@@ -76,7 +78,7 @@ export function markdownFor(pathname) {
 
 ${business.tagline}
 
-Rhino Rides LLC is a veteran-owned mobile auto detailing company in Chesapeake, Virginia. We come to the driveway, the work lot, or an apartment. Customers can also drop a car at the garage and get a shuttle both ways.
+Rhino Rides LLC is a veteran-owned mobile auto detailing company in Chesapeake, Virginia. We come to the driveway, the work lot, or an apartment. Customers can also drop a car at our garage in Chesapeake and get a shuttle both ways.
 
 Service area: ${business.areas}.
 
@@ -101,14 +103,22 @@ ${links}
 - Cancellations need at least 24 hours' notice, or a $25 cancellation fee may apply.
 - Payment is due when the service is complete.
 - Not happy with the work? Let us know within 48 hours and we'll make it right.
-- Rhino Refresh requires a Rhino Reset, Rhino Recharge, or Rhino Refresh within the last 90 days. Pet hair and sand may cost extra.
+- Rhino Refresh is available for vehicles serviced with a Rhino Reset, Rhino Recharge, or Rhino Refresh within the last 90 days, or newer vehicles in maintained condition. Steam cleaning and leather conditioning are available as add-ons or included in Rhino Reset. Pet hair and sand may cost extra.
 
 ${links}
 `;
   }
   if (path !== "/") return null;
 
-  const packageLines = packages.map((pkg) => `- ${pkg.name} (${pkg.subtitle}): ${pricesLine(pkg)}. Book: ${pkg.bookUrl}`).join("\n");
+  const packageLines = packages
+    .map((pkg) => {
+      const details =
+        pkg.id === "refresh"
+          ? " Recommended every 60–90 days. 90-day eligibility window. Interior wet dust of hard surfaces; no steam cleaning or leather conditioning included."
+          : "";
+      return `- ${pkg.name} (${pkg.subtitle}): ${pricesLine(pkg)}.${details} Book: ${pkg.bookUrl}`;
+    })
+    .join("\n");
   return `# Rhino Rides
 
 > Veteran-owned mobile auto detailing and ceramic coating in Chesapeake, VA. ${business.tagline}
@@ -128,11 +138,15 @@ ${links}
 `;
 }
 
+/**
+ * @param {string} name
+ * @param {unknown} args
+ */
 function toolResult(name, args) {
-  const input = args && typeof args === "object" ? args : {};
+  const input = args && typeof args === "object" ? /** @type {{ size?: string, packageId?: string }} */ (args) : {};
   if (name === "get_business_info") return business;
   if (name === "list_packages") {
-    const size = ["small", "medium", "large", "xl"].includes(input.size) ? input.size : "small";
+    const size = ["small", "medium", "large", "xl"].includes(input.size ?? "") ? /** @type {"small" | "medium" | "large" | "xl"} */ (input.size) : "small";
     return packages.map((pkg) => ({
       id: pkg.id,
       name: pkg.name,
@@ -151,6 +165,7 @@ function toolResult(name, args) {
   return { error: "Unknown tool" };
 }
 
+/** @param {string} body */
 export function mcpResponse(body) {
   let message;
   try {
@@ -192,6 +207,7 @@ export function mcpResponse(body) {
   return { status: 200, body: { jsonrpc: "2.0", id, error: { code: -32601, message: "Method not found" } } };
 }
 
+/** @param {string | null} acceptHeader */
 export function wantsMarkdown(acceptHeader) {
   return String(acceptHeader || "").toLowerCase().includes("text/markdown");
 }

@@ -28,7 +28,7 @@ function AboutPage() {
           Rhino Rides LLC is a veteran-owned mobile auto detailing and ceramic coating company in Chesapeake, Virginia. We are local, not a franchise.
         </p>
         <p className="mt-4 text-muted">
-          We come to the driveway, the work lot, or an apartment while you are on shift, at the yard, or home with the kids. You can also drop the car at our garage. We shuttle both ways.
+          We come to the driveway, the work lot, or an apartment while you are on shift, at the yard, or home with the kids. You can also drop the car at our garage in Chesapeake. We shuttle both ways.
         </p>
         <p className="mt-4 text-muted">
           Service covers Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, and portions of North Carolina. {HOURS_LINE}

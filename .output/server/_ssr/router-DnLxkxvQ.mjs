@@ -2,7 +2,7 @@ import { i as __toESM } from "../_runtime.mjs";
 import { Ht as require_react, _ as createFileRoute, b as require_jsx_runtime, d as Scripts, f as HeadContent, g as lazyRouteComponent, h as Outlet, m as createRouter, v as createRootRoute, y as useRouter } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as TriangleAlert } from "../_libs/lucide-react.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/router-CSWGrcaQ.js
+// node_modules/.nitro/vite/services/ssr/assets/router-DnLxkxvQ.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -340,69 +340,6 @@ function PreviewHostBridge() {
 	}, [router]);
 	return null;
 }
-var styles_default = "/assets/styles-DdflUaPl.css";
-var Route$1 = createRootRoute({
-	head: () => ({
-		meta: [
-			{ charSet: "utf-8" },
-			{
-				name: "viewport",
-				content: "width=device-width, initial-scale=1"
-			},
-			{ title: "Mobile Auto Detailing & Ceramic Coating in Chesapeake, VA | Rhino Rides" },
-			{
-				name: "description",
-				content: "Rhino Rides Mobile Auto Detailing and Ceramic Coating in Chesapeake, VA. Calls every day, 8 am-8 pm. Detailing Saturday & Sunday, 8 am-8 pm. Call 757.276.1298."
-			},
-			{
-				name: "theme-color",
-				content: "#0a0a0a"
-			}
-		],
-		links: [
-			{
-				rel: "icon",
-				type: "image/svg+xml",
-				href: "/favicon.svg"
-			},
-			{
-				rel: "stylesheet",
-				href: styles_default
-			},
-			{
-				rel: "preconnect",
-				href: "https://fonts.googleapis.com"
-			},
-			{
-				rel: "preconnect",
-				href: "https://fonts.gstatic.com",
-				crossOrigin: "anonymous"
-			},
-			{
-				rel: "stylesheet",
-				href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap"
-			},
-			{
-				rel: "manifest",
-				href: "/__grok/manifest.webmanifest"
-			},
-			{
-				rel: "apple-touch-icon",
-				href: "/__grok/icon-180.png"
-			}
-		]
-	}),
-	component: () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("html", {
-		lang: "en",
-		suppressHydrationWarning: true,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("head", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadContent, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("body", { children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PreviewHostBridge, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {}) }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Scripts, {})
-		] })]
-	})
-});
-var BOOK_URL = "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/2498090/new?rwg_token=ALcMQYawj0RUzwZQARWIiCyxu3Bky6X5ZloN427ZnAgKC2hEVyAHNCy3s39vYJ238QgCwTAWaDPtzYzbs1UTjRytHRrSFtciDw%3D%3D";
 var PHONE_DISPLAY = "757.276.1298";
 var PHONE_TEL = "tel:+17572761298";
 var EMAIL = "rhinoridesllc@gmail.com";
@@ -591,7 +528,7 @@ var FAQS = [
 	},
 	{
 		q: "What does it cost?",
-		a: "Armor Shine and Cabin Comfort start at $170. Rhino Reset, the full interior and exterior, starts at $290. Rhino Recharge ceramic coating starts at $790. The price on each card updates when you change the size."
+		a: "Armor Shine and Cabin Comfort start at $170. Rhino Reset, the full interior and exterior, starts at $290. Rhino Recharge ceramic coating starts at $790. The price on each card updates when you change the size. The Rhino Refresh starts at $150 for a sedan or coupe, $165 for a 2-row crossover or small truck, $185 for a 3-row SUV, full-size truck, or minivan, and $200 for a large van or heavy-duty truck."
 	},
 	{
 		q: "We live near the water. What actually helps?",
@@ -607,11 +544,11 @@ var FAQS = [
 	},
 	{
 		q: "What if the weather turns?",
-		a: "Exterior work needs a decent day. If the morning looks wrong for the job, we will call and move it. Or drop the car at our garage. We can shuttle you both ways, and the work does not have to wait on the sky."
+		a: "Exterior work needs a decent day. If the morning looks wrong for the job, we will call and move it. Or drop the car at our garage in Chesapeake. We can shuttle you both ways, and the work does not have to wait on the sky."
 	},
 	{
 		q: "Can I drop the car off?",
-		a: "Yes. We have a garage. Drop it with us and we will shuttle you both ways."
+		a: "Yes. Drop it at our garage in Chesapeake and we will shuttle you both ways."
 	},
 	{
 		q: "When are you open?",
@@ -679,6 +616,109 @@ var SIZES = [
 ];
 var PACKAGES = [
 	{
+		id: "reset",
+		name: "Rhino Reset",
+		subtitle: "Complete Interior & Exterior",
+		ribbon: "Bestseller! Semi-Annual Detail",
+		image: "/media/rhino-reset.jpg",
+		prices: {
+			small: 290,
+			medium: 340,
+			large: 390,
+			xl: 440
+		},
+		blurb: "The full reset families book a couple times a year. Inside and out, including the sand, the pollen, and the daily mess.",
+		items: [
+			"Clean door jambs, gas access & trunk lid",
+			"Tire and rim cleaning",
+			"Clay decontamination",
+			"Hand wash and hand drying",
+			"Polymer sealant or silica top-up for ceramic-coated vehicles",
+			"Clean all hard surfaces and crevices",
+			"Clean leather seats and vents",
+			"Vacuum carpets and seats",
+			"Steam extraction of carpets and upholstery",
+			"Steam cleaning and sanitizing",
+			"Streak-free windows and mirrors"
+		],
+		bookUrl: "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5442766/new"
+	},
+	{
+		id: "armor",
+		name: "Armor Shine",
+		subtitle: "Exterior-Only",
+		image: "/media/armor-shine.jpg",
+		prices: {
+			small: 170,
+			medium: 190,
+			large: 210,
+			xl: 230
+		},
+		blurb: "The exterior when bridge-tunnel film, pine pollen, and bugs have dulled the paint.",
+		items: [
+			"Clean door jambs, gas access & trunk lid",
+			"Tire and rim cleaning",
+			"Clay decontamination",
+			"Hand wash",
+			"Hand drying",
+			"Polymer sealant or silica top-up for ceramic-coated vehicles"
+		],
+		bookUrl: "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5442772/new"
+	},
+	{
+		id: "cabin",
+		name: "Cabin Comfort",
+		subtitle: "Interior-Only",
+		image: "/media/cabin-comfort.jpg",
+		photo: "/media/interior.jpg",
+		prices: {
+			small: 170,
+			medium: 190,
+			large: 210,
+			xl: 230
+		},
+		blurb: "The cabin when it smells like the beach, the dog, or a week of school runs. Sand and heavy pet hair may cost extra.",
+		items: [
+			"Clean, condition, and dress all hard surfaces and crevices",
+			"Clean, condition, and dress leather seats",
+			"Vent cleaning",
+			"Vacuum and light agitation of carpets and seats",
+			"Steam extraction of carpets and upholstery",
+			"Steam cleaning and sanitizing",
+			"Streak-free windows and mirrors"
+		],
+		note: "Pet hair and sand may incur an additional charge.",
+		bookUrl: "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5442779/new"
+	},
+	{
+		id: "refresh",
+		name: "Rhino Refresh",
+		subtitle: "Interior & Exterior Maintenance",
+		ribbon: "Maintenance Detail · Every 60–90 Days",
+		image: "/media/rhino-refresh.jpg",
+		prices: {
+			small: 150,
+			medium: 165,
+			large: 185,
+			xl: 200
+		},
+		blurb: "Our interior and exterior maintenance detail for vehicles that are already in good shape. Recommended every 60–90 days to keep your vehicle fresh between full details.",
+		items: [
+			"Clean door jambs, gas access & trunk lid",
+			"Tire and rim cleaning",
+			"Foam pre-soak hand wash",
+			"Hand drying",
+			"Exterior trim cleaned and dressed",
+			"Polymer sealant or silica top-up for ceramic-coated vehicles",
+			"Thorough vacuum",
+			"Rubber floor mats cleaned",
+			"Wet dust of hard surfaces",
+			"Interior windows and mirrors cleaned"
+		],
+		note: "Available for vehicles serviced with a Rhino Reset, Rhino Recharge, or Rhino Refresh within the last 90 days, or newer vehicles in maintained condition. Steam cleaning and leather conditioning are available as add-ons or included in Rhino Reset. Pet hair and sand may incur an additional charge.",
+		bookUrl: "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5443180/new"
+	},
+	{
 		id: "recharge",
 		name: "Rhino Recharge",
 		subtitle: "Exterior Ceramic Coating",
@@ -707,79 +747,8 @@ var PACKAGES = [
 			"Easier cleaning",
 			"Enhanced gloss and depth",
 			"Repels dirt and contaminants"
-		]
-	},
-	{
-		id: "reset",
-		name: "Rhino Reset",
-		subtitle: "Complete Interior & Exterior",
-		ribbon: "Bestseller! Semi-Annual Detail",
-		image: "/media/rhino-reset.jpg",
-		prices: {
-			small: 290,
-			medium: 340,
-			large: 390,
-			xl: 440
-		},
-		blurb: "The full reset families book a couple times a year. Inside and out, including the sand, the pollen, and the daily mess.",
-		items: [
-			"Clean door jambs, gas access & trunk lid",
-			"Tire and rim cleaning",
-			"Clay decontamination",
-			"Hand wash and hand drying",
-			"Polymer sealant or silica top-up for ceramic-coated vehicles",
-			"Clean all hard surfaces and crevices",
-			"Clean leather seats and vents",
-			"Vacuum carpets and seats",
-			"Steam extraction of carpets and upholstery",
-			"Steam cleaning and sanitizing",
-			"Streak-free windows and mirrors"
-		]
-	},
-	{
-		id: "armor",
-		name: "Armor Shine",
-		subtitle: "Exterior-Only",
-		image: "/media/armor-shine.jpg",
-		prices: {
-			small: 170,
-			medium: 190,
-			large: 210,
-			xl: 230
-		},
-		blurb: "The exterior when bridge-tunnel film, pine pollen, and bugs have dulled the paint.",
-		items: [
-			"Clean door jambs, gas access & trunk lid",
-			"Tire and rim cleaning",
-			"Clay decontamination",
-			"Hand wash",
-			"Hand drying",
-			"Polymer sealant or silica top-up for ceramic-coated vehicles"
-		]
-	},
-	{
-		id: "cabin",
-		name: "Cabin Comfort",
-		subtitle: "Interior-Only",
-		image: "/media/cabin-comfort.jpg",
-		photo: "/media/interior.jpg",
-		prices: {
-			small: 170,
-			medium: 190,
-			large: 210,
-			xl: 230
-		},
-		blurb: "The cabin when it smells like the beach, the dog, or a week of school runs. Sand and heavy pet hair may cost extra.",
-		items: [
-			"Clean, condition, and dress all hard surfaces and crevices",
-			"Clean, condition, and dress leather seats",
-			"Vent cleaning",
-			"Vacuum and light agitation of carpets and seats",
-			"Steam extraction of carpets and upholstery",
-			"Steam cleaning and sanitizing",
-			"Streak-free windows and mirrors"
 		],
-		note: "Pet hair and sand may incur an additional charge."
+		bookUrl: "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5442767/new"
 	}
 ];
 function formatPrice(amount) {
@@ -789,41 +758,328 @@ function formatPrice(amount) {
 		maximumFractionDigits: 0
 	}).format(amount);
 }
+function catalogOffers(pkg) {
+	const base = {
+		description: pkg.blurb,
+		url: pkg.bookUrl,
+		priceCurrency: "USD",
+		availability: "https://schema.org/InStock"
+	};
+	if (pkg.id !== "refresh") return [{
+		"@type": "Offer",
+		name: pkg.name,
+		...base,
+		price: String(pkg.prices.small)
+	}];
+	return [{
+		"@type": "AggregateOffer",
+		name: pkg.name,
+		...base,
+		lowPrice: String(pkg.prices.small),
+		highPrice: String(pkg.prices.xl),
+		offerCount: SIZES.length
+	}, ...SIZES.map((size) => ({
+		"@type": "Offer",
+		name: size.label,
+		...base,
+		price: String(pkg.prices[size.key])
+	}))];
+}
+var SITE = "https://rhinoridesllc.com";
+var ORG_ID = `${SITE}/#organization`;
+var BUSINESS_ID = `${SITE}/#business`;
+var WEBSITE_ID = `${SITE}/#website`;
+var sameAs = SOCIALS.map((link) => link.href);
+var address = {
+	"@type": "PostalAddress",
+	streetAddress: ADDRESS.street,
+	addressLocality: ADDRESS.city,
+	addressRegion: ADDRESS.region,
+	postalCode: ADDRESS.postal,
+	addressCountry: "US"
+};
+var contactPoint = {
+	"@type": "ContactPoint",
+	telephone: "+1-757-276-1298",
+	email: EMAIL,
+	contactType: "customer service",
+	availableLanguage: "English",
+	areaServed: "US"
+};
 var localBusinessJsonLd = {
 	"@context": "https://schema.org",
-	"@type": "AutoDetailing",
-	name: "Rhino Rides Mobile Auto Detailing and Ceramic Coating",
-	image: "https://rhinoridesllc.com/brand/logo-og.png",
-	url: "https://rhinoridesllc.com/",
-	telephone: PHONE_TEL.replace("tel:", ""),
-	email: EMAIL,
-	address: {
-		"@type": "PostalAddress",
-		streetAddress: ADDRESS.street,
-		addressLocality: ADDRESS.city,
-		addressRegion: ADDRESS.region,
-		postalCode: ADDRESS.postal,
-		addressCountry: "US"
-	},
-	openingHoursSpecification: {
-		"@type": "OpeningHoursSpecification",
-		dayOfWeek: ["Saturday", "Sunday"],
-		opens: "08:00",
-		closes: "20:00"
-	},
-	areaServed: [
-		"Chesapeake",
-		"Virginia Beach",
-		"Norfolk",
-		"Portsmouth",
-		"Hampton",
-		"Portions of North Carolina"
-	],
-	sameAs: [GOOGLE_REVIEWS, ...SOCIALS.filter((link) => link.label !== "Google").map((link) => link.href)]
+	"@graph": [
+		{
+			"@type": "Organization",
+			"@id": ORG_ID,
+			name: "Rhino Rides LLC",
+			legalName: "Rhino Rides LLC",
+			url: `${SITE}/`,
+			logo: `${SITE}/brand/logo-og.png`,
+			image: `${SITE}/brand/logo-og.png`,
+			email: EMAIL,
+			telephone: "+1-757-276-1298",
+			address,
+			contactPoint,
+			sameAs
+		},
+		{
+			"@type": "LocalBusiness",
+			"@id": BUSINESS_ID,
+			additionalType: "https://schema.org/AutomotiveBusiness",
+			name: "Rhino Rides Mobile Auto Detailing and Ceramic Coating",
+			description: "Veteran-owned mobile auto detailing and ceramic coating in Chesapeake, Virginia. We come to homes and job sites across Hampton Roads.",
+			image: `${SITE}/brand/logo-og.png`,
+			url: `${SITE}/`,
+			telephone: "+1-757-276-1298",
+			email: EMAIL,
+			priceRange: "$$",
+			address,
+			contactPoint,
+			parentOrganization: { "@id": ORG_ID },
+			sameAs,
+			openingHoursSpecification: [{
+				"@type": "OpeningHoursSpecification",
+				dayOfWeek: [
+					"Monday",
+					"Tuesday",
+					"Wednesday",
+					"Thursday",
+					"Friday",
+					"Saturday",
+					"Sunday"
+				],
+				opens: "08:00",
+				closes: "20:00",
+				description: "Calls and messages"
+			}, {
+				"@type": "OpeningHoursSpecification",
+				dayOfWeek: ["Saturday", "Sunday"],
+				opens: "08:00",
+				closes: "20:00",
+				description: "Detailing appointments"
+			}],
+			areaServed: [
+				{
+					"@type": "City",
+					name: "Chesapeake"
+				},
+				{
+					"@type": "City",
+					name: "Virginia Beach"
+				},
+				{
+					"@type": "City",
+					name: "Norfolk"
+				},
+				{
+					"@type": "City",
+					name: "Portsmouth"
+				},
+				{
+					"@type": "City",
+					name: "Hampton"
+				},
+				{
+					"@type": "AdministrativeArea",
+					name: "North Carolina"
+				}
+			],
+			hasOfferCatalog: {
+				"@type": "OfferCatalog",
+				name: "Detailing packages",
+				itemListElement: PACKAGES.flatMap((pkg) => catalogOffers(pkg))
+			}
+		},
+		{
+			"@type": "WebSite",
+			"@id": WEBSITE_ID,
+			url: `${SITE}/`,
+			name: "Rhino Rides",
+			description: "Mobile auto detailing and ceramic coating in Chesapeake, VA.",
+			publisher: { "@id": ORG_ID },
+			inLanguage: "en-US"
+		},
+		{
+			"@type": "WebPage",
+			"@id": `${SITE}/#webpage`,
+			url: `${SITE}/`,
+			name: "Mobile Auto Detailing & Ceramic Coating in Chesapeake, VA",
+			description: "Rhino Rides Mobile Auto Detailing and Ceramic Coating in Chesapeake, VA. Calls every day, 8 am-8 pm. Detailing Saturday & Sunday, 8 am-8 pm.",
+			isPartOf: { "@id": WEBSITE_ID },
+			about: { "@id": BUSINESS_ID },
+			primaryImageOfPage: `${SITE}/media/cybertruck.jpg`,
+			inLanguage: "en-US"
+		},
+		{
+			"@type": "FAQPage",
+			"@id": `${SITE}/#faq`,
+			url: `${SITE}/#faq`,
+			isPartOf: { "@id": WEBSITE_ID },
+			mainEntity: FAQS.map((item) => ({
+				"@type": "Question",
+				name: item.q,
+				acceptedAnswer: {
+					"@type": "Answer",
+					text: item.a
+				}
+			}))
+		},
+		{
+			"@type": "ContactPage",
+			"@id": `${SITE}/contact#webpage`,
+			url: `${SITE}/contact`,
+			name: "Contact Rhino Rides",
+			about: { "@id": BUSINESS_ID }
+		},
+		{
+			"@type": "AboutPage",
+			"@id": `${SITE}/about#webpage`,
+			url: `${SITE}/about`,
+			name: "About Rhino Rides",
+			about: { "@id": BUSINESS_ID }
+		}
+	]
 };
-var $$splitComponentImporter = () => import("./routes-CeOctsV4.mjs");
-var rootRouteChildren = { IndexRoute: createFileRoute("/")({
-	component: lazyRouteComponent($$splitComponentImporter, "component"),
+/** Inline bootstrap so in-browser agents see registerTool in the first HTML response. */
+function webMcpBootstrap() {
+	const catalog = PACKAGES.map((pkg) => ({
+		id: pkg.id,
+		name: pkg.name,
+		subtitle: pkg.subtitle,
+		prices: pkg.prices,
+		bookUrl: pkg.bookUrl
+	}));
+	return `(function(){
+if(window.__rhinoWebMcp)return;
+function register(){
+var mc=navigator.modelContext;
+if(!mc||typeof mc.registerTool!=="function")return;
+window.__rhinoWebMcp=true;
+var business=${JSON.stringify({
+		name: "Rhino Rides LLC",
+		phone: PHONE_DISPLAY,
+		phoneTel: PHONE_TEL,
+		email: EMAIL,
+		emailMailto: EMAIL_MAILTO,
+		hours: HOURS_LINE,
+		website: "https://rhinoridesllc.com/",
+		areas: [
+			"Chesapeake",
+			"Virginia Beach",
+			"Norfolk",
+			"Portsmouth",
+			"Hampton",
+			"Portions of North Carolina"
+		]
+	})};
+var catalog=${JSON.stringify(catalog)};
+var tools=[
+{
+name:"get_business_info",
+description:"Phone, email, hours, and service area for Rhino Rides mobile auto detailing in Chesapeake, VA.",
+inputSchema:{type:"object",properties:{},additionalProperties:false},
+execute:function(){return business;}
+},
+{
+name:"list_packages",
+description:"List Rhino Rides detailing packages and the price for a vehicle size. Sizes are small, medium, large, and xl.",
+inputSchema:{type:"object",properties:{size:{type:"string",enum:["small","medium","large","xl"],description:"Vehicle size. Defaults to small."}},additionalProperties:false},
+execute:function(input){
+var size=(input&&input.size)||"small";
+if(["small","medium","large","xl"].indexOf(size)<0)size="small";
+return catalog.map(function(pkg){return {id:pkg.id,name:pkg.name,subtitle:pkg.subtitle,size:size,price:pkg.prices[size],bookUrl:pkg.bookUrl};});
+}
+},
+{
+name:"get_booking_link",
+description:"Get the Jobber booking URL for one Rhino Rides package: recharge, reset, armor, cabin, or refresh.",
+inputSchema:{type:"object",properties:{packageId:{type:"string",description:"Package id: recharge, reset, armor, cabin, or refresh."}},required:["packageId"],additionalProperties:false},
+execute:function(input){
+var id=String((input&&input.packageId)||"").toLowerCase();
+var match=catalog.filter(function(pkg){return pkg.id===id||pkg.name.toLowerCase()===id;})[0];
+if(!match)return {error:"Unknown package. Use recharge, reset, armor, cabin, or refresh."};
+return {name:match.name,bookUrl:match.bookUrl};
+}
+}
+];
+for(var i=0;i<tools.length;i++){
+try{navigator.modelContext.registerTool(tools[i]);}catch(e){}
+}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",register);
+else register();
+})();`;
+}
+var styles_default = "/assets/styles-CNaRolIR.css";
+var Route$4 = createRootRoute({
+	head: () => ({
+		meta: [
+			{ charSet: "utf-8" },
+			{
+				name: "viewport",
+				content: "width=device-width, initial-scale=1"
+			},
+			{ title: "Mobile Auto Detailing & Ceramic Coating in Chesapeake, VA | Rhino Rides" },
+			{
+				name: "description",
+				content: "Rhino Rides Mobile Auto Detailing and Ceramic Coating in Chesapeake, VA. Calls every day, 8 am-8 pm. Detailing Saturday & Sunday, 8 am-8 pm. Call 757.276.1298."
+			},
+			{
+				name: "theme-color",
+				content: "#0a0a0a"
+			}
+		],
+		links: [
+			{
+				rel: "icon",
+				type: "image/svg+xml",
+				href: "/favicon.svg"
+			},
+			{
+				rel: "stylesheet",
+				href: styles_default
+			},
+			{
+				rel: "preconnect",
+				href: "https://fonts.googleapis.com"
+			},
+			{
+				rel: "preconnect",
+				href: "https://fonts.gstatic.com",
+				crossOrigin: "anonymous"
+			},
+			{
+				rel: "stylesheet",
+				href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap"
+			},
+			{
+				rel: "manifest",
+				href: "/__grok/manifest.webmanifest"
+			},
+			{
+				rel: "apple-touch-icon",
+				href: "/__grok/icon-180.png"
+			}
+		],
+		scripts: [{
+			type: "application/ld+json",
+			children: JSON.stringify(localBusinessJsonLd)
+		}, { children: webMcpBootstrap() }]
+	}),
+	component: () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("html", {
+		lang: "en",
+		suppressHydrationWarning: true,
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("head", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadContent, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("body", { children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PreviewHostBridge, {}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {}) }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Scripts, {})
+		] })]
+	})
+});
+var $$splitComponentImporter$3 = () => import("./routes-DNbTMWRi.mjs");
+var Route$3 = createFileRoute("/")({
+	component: lazyRouteComponent($$splitComponentImporter$3, "component"),
 	head: () => ({
 		meta: [
 			{ title: "Mobile Auto Detailing & Ceramic Coating in Chesapeake, VA | Rhino Rides" },
@@ -851,18 +1107,74 @@ var rootRouteChildren = { IndexRoute: createFileRoute("/")({
 		links: [{
 			rel: "canonical",
 			href: "https://rhinoridesllc.com/"
-		}],
-		scripts: [{
-			type: "application/ld+json",
-			children: JSON.stringify(localBusinessJsonLd)
 		}]
 	})
-}).update({
-	id: "/",
-	path: "/",
-	getParentRoute: () => Route$1
-}) };
-var routeTree = Route$1._addFileChildren(rootRouteChildren)._addFileTypes();
+});
+var $$splitComponentImporter$2 = () => import("./about-D_0_0O-J.mjs");
+var Route$2 = createFileRoute("/about")({
+	component: lazyRouteComponent($$splitComponentImporter$2, "component"),
+	head: () => ({
+		meta: [{ title: "About Rhino Rides | Mobile Detailing in Chesapeake, VA" }, {
+			name: "description",
+			content: "Rhino Rides LLC is a veteran-owned mobile auto detailing company in Chesapeake, Virginia. We come to you across Hampton Roads."
+		}],
+		links: [{
+			rel: "canonical",
+			href: "https://rhinoridesllc.com/about"
+		}]
+	})
+});
+var $$splitComponentImporter$1 = () => import("./contact-Ctgwxrqa.mjs");
+var Route$1 = createFileRoute("/contact")({
+	component: lazyRouteComponent($$splitComponentImporter$1, "component"),
+	head: () => ({
+		meta: [{ title: "Contact Rhino Rides | 757.276.1298" }, {
+			name: "description",
+			content: "Call or email Rhino Rides in Chesapeake, VA. Phone 757.276.1298. Email rhinoridesllc@gmail.com. Calls every day, 8 am to 8 pm."
+		}],
+		links: [{
+			rel: "canonical",
+			href: "https://rhinoridesllc.com/contact"
+		}]
+	})
+});
+var $$splitComponentImporter = () => import("./terms-CF25VHog.mjs");
+var Route = createFileRoute("/terms")({
+	component: lazyRouteComponent($$splitComponentImporter, "component"),
+	head: () => ({
+		meta: [{ title: "Terms | Rhino Rides" }, {
+			name: "description",
+			content: "Booking terms for Rhino Rides mobile detailing. 24-hour cancellation notice, payment when the job is done, and a 48-hour window to make it right."
+		}],
+		links: [{
+			rel: "canonical",
+			href: "https://rhinoridesllc.com/terms"
+		}]
+	})
+});
+var rootRouteChildren = {
+	IndexRoute: Route$3.update({
+		id: "/",
+		path: "/",
+		getParentRoute: () => Route$4
+	}),
+	AboutRoute: Route$2.update({
+		id: "/about",
+		path: "/about",
+		getParentRoute: () => Route$4
+	}),
+	ContactRoute: Route$1.update({
+		id: "/contact",
+		path: "/contact",
+		getParentRoute: () => Route$4
+	}),
+	TermsRoute: Route.update({
+		id: "/terms",
+		path: "/terms",
+		getParentRoute: () => Route$4
+	})
+};
+var routeTree = Route$4._addFileChildren(rootRouteChildren)._addFileTypes();
 var router_exports = /* @__PURE__ */ __exportAll({ getRouter: () => getRouter });
 function getRouter() {
 	return createRouter({
@@ -871,4 +1183,4 @@ function getRouter() {
 		defaultErrorComponent: AppErrorComponent
 	});
 }
-export { SOCIALS as _, CERAMIC_POINTS as a, FAQS as c, PACKAGES as d, PHONE_DISPLAY as f, SIZES as g, REVIEWS as h, BOOK_URL as i, GOOGLE_REVIEWS as l, POLICIES as m, ADDONS as n, EMAIL as o, PHONE_TEL as p, AREAS as r, EMAIL_MAILTO as s, router_exports as t, HOURS_LINE as u, WORK as v, formatPrice as y };
+export { SOCIALS as _, CERAMIC_POINTS as a, FAQS as c, PACKAGES as d, PHONE_DISPLAY as f, SIZES as g, REVIEWS as h, AREAS as i, GOOGLE_REVIEWS as l, POLICIES as m, ADDONS as n, EMAIL as o, PHONE_TEL as p, ADDRESS as r, EMAIL_MAILTO as s, router_exports as t, HOURS_LINE as u, WORK as v, formatPrice as y };

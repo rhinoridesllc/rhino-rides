@@ -34,346 +34,409 @@ function isPathInScope(pathname, base) {
 }
 // #nitro/virtual/public-assets-data
 var public_assets_data_default = {
+	"/llms.txt": {
+		"type": "text/plain; charset=utf-8",
+		"etag": "\"58d-oRSD/sdd79H6PQthENjdHaFdzFM\"",
+		"mtime": "2026-12-23T14:03:45.288Z",
+		"size": 1421,
+		"path": "../public/llms.txt"
+	},
+	"/sitemap.xml": {
+		"type": "application/xml",
+		"etag": "\"206-Hzot7Kh/j2yBtfjyUEf6EMSnkqQ\"",
+		"mtime": "2026-12-23T14:44:28.189Z",
+		"size": 518,
+		"path": "../public/sitemap.xml"
+	},
+	"/robots.txt": {
+		"type": "text/plain; charset=utf-8",
+		"etag": "\"74-nblZxfmagAccIPT8UdzitW7l5nE\"",
+		"mtime": "2026-12-23T14:44:28.188Z",
+		"size": 116,
+		"path": "../public/robots.txt"
+	},
+	"/assets/contact-DCUv2iL2.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"670-ZpNJhWFp8j33HbUhO2wglHWadCY\"",
+		"mtime": "2026-12-23T14:45:29.362Z",
+		"size": 1648,
+		"path": "../public/assets/contact-DCUv2iL2.js"
+	},
 	"/favicon.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"29d-eDE903BGtO79IsmpqIwLLKv2bsI\"",
-		"mtime": "2026-12-13T16:06:30.994Z",
+		"mtime": "2026-12-13T18:36:49.801Z",
 		"size": 669,
 		"path": "../public/favicon.svg"
+	},
+	"/assets/routes-flNWcNRv.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"4c81-ZHxgulbIffMduciHXCP3BRs166A\"",
+		"mtime": "2026-12-23T14:45:29.362Z",
+		"size": 19585,
+		"path": "../public/assets/routes-flNWcNRv.js"
+	},
+	"/assets/about-Cb1XUwod.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"528-AMBNPLcQje88LsyW1XFm/ILWfoQ\"",
+		"mtime": "2026-12-23T14:45:29.362Z",
+		"size": 1320,
+		"path": "../public/assets/about-Cb1XUwod.js"
 	},
 	"/og.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"d831-+tBR7wKUwqAELhqaebA/H1ilugI\"",
-		"mtime": "2026-12-13T16:06:30.994Z",
+		"mtime": "2026-12-13T18:36:49.818Z",
 		"size": 55345,
 		"path": "../public/og.jpg"
 	},
-	"/__grok/icon-180.png": {
-		"type": "image/png",
-		"etag": "\"834-Xk8vfS0DTFn7ggtkfEduWTcNWGE\"",
-		"mtime": "2026-12-13T16:06:30.990Z",
-		"size": 2100,
-		"path": "../public/__grok/icon-180.png"
-	},
-	"/assets/index-C3RrYoWp.js": {
+	"/assets/site-chrome-B1rGNr6o.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"6d042-8YB3wS5wOC5w+8zPJ9CPgICvT/A\"",
-		"mtime": "2026-12-13T16:06:30.618Z",
-		"size": 446530,
-		"path": "../public/assets/index-C3RrYoWp.js"
+		"etag": "\"1168-o3myOUazF0L9zNz8e/iRduJ4QUI\"",
+		"mtime": "2026-12-23T14:45:29.362Z",
+		"size": 4456,
+		"path": "../public/assets/site-chrome-B1rGNr6o.js"
 	},
-	"/assets/routes-CLHVHg55.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"5a42-SDBekacACgsbxsnGHIM6VMsoUMI\"",
-		"mtime": "2026-12-13T16:06:30.618Z",
-		"size": 23106,
-		"path": "../public/assets/routes-CLHVHg55.js"
-	},
-	"/assets/styles-DdflUaPl.css": {
+	"/assets/styles-CNaRolIR.css": {
 		"type": "text/css; charset=utf-8",
-		"etag": "\"747a-S+TxNskyxrmLFqH09k30hoI6aNI\"",
-		"mtime": "2026-12-13T16:06:30.618Z",
-		"size": 29818,
-		"path": "../public/assets/styles-DdflUaPl.css"
+		"etag": "\"753d-dYA0glJX0B837lQ2r1Aot1bcB8Q\"",
+		"mtime": "2026-12-23T14:45:29.362Z",
+		"size": 30013,
+		"path": "../public/assets/styles-CNaRolIR.css"
+	},
+	"/assets/terms-BHX_IK2I.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"3f0-/Y4oMCQf3xUJkNToLRz/OXbLL1Y\"",
+		"mtime": "2026-12-23T14:45:29.362Z",
+		"size": 1008,
+		"path": "../public/assets/terms-BHX_IK2I.js"
+	},
+	"/media/cybertruck.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"59053-OyfegkoBwFVtLinDSi1JHl9JJQc\"",
+		"mtime": "2026-12-13T18:36:50.147Z",
+		"size": 364627,
+		"path": "../public/media/cybertruck.jpg"
+	},
+	"/assets/index-s3dTKguX.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"6efed-ORc4y96rziqGFrTsNpeXyf73Vxc\"",
+		"mtime": "2026-12-23T14:45:29.362Z",
+		"size": 454637,
+		"path": "../public/assets/index-s3dTKguX.js"
+	},
+	"/media/cabin-comfort.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"79ec7-FWV6EykdvId1K+WonbHxtG6O4iY\"",
+		"mtime": "2026-12-13T18:36:50.109Z",
+		"size": 499399,
+		"path": "../public/media/cabin-comfort.jpg"
+	},
+	"/media/armor-shine.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"64b45-/kSnBiBiZXKzrK4SJP0rcP5W2J4\"",
+		"mtime": "2026-12-13T18:36:50.090Z",
+		"size": 412485,
+		"path": "../public/media/armor-shine.jpg"
 	},
 	"/brand/logo-mark.png": {
 		"type": "image/png",
 		"etag": "\"c5dc-dVEP5d6vX8nHaTGdnXkahv9DEiY\"",
-		"mtime": "2026-12-13T16:06:30.990Z",
+		"mtime": "2026-12-13T18:36:50.008Z",
 		"size": 50652,
 		"path": "../public/brand/logo-mark.png"
+	},
+	"/media/ceramic.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"38e4c-fTAWehyulT2m4RCm/y1yzw4svhQ\"",
+		"mtime": "2026-12-13T18:36:50.129Z",
+		"size": 233036,
+		"path": "../public/media/ceramic.jpg"
 	},
 	"/brand/logo-og.png": {
 		"type": "image/png",
 		"etag": "\"cffb-X0raFFtsOsWmC2pDQmkysJOIwps\"",
-		"mtime": "2026-12-13T16:06:30.994Z",
+		"mtime": "2026-12-13T18:36:50.026Z",
 		"size": 53243,
 		"path": "../public/brand/logo-og.png"
 	},
 	"/brand/logo.png": {
 		"type": "image/png",
 		"etag": "\"c5dc-dVEP5d6vX8nHaTGdnXkahv9DEiY\"",
-		"mtime": "2026-12-13T16:06:30.994Z",
+		"mtime": "2026-12-13T18:36:50.042Z",
 		"size": 50652,
 		"path": "../public/brand/logo.png"
+	},
+	"/__grok/icon-180.png": {
+		"type": "image/png",
+		"etag": "\"834-Xk8vfS0DTFn7ggtkfEduWTcNWGE\"",
+		"mtime": "2026-12-13T18:36:49.850Z",
+		"size": 2100,
+		"path": "../public/__grok/icon-180.png"
 	},
 	"/brand/logo.webp": {
 		"type": "image/webp",
 		"etag": "\"1f00-QvQcoD1DV1bMUJmiusLRPerkVAg\"",
-		"mtime": "2026-12-13T16:06:30.994Z",
+		"mtime": "2026-12-13T18:36:50.058Z",
 		"size": 7936,
 		"path": "../public/brand/logo.webp"
 	},
-	"/media/armor-shine.jpg": {
+	"/media/rhino-refresh.jpg": {
 		"type": "image/jpeg",
-		"etag": "\"64b45-/kSnBiBiZXKzrK4SJP0rcP5W2J4\"",
-		"mtime": "2026-12-13T16:06:30.990Z",
-		"size": 412485,
-		"path": "../public/media/armor-shine.jpg"
-	},
-	"/media/cabin-comfort.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"79ec7-FWV6EykdvId1K+WonbHxtG6O4iY\"",
-		"mtime": "2026-12-13T16:06:30.994Z",
-		"size": 499399,
-		"path": "../public/media/cabin-comfort.jpg"
-	},
-	"/media/ceramic.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"38e4c-fTAWehyulT2m4RCm/y1yzw4svhQ\"",
-		"mtime": "2026-12-13T16:06:30.994Z",
-		"size": 233036,
-		"path": "../public/media/ceramic.jpg"
-	},
-	"/media/cybertruck.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"59053-OyfegkoBwFVtLinDSi1JHl9JJQc\"",
-		"mtime": "2026-12-13T16:06:30.994Z",
-		"size": 364627,
-		"path": "../public/media/cybertruck.jpg"
-	},
-	"/__grok/install/styles.css": {
-		"type": "text/css; charset=utf-8",
-		"etag": "\"1a3d-VUsWOMAheo1/P30EqU5qaIkyvIQ\"",
-		"mtime": "2026-12-13T16:06:30.990Z",
-		"size": 6717,
-		"path": "../public/__grok/install/styles.css"
-	},
-	"/media/areas/chesapeake.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"1beda-Laxkhov6c+Em8/BGUpzKcPDcUow\"",
-		"mtime": "2026-12-13T16:06:30.990Z",
-		"size": 114394,
-		"path": "../public/media/areas/chesapeake.jpg"
-	},
-	"/media/areas/hampton.jpeg": {
-		"type": "image/jpeg",
-		"etag": "\"687f-tzfGjMPMDeOHVhM4nHNcDW+1QIg\"",
-		"mtime": "2026-12-13T16:06:31.002Z",
-		"size": 26751,
-		"path": "../public/media/areas/hampton.jpeg"
-	},
-	"/media/areas/norfolk.jpeg": {
-		"type": "image/jpeg",
-		"etag": "\"a47c-VYV7o+lKpLAjsqJMvu0FY3DtbzE\"",
-		"mtime": "2026-12-13T16:06:31.002Z",
-		"size": 42108,
-		"path": "../public/media/areas/norfolk.jpeg"
-	},
-	"/media/areas/north-carolina.jpeg": {
-		"type": "image/jpeg",
-		"etag": "\"15b5d-Vw5g9+DZg8vtiL6yorJuqjxi++U\"",
-		"mtime": "2026-12-13T16:06:31.006Z",
-		"size": 88925,
-		"path": "../public/media/areas/north-carolina.jpeg"
-	},
-	"/media/areas/portsmouth.jpeg": {
-		"type": "image/jpeg",
-		"etag": "\"afa3-cdCw6pdjZDMjMYMDjnG3sp6mIRo\"",
-		"mtime": "2026-12-13T16:06:31.006Z",
-		"size": 44963,
-		"path": "../public/media/areas/portsmouth.jpeg"
-	},
-	"/media/areas/vet-owned.png": {
-		"type": "image/png",
-		"etag": "\"6b31-3KNJ7KgK+I2N/CUJhbpCLMSvnv0\"",
-		"mtime": "2026-12-13T16:06:31.006Z",
-		"size": 27441,
-		"path": "../public/media/areas/vet-owned.png"
-	},
-	"/media/areas/vet.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"281b0-/F3NUebawdL0fcWiq0BUn/IGZ74\"",
-		"mtime": "2026-12-13T16:06:31.010Z",
-		"size": 164272,
-		"path": "../public/media/areas/vet.jpg"
-	},
-	"/media/interior.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"a3e35-O47d24BjAhkMabL6qgaoGl08xf0\"",
-		"mtime": "2026-12-13T16:06:30.998Z",
-		"size": 671285,
-		"path": "../public/media/interior.jpg"
+		"etag": "\"761fe-w5UU7OcfckEjAR1DYfcCEIN/9xI\"",
+		"mtime": "2026-12-23T14:07:17.234Z",
+		"size": 483838,
+		"path": "../public/media/rhino-refresh.jpg"
 	},
 	"/media/rhino-recharge.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"9b0ea-6NpdaX4w/8xSriircL5ev+C96F8\"",
-		"mtime": "2026-12-13T16:06:30.998Z",
+		"mtime": "2026-12-13T18:36:50.191Z",
 		"size": 635114,
 		"path": "../public/media/rhino-recharge.jpg"
+	},
+	"/media/interior.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"a3e35-O47d24BjAhkMabL6qgaoGl08xf0\"",
+		"mtime": "2026-12-13T18:36:50.167Z",
+		"size": 671285,
+		"path": "../public/media/interior.jpg"
 	},
 	"/media/rhino-reset.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"92ce1-Fhy550EizujL+qTv5OFG0db/pZs\"",
-		"mtime": "2026-12-13T16:06:31.002Z",
+		"mtime": "2026-12-13T18:36:50.215Z",
 		"size": 601313,
 		"path": "../public/media/rhino-reset.jpg"
+	},
+	"/media/areas/norfolk.jpeg": {
+		"type": "image/jpeg",
+		"etag": "\"a47c-VYV7o+lKpLAjsqJMvu0FY3DtbzE\"",
+		"mtime": "2026-12-13T18:36:50.273Z",
+		"size": 42108,
+		"path": "../public/media/areas/norfolk.jpeg"
+	},
+	"/media/areas/hampton.jpeg": {
+		"type": "image/jpeg",
+		"etag": "\"687f-tzfGjMPMDeOHVhM4nHNcDW+1QIg\"",
+		"mtime": "2026-12-13T18:36:50.256Z",
+		"size": 26751,
+		"path": "../public/media/areas/hampton.jpeg"
+	},
+	"/media/areas/north-carolina.jpeg": {
+		"type": "image/jpeg",
+		"etag": "\"15b5d-Vw5g9+DZg8vtiL6yorJuqjxi++U\"",
+		"mtime": "2026-12-13T18:36:50.293Z",
+		"size": 88925,
+		"path": "../public/media/areas/north-carolina.jpeg"
+	},
+	"/media/areas/vet-owned.png": {
+		"type": "image/png",
+		"etag": "\"6b31-3KNJ7KgK+I2N/CUJhbpCLMSvnv0\"",
+		"mtime": "2026-12-13T18:36:50.322Z",
+		"size": 27441,
+		"path": "../public/media/areas/vet-owned.png"
+	},
+	"/media/areas/portsmouth.jpeg": {
+		"type": "image/jpeg",
+		"etag": "\"afa3-cdCw6pdjZDMjMYMDjnG3sp6mIRo\"",
+		"mtime": "2026-12-13T18:36:50.310Z",
+		"size": 44963,
+		"path": "../public/media/areas/portsmouth.jpeg"
+	},
+	"/media/areas/chesapeake.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"1beda-Laxkhov6c+Em8/BGUpzKcPDcUow\"",
+		"mtime": "2026-12-13T18:36:50.241Z",
+		"size": 114394,
+		"path": "../public/media/areas/chesapeake.jpg"
 	},
 	"/media/areas/virginia-beach.webp": {
 		"type": "image/webp",
 		"etag": "\"fce6-diUo9Ge46WYIjTOe0rXsI3RfvZc\"",
-		"mtime": "2026-12-13T16:06:31.010Z",
+		"mtime": "2026-12-13T18:36:50.358Z",
 		"size": 64742,
 		"path": "../public/media/areas/virginia-beach.webp"
+	},
+	"/media/areas/vet.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"281b0-/F3NUebawdL0fcWiq0BUn/IGZ74\"",
+		"mtime": "2026-12-13T18:36:50.340Z",
+		"size": 164272,
+		"path": "../public/media/areas/vet.jpg"
 	},
 	"/media/work/acura.webp": {
 		"type": "image/webp",
 		"etag": "\"59b4a-eAV+UO3FwLaRkRKJW/S0cHwxt10\"",
-		"mtime": "2026-12-13T16:06:30.994Z",
+		"mtime": "2026-12-13T18:36:50.390Z",
 		"size": 367434,
 		"path": "../public/media/work/acura.webp"
 	},
 	"/media/work/corvette-black.webp": {
 		"type": "image/webp",
 		"etag": "\"3459e-EpEgBtn7IMkc6IlmVFf88aQcuBU\"",
-		"mtime": "2026-12-13T16:06:31.010Z",
+		"mtime": "2026-12-13T18:36:50.406Z",
 		"size": 214430,
 		"path": "../public/media/work/corvette-black.webp"
-	},
-	"/media/work/ford-interior.webp": {
-		"type": "image/webp",
-		"etag": "\"22190-UXDx5IN/UQiRpdK56TICvqQB/OA\"",
-		"mtime": "2026-12-13T16:06:31.014Z",
-		"size": 139664,
-		"path": "../public/media/work/ford-interior.webp"
 	},
 	"/media/work/explorer-interior.webp": {
 		"type": "image/webp",
 		"etag": "\"35e4a-fellSHhpGuZ+w/yxwM810kpfivM\"",
-		"mtime": "2026-12-13T16:06:31.014Z",
+		"mtime": "2026-12-13T18:36:50.435Z",
 		"size": 220746,
 		"path": "../public/media/work/explorer-interior.webp"
 	},
 	"/media/work/corvette-silver.webp": {
 		"type": "image/webp",
 		"etag": "\"39ec4-Q6Sg41OGQXSoRZDhuCezehO/GT8\"",
-		"mtime": "2026-12-13T16:06:31.010Z",
+		"mtime": "2026-12-13T18:36:50.422Z",
 		"size": 237252,
 		"path": "../public/media/work/corvette-silver.webp"
 	},
-	"/media/work/ram-blue.webp": {
+	"/media/work/ford-interior.webp": {
 		"type": "image/webp",
-		"etag": "\"27ab2-rztP014yBwQ8WIEaevvMiowfJ1s\"",
-		"mtime": "2026-12-13T16:06:31.014Z",
-		"size": 162482,
-		"path": "../public/media/work/ram-blue.webp"
+		"etag": "\"22190-UXDx5IN/UQiRpdK56TICvqQB/OA\"",
+		"mtime": "2026-12-13T18:36:50.459Z",
+		"size": 139664,
+		"path": "../public/media/work/ford-interior.webp"
 	},
 	"/media/work/f150.webp": {
 		"type": "image/webp",
 		"etag": "\"2ebda-x+Nq7Q0FF3o/sQ0g8plI5F5zDGI\"",
-		"mtime": "2026-12-13T16:06:31.014Z",
+		"mtime": "2026-12-13T18:36:50.448Z",
 		"size": 191450,
 		"path": "../public/media/work/f150.webp"
 	},
 	"/media/work/lucid.webp": {
 		"type": "image/webp",
 		"etag": "\"62f14-1jFKY/mynal7jm6Q+OyegaEYooM\"",
-		"mtime": "2026-12-13T16:06:31.014Z",
+		"mtime": "2026-12-13T18:36:50.470Z",
 		"size": 405268,
 		"path": "../public/media/work/lucid.webp"
+	},
+	"/media/work/ram-blue.webp": {
+		"type": "image/webp",
+		"etag": "\"27ab2-rztP014yBwQ8WIEaevvMiowfJ1s\"",
+		"mtime": "2026-12-13T18:36:50.481Z",
+		"size": 162482,
+		"path": "../public/media/work/ram-blue.webp"
+	},
+	"/media/work/silverado.webp": {
+		"type": "image/webp",
+		"etag": "\"366fa-3w4sMh9B6DC0YiAyg9m1NCuzY3U\"",
+		"mtime": "2026-12-13T18:36:50.516Z",
+		"size": 222970,
+		"path": "../public/media/work/silverado.webp"
 	},
 	"/media/work/subaru-front.webp": {
 		"type": "image/webp",
 		"etag": "\"2af22-civEJdnmz44YTduIQEbBP5UGK7I\"",
-		"mtime": "2026-12-13T16:06:31.022Z",
+		"mtime": "2026-12-13T18:36:50.526Z",
 		"size": 175906,
 		"path": "../public/media/work/subaru-front.webp"
 	},
 	"/media/work/subaru-rear.webp": {
 		"type": "image/webp",
 		"etag": "\"1627e-GH9shIviEeDTIosAEKXkZZlCks0\"",
-		"mtime": "2026-12-13T16:06:31.022Z",
+		"mtime": "2026-12-13T18:36:50.540Z",
 		"size": 90750,
 		"path": "../public/media/work/subaru-rear.webp"
 	},
 	"/media/work/ram-white.webp": {
 		"type": "image/webp",
 		"etag": "\"41f5a-qJ3/OFM9yh8nXkbCYTnasTvkOOc\"",
-		"mtime": "2026-12-13T16:06:31.018Z",
+		"mtime": "2026-12-13T18:36:50.505Z",
 		"size": 270170,
 		"path": "../public/media/work/ram-white.webp"
 	},
 	"/media/work/ram-red.webp": {
 		"type": "image/webp",
 		"etag": "\"4f72e-k92IEuzK83m63q5aqChw+Pkoxew\"",
-		"mtime": "2026-12-13T16:06:31.018Z",
+		"mtime": "2026-12-13T18:36:50.495Z",
 		"size": 325422,
 		"path": "../public/media/work/ram-red.webp"
-	},
-	"/media/work/silverado.webp": {
-		"type": "image/webp",
-		"etag": "\"366fa-3w4sMh9B6DC0YiAyg9m1NCuzY3U\"",
-		"mtime": "2026-12-13T16:06:31.022Z",
-		"size": 222970,
-		"path": "../public/media/work/silverado.webp"
-	},
-	"/media/work/toyota.webp": {
-		"type": "image/webp",
-		"etag": "\"306cc-yJ7xL78tX++4y1cJhUcaUNDGu+c\"",
-		"mtime": "2026-12-13T16:06:31.022Z",
-		"size": 198348,
-		"path": "../public/media/work/toyota.webp"
 	},
 	"/media/work/toyota-interior.webp": {
 		"type": "image/webp",
 		"etag": "\"1a114-NB/1ZuH9Njdu/gr+JVwcYAy04Rc\"",
-		"mtime": "2026-12-13T16:06:31.022Z",
+		"mtime": "2026-12-13T18:36:50.554Z",
 		"size": 106772,
 		"path": "../public/media/work/toyota-interior.webp"
+	},
+	"/media/work/toyota.webp": {
+		"type": "image/webp",
+		"etag": "\"306cc-yJ7xL78tX++4y1cJhUcaUNDGu+c\"",
+		"mtime": "2026-12-13T18:36:50.568Z",
+		"size": 198348,
+		"path": "../public/media/work/toyota.webp"
+	},
+	"/media/work/urus.webp": {
+		"type": "image/webp",
+		"etag": "\"61018-Gv5XSGSG6fnFnLEYeEpCHZZqUA4\"",
+		"mtime": "2026-12-13T18:36:50.580Z",
+		"size": 397336,
+		"path": "../public/media/work/urus.webp"
+	},
+	"/media/work/volvo.webp": {
+		"type": "image/webp",
+		"etag": "\"36156-2108JxGXGL5+Bdz5A77SWnWSPjY\"",
+		"mtime": "2026-12-13T18:36:50.600Z",
+		"size": 221526,
+		"path": "../public/media/work/volvo.webp"
+	},
+	"/.well-known/mcp/server-card.json": {
+		"type": "application/json",
+		"etag": "\"63c-GSbU4OzMD1WD6W/m5k7F3BWzmr4\"",
+		"mtime": "2026-12-23T14:44:28.185Z",
+		"size": 1596,
+		"path": "../public/.well-known/mcp/server-card.json"
+	},
+	"/__grok/install/styles.css": {
+		"type": "text/css; charset=utf-8",
+		"etag": "\"1a3d-VUsWOMAheo1/P30EqU5qaIkyvIQ\"",
+		"mtime": "2026-12-13T18:36:49.872Z",
+		"size": 6717,
+		"path": "../public/__grok/install/styles.css"
 	},
 	"/__grok/install/assets/homescreen/glass-puzzle.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"713-AP2wG8KChAGjse1Fn+f/+vDN+sQ\"",
-		"mtime": "2026-12-13T16:06:31.026Z",
+		"mtime": "2026-12-13T18:36:49.907Z",
 		"size": 1811,
 		"path": "../public/__grok/install/assets/homescreen/glass-puzzle.svg"
 	},
 	"/__grok/install/assets/homescreen/glass-share.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"954-jb3ATcKjqgMOYrA/4w1v21j0Jvg\"",
-		"mtime": "2026-12-13T16:06:31.026Z",
+		"mtime": "2026-12-13T18:36:49.918Z",
 		"size": 2388,
 		"path": "../public/__grok/install/assets/homescreen/glass-share.svg"
 	},
 	"/__grok/install/assets/homescreen/logo-grok.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"423-5mXO+yh9KW40jM3to5JlWPhxNK8\"",
-		"mtime": "2026-12-13T16:06:31.026Z",
+		"mtime": "2026-12-13T18:36:49.936Z",
 		"size": 1059,
 		"path": "../public/__grok/install/assets/homescreen/logo-grok.svg"
-	},
-	"/media/work/urus.webp": {
-		"type": "image/webp",
-		"etag": "\"61018-Gv5XSGSG6fnFnLEYeEpCHZZqUA4\"",
-		"mtime": "2026-12-13T16:06:31.022Z",
-		"size": 397336,
-		"path": "../public/media/work/urus.webp"
-	},
-	"/__grok/install/assets/homescreen/ob-ipad.png": {
-		"type": "image/png",
-		"etag": "\"18dd3-wlRwrpmBImStuiu+4poVz7ANin4\"",
-		"mtime": "2026-12-13T16:06:31.026Z",
-		"size": 101843,
-		"path": "../public/__grok/install/assets/homescreen/ob-ipad.png"
-	},
-	"/media/work/volvo.webp": {
-		"type": "image/webp",
-		"etag": "\"36156-2108JxGXGL5+Bdz5A77SWnWSPjY\"",
-		"mtime": "2026-12-13T16:06:31.022Z",
-		"size": 221526,
-		"path": "../public/media/work/volvo.webp"
 	},
 	"/__grok/install/assets/homescreen/plus.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"961-sSBPunx/13vbMNAlPxb7UeO3l3A\"",
-		"mtime": "2026-12-13T16:06:31.026Z",
+		"mtime": "2026-12-13T18:36:49.978Z",
 		"size": 2401,
 		"path": "../public/__grok/install/assets/homescreen/plus.svg"
+	},
+	"/__grok/install/assets/homescreen/ob-ipad.png": {
+		"type": "image/png",
+		"etag": "\"18dd3-wlRwrpmBImStuiu+4poVz7ANin4\"",
+		"mtime": "2026-12-13T18:36:49.953Z",
+		"size": 101843,
+		"path": "../public/__grok/install/assets/homescreen/ob-ipad.png"
 	},
 	"/__grok/install/assets/homescreen/ob-phone.png": {
 		"type": "image/png",
 		"etag": "\"194bc-oZradWHIHO68q2glHU0Gk5ttpWA\"",
-		"mtime": "2026-12-13T16:06:31.026Z",
+		"mtime": "2026-12-13T18:36:49.967Z",
 		"size": 103612,
 		"path": "../public/__grok/install/assets/homescreen/ob-phone.png"
 	}
@@ -440,6 +503,334 @@ var static_default = defineHandler((event) => {
 	if (asset.size > 0 && !event.res.headers.has("Content-Length")) event.res.headers.set("Content-Length", asset.size.toString());
 	return readAsset(id);
 });
+// scripts/agent-content.mjs
+var SITE = "https://rhinoridesllc.com";
+var business = {
+	name: "Rhino Rides LLC",
+	phone: "757.276.1298",
+	phoneTel: "tel:+17572761298",
+	email: "rhinoridesllc@gmail.com",
+	hours: "Calls every day, 8 am-8 pm. Detailing Saturday & Sunday, 8 am-8 pm.",
+	address: "2811 Number 10 Lane, Chesapeake, VA 23323",
+	areas: "Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, and portions of North Carolina",
+	tagline: "Detailed. Convenient. Professional."
+};
+var packages = [
+	{
+		id: "recharge",
+		name: "Rhino Recharge",
+		subtitle: "Exterior Ceramic Coating",
+		prices: {
+			small: 790,
+			medium: 890,
+			large: 1040,
+			xl: 1190
+		},
+		bookUrl: "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5442767/new"
+	},
+	{
+		id: "reset",
+		name: "Rhino Reset",
+		subtitle: "Complete Interior & Exterior",
+		prices: {
+			small: 290,
+			medium: 340,
+			large: 390,
+			xl: 440
+		},
+		bookUrl: "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5442766/new"
+	},
+	{
+		id: "armor",
+		name: "Armor Shine",
+		subtitle: "Exterior-Only",
+		prices: {
+			small: 170,
+			medium: 190,
+			large: 210,
+			xl: 230
+		},
+		bookUrl: "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5442772/new"
+	},
+	{
+		id: "cabin",
+		name: "Cabin Comfort",
+		subtitle: "Interior-Only",
+		prices: {
+			small: 170,
+			medium: 190,
+			large: 210,
+			xl: 230
+		},
+		bookUrl: "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5442779/new"
+	},
+	{
+		id: "refresh",
+		name: "Rhino Refresh",
+		subtitle: "Interior & Exterior Maintenance",
+		prices: {
+			small: 150,
+			medium: 165,
+			large: 185,
+			xl: 200
+		},
+		bookUrl: "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5443180/new"
+	}
+];
+var toolDefs = [
+	{
+		name: "get_business_info",
+		description: "Phone, email, hours, and service area for Rhino Rides.",
+		inputSchema: {
+			type: "object",
+			properties: {},
+			additionalProperties: false
+		}
+	},
+	{
+		name: "list_packages",
+		description: "List detailing packages and the price for a vehicle size.",
+		inputSchema: {
+			type: "object",
+			properties: { size: {
+				type: "string",
+				enum: [
+					"small",
+					"medium",
+					"large",
+					"xl"
+				]
+			} },
+			additionalProperties: false
+		}
+	},
+	{
+		name: "get_booking_link",
+		description: "Booking URL for a package id: recharge, reset, armor, cabin, or refresh.",
+		inputSchema: {
+			type: "object",
+			properties: { packageId: { type: "string" } },
+			required: ["packageId"],
+			additionalProperties: false
+		}
+	}
+];
+var serverCard = {
+	$schema: "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+	name: "Rhino Rides",
+	version: "1.0.0",
+	endpoint: `${SITE}/mcp`,
+	protocolVersion: "2025-06-18",
+	serverInfo: {
+		name: "rhino-rides",
+		title: "Rhino Rides",
+		version: "1.0.0"
+	},
+	description: "Packages, prices, hours, and booking links for Rhino Rides mobile auto detailing.",
+	documentationUrl: `${SITE}/llms.txt`,
+	transport: {
+		type: "streamable-http",
+		endpoint: `${SITE}/mcp`
+	},
+	capabilities: { tools: { listChanged: false } },
+	tools: toolDefs
+};
+/** @param {{ prices: { small: number, medium: number, large: number, xl: number } }} pkg */
+function pricesLine(pkg) {
+	return `Small $${pkg.prices.small}, Medium $${pkg.prices.medium}, Large $${pkg.prices.large}, Extra Large $${pkg.prices.xl}`;
+}
+/** @param {string} pathname */
+function markdownFor(pathname) {
+	const path = pathname.replace(/\/$/, "") || "/";
+	const links = `- [Home](${SITE}/): packages and prices
+- [About](${SITE}/about): who we are
+- [Contact](${SITE}/contact): phone, email, and hours
+- [Terms](${SITE}/terms): booking terms`;
+	if (path === "/about") return `# About Rhino Rides
+
+${business.tagline}
+
+Rhino Rides LLC is a veteran-owned mobile auto detailing company in Chesapeake, Virginia. We come to the driveway, the work lot, or an apartment. Customers can also drop a car at our garage in Chesapeake and get a shuttle both ways.
+
+Service area: ${business.areas}.
+
+${links}
+`;
+	if (path === "/contact") return `# Contact Rhino Rides
+
+- Phone: [${business.phone}](${business.phoneTel})
+- Email: [${business.email}](mailto:${business.email})
+- Hours: ${business.hours}
+- Address: ${business.address}
+
+${links}
+`;
+	if (path === "/terms") return `# Terms
+
+- Please remove personal belongings and valuables from the vehicle before we arrive.
+- Cancellations need at least 24 hours' notice, or a $25 cancellation fee may apply.
+- Payment is due when the service is complete.
+- Not happy with the work? Let us know within 48 hours and we'll make it right.
+- Rhino Refresh is available for vehicles serviced with a Rhino Reset, Rhino Recharge, or Rhino Refresh within the last 90 days, or newer vehicles in maintained condition. Steam cleaning and leather conditioning are available as add-ons or included in Rhino Reset. Pet hair and sand may cost extra.
+
+${links}
+`;
+	if (path !== "/") return null;
+	const packageLines = packages.map((pkg) => {
+		const details = pkg.id === "refresh" ? " Recommended every 60–90 days. 90-day eligibility window. Interior wet dust of hard surfaces; no steam cleaning or leather conditioning included." : "";
+		return `- ${pkg.name} (${pkg.subtitle}): ${pricesLine(pkg)}.${details} Book: ${pkg.bookUrl}`;
+	}).join("\n");
+	return `# Rhino Rides
+
+> Veteran-owned mobile auto detailing and ceramic coating in Chesapeake, VA. ${business.tagline}
+
+- Phone: [${business.phone}](${business.phoneTel})
+- Email: [${business.email}](mailto:${business.email})
+- Hours: ${business.hours}
+- Service area: ${business.areas}
+
+## Packages
+
+${packageLines}
+
+## Pages
+
+${links}
+`;
+}
+/**
+* @param {string} name
+* @param {unknown} args
+*/
+function toolResult(name, args) {
+	const input = args && typeof args === "object" ? args : {};
+	if (name === "get_business_info") return business;
+	if (name === "list_packages") {
+		const size = [
+			"small",
+			"medium",
+			"large",
+			"xl"
+		].includes(input.size ?? "") ? input.size : "small";
+		return packages.map((pkg) => ({
+			id: pkg.id,
+			name: pkg.name,
+			subtitle: pkg.subtitle,
+			size,
+			price: pkg.prices[size],
+			bookUrl: pkg.bookUrl
+		}));
+	}
+	if (name === "get_booking_link") {
+		const id = String(input.packageId || "").toLowerCase();
+		const match = packages.find((pkg) => pkg.id === id || pkg.name.toLowerCase() === id);
+		if (!match) return { error: "Unknown package. Use recharge, reset, armor, cabin, or refresh." };
+		return {
+			name: match.name,
+			bookUrl: match.bookUrl
+		};
+	}
+	return { error: "Unknown tool" };
+}
+/** @param {string} body */
+function mcpResponse(body) {
+	let message;
+	try {
+		message = JSON.parse(body || "{}");
+	} catch {
+		return {
+			status: 400,
+			body: {
+				jsonrpc: "2.0",
+				error: {
+					code: -32700,
+					message: "Parse error"
+				},
+				id: null
+			}
+		};
+	}
+	const id = message.id ?? null;
+	if (message.method === "notifications/initialized") return {
+		status: 202,
+		body: null
+	};
+	if (message.method === "initialize") return {
+		status: 200,
+		body: {
+			jsonrpc: "2.0",
+			id,
+			result: {
+				protocolVersion: "2025-06-18",
+				capabilities: { tools: { listChanged: false } },
+				serverInfo: {
+					name: "rhino-rides",
+					version: "1.0.0"
+				}
+			}
+		}
+	};
+	if (message.method === "tools/list") return {
+		status: 200,
+		body: {
+			jsonrpc: "2.0",
+			id,
+			result: { tools: toolDefs }
+		}
+	};
+	if (message.method === "tools/call") {
+		const name = message.params?.name;
+		const result = toolResult(name, message.params?.arguments);
+		return {
+			status: 200,
+			body: {
+				jsonrpc: "2.0",
+				id,
+				result: {
+					content: [{
+						type: "text",
+						text: JSON.stringify(result)
+					}],
+					structuredContent: result
+				}
+			}
+		};
+	}
+	return {
+		status: 200,
+		body: {
+			jsonrpc: "2.0",
+			id,
+			error: {
+				code: -32601,
+				message: "Method not found"
+			}
+		}
+	};
+}
+/** @param {string | null} acceptHeader */
+function wantsMarkdown(acceptHeader) {
+	return String(acceptHeader || "").toLowerCase().includes("text/markdown");
+}
+// server/middleware/agent-routes.ts
+/** Production: markdown for agents, plus the MCP card and endpoint. */
+async function agentRoutes(event, next) {
+	const method = (event.req.method ?? "GET").toUpperCase();
+	const path = event.url.pathname;
+	if ((method === "GET" || method === "HEAD") && path === "/.well-known/mcp/server-card.json") return new Response(JSON.stringify(serverCard), { headers: { "content-type": "application/json; charset=utf-8" } });
+	if (path === "/mcp" && method === "POST") {
+		const result = mcpResponse(typeof event.req.text === "function" ? await event.req.text() : "");
+		return new Response(result.body == null ? null : JSON.stringify(result.body), {
+			status: result.status,
+			headers: { "content-type": "application/json; charset=utf-8" }
+		});
+	}
+	if ((method === "GET" || method === "HEAD") && wantsMarkdown(event.req.headers.get("accept"))) {
+		const markdown = markdownFor(path);
+		if (markdown) return new Response(method === "HEAD" ? null : markdown, { headers: { "content-type": "text/markdown; charset=utf-8" } });
+	}
+	return next();
+}
 // scripts/install-page.html?raw
 var install_page_default = "<!DOCTYPE html>\n<html lang=\"en\" class=\"device-desktop\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta\n      name=\"viewport\"\n      content=\"width=device-width, initial-scale=1, viewport-fit=cover\"\n    />\n    <meta name=\"color-scheme\" content=\"dark\" />\n    <meta name=\"theme-color\" content=\"#000000\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"{{APP_NAME}}\" />\n    <title>Add {{APP_NAME}} to your Home Screen</title>\n    <link rel=\"manifest\" href=\"/__grok/manifest.webmanifest\" />\n    <link rel=\"apple-touch-icon\" href=\"/__grok/icon-180.png\" />\n    <link rel=\"stylesheet\" href=\"/__grok/install/styles.css\" />\n    <script>\n      (function () {\n        var ua = navigator.userAgent || \"\";\n        var touch = navigator.maxTouchPoints || 0;\n        var isiPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && touch > 1);\n        var isiPhone = /iPhone|iPod/.test(ua);\n        var isIOS = isiPhone || isiPad;\n        var isAndroid = /Android/i.test(ua);\n        var isAndroidPhone = isAndroid && /Mobile/i.test(ua);\n        var isAndroidTablet = isAndroid && !/Mobile/i.test(ua);\n        var minSide = Math.min(screen.width || 0, screen.height || 0);\n        var maxSide = Math.max(screen.width || 0, screen.height || 0);\n\n        var type = \"desktop\";\n        if (isiPhone) type = \"phone\";\n        else if (isiPad || isAndroidTablet) type = \"tablet\";\n        else if (isAndroidPhone) type = \"phone\";\n        else if (touch > 0 && minSide > 0 && minSide <= 500) type = \"phone\";\n        else if (touch > 0 && minSide > 500 && maxSide <= 1400) type = \"tablet\";\n\n        var iosMajor = null;\n        var osToken = null;\n        var safariToken = null;\n        var iphoneOs = ua.match(/iPhone OS (\\d+)[._]/);\n        var ipadOs = ua.match(/CPU OS (\\d+)[._](\\d+) like Mac OS X/);\n        var safariVer = ua.match(/Version\\/(\\d+)[._]/);\n        if (iphoneOs) osToken = parseInt(iphoneOs[1], 10);\n        else if (ipadOs) osToken = parseInt(ipadOs[1], 10);\n        if (isIOS && safariVer) safariToken = parseInt(safariVer[1], 10);\n        if (osToken != null || safariToken != null) {\n          iosMajor = Math.max(osToken || 0, safariToken || 0);\n        }\n\n        var root = document.documentElement;\n        var classes = [\"device-\" + type];\n        if (iosMajor != null) {\n          root.dataset.ios = String(iosMajor);\n          classes.push(iosMajor >= 27 ? \"ios-27-plus\" : \"ios-below-27\");\n        }\n        root.className = classes.join(\" \");\n      })();\n    <\/script>\n  </head>\n  <body>\n    <div class=\"page\">\n      <header class=\"powered\" aria-label=\"Powered by Grok\">\n        <span class=\"powered-by\">Powered by</span>\n        <span class=\"powered-brand\">\n          <img\n            class=\"grok-logo\"\n            src=\"/__grok/install/assets/homescreen/logo-grok.svg\"\n            width=\"14\"\n            height=\"14\"\n            alt=\"\"\n          />\n          <span class=\"powered-grok\">Grok</span>\n        </span>\n      </header>\n\n      <main class=\"content\">\n        <div class=\"ob\" aria-hidden=\"true\">\n          <img\n            class=\"ob-img ob-phone\"\n            src=\"/__grok/install/assets/homescreen/ob-phone.png\"\n            width=\"338\"\n            height=\"294\"\n            alt=\"\"\n          />\n          <img\n            class=\"ob-img ob-ipad\"\n            src=\"/__grok/install/assets/homescreen/ob-ipad.png\"\n            width=\"634\"\n            height=\"294\"\n            alt=\"\"\n          />\n        </div>\n\n        <section class=\"copy\">\n          <h1>Add {{APP_NAME}} to your&nbsp;Home&nbsp;Screen</h1>\n\n          <div class=\"steps\">\n            <p class=\"step step-tap step-ios27\">\n              <span class=\"muted\">Tap</span>\n              <span class=\"glass glass--icon\" aria-hidden=\"true\">\n                <img src=\"/__grok/install/assets/homescreen/glass-puzzle.svg\" width=\"24\" height=\"24\" alt=\"\" />\n              </span>\n              <span class=\"muted loc loc-phone\">in the bottom bar, then</span>\n              <span class=\"muted loc loc-ipad\">in the tool bar, then</span>\n              <span class=\"glass glass--icon\" aria-hidden=\"true\">\n                <img src=\"/__grok/install/assets/homescreen/glass-share.svg\" width=\"24\" height=\"24\" alt=\"\" />\n              </span>\n            </p>\n\n            <p class=\"step step-tap step-ios-legacy\">\n              <span class=\"muted\">Tap</span>\n              <span class=\"glass glass--icon\" aria-hidden=\"true\">\n                <img src=\"/__grok/install/assets/homescreen/glass-share.svg\" width=\"24\" height=\"24\" alt=\"\" />\n              </span>\n              <span class=\"muted loc loc-phone\">in the bottom bar</span>\n              <span class=\"muted loc loc-ipad\">in the tool bar</span>\n            </p>\n\n            <p class=\"step step-select\">\n              <span class=\"muted\">Select</span>\n              <span class=\"add-label\">\n                <img\n                  class=\"plus-icon\"\n                  src=\"/__grok/install/assets/homescreen/plus.svg\"\n                  width=\"16\"\n                  height=\"16\"\n                  alt=\"\"\n                />\n                <span class=\"add-text\">Add to Home Screen</span>\n              </span>\n            </p>\n          </div>\n        </section>\n      </main>\n\n      <main class=\"content content-desktop\">\n        <section class=\"copy\">\n          <h1>Open this link on your iPhone&nbsp;or&nbsp;iPad</h1>\n          <p class=\"desktop-note\">\n            This page shows how to add {{APP_NAME}} to an iOS Home Screen.\n          </p>\n          <a class=\"desktop-open\" href=\"{{APP_URL}}\">Open {{APP_NAME}}</a>\n        </section>\n      </main>\n    </div>\n  </body>\n</html>\n";
 // \0virtual:grok-og-identity
@@ -879,32 +1270,33 @@ async function grokPwaMiddleware(event, next) {
 	return result;
 }
 // scripts/legacy-redirects.mjs
-/** Old WordPress URLs that should permanently land on the homepage. */
+/** Old WordPress URLs. /about, /contact, and /terms are real pages now. */
 var LEGACY_REDIRECT_TARGET = "https://rhinoridesllc.com/";
-var LEGACY = /* @__PURE__ */ new Set([
-	"/hamptonroads",
-	"/hamptonroads-ceramic",
-	"/hamptonroads-services",
-	"/hamptonroads-contactus",
-	"/hamptonroadsextra",
-	"/careers",
-	"/terms-and-conditions",
-	"/about",
-	"/about-us",
-	"/services",
-	"/contact",
-	"/contact-us",
-	"/gallery",
-	"/blog",
-	"/education",
-	"/landing"
+/** pathname -> absolute or site path */
+var LEGACY_REDIRECTS = Object.fromEntries([
+	...[
+		"/hamptonroads",
+		"/hamptonroads-ceramic",
+		"/hamptonroads-services",
+		"/hamptonroads-contactus",
+		"/hamptonroadsextra",
+		"/careers",
+		"/services",
+		"/gallery",
+		"/blog",
+		"/education",
+		"/landing"
+	].map((path) => [path, LEGACY_REDIRECT_TARGET]),
+	["/about-us", "/about"],
+	["/contact-us", "/contact"],
+	["/terms-and-conditions", "/terms"]
 ]);
-/** Pathname with or without a trailing slash. Returns the homepage, or "". */
+Object.keys(LEGACY_REDIRECTS);
+/** Pathname with or without a trailing slash. Returns a redirect target, or "". */
 /** @param {string} pathname */
 function legacyRedirectTarget(pathname) {
 	const path = String(pathname ?? "/");
-	const bare = path.length > 1 ? path.replace(/\/+$/, "") : path;
-	return LEGACY.has(bare) ? LEGACY_REDIRECT_TARGET : "";
+	return LEGACY_REDIRECTS[path.length > 1 ? path.replace(/\/+$/, "") : path] ?? "";
 }
 // server/middleware/legacy-redirects.ts
 /** Production: real HTTP 301s for the old WordPress URLs. */
@@ -1019,7 +1411,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $12 = [{
 		name: "redirect",
-		route: "/terms-and-conditions",
+		route: "/services",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1027,7 +1419,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $13 = [{
 		name: "redirect",
-		route: "/terms-and-conditions/",
+		route: "/services/",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1035,7 +1427,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $14 = [{
 		name: "redirect",
-		route: "/about",
+		route: "/gallery",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1043,7 +1435,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $15 = [{
 		name: "redirect",
-		route: "/about/",
+		route: "/gallery/",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1051,7 +1443,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $16 = [{
 		name: "redirect",
-		route: "/about-us",
+		route: "/blog",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1059,7 +1451,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $17 = [{
 		name: "redirect",
-		route: "/about-us/",
+		route: "/blog/",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1067,7 +1459,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $18 = [{
 		name: "redirect",
-		route: "/services",
+		route: "/education",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1075,7 +1467,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $19 = [{
 		name: "redirect",
-		route: "/services/",
+		route: "/education/",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1083,7 +1475,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $20 = [{
 		name: "redirect",
-		route: "/contact",
+		route: "/landing",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1091,7 +1483,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $21 = [{
 		name: "redirect",
-		route: "/contact/",
+		route: "/landing/",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1099,85 +1491,53 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $22 = [{
 		name: "redirect",
-		route: "/contact-us",
+		route: "/about-us",
 		handler: redirect,
 		options: {
-			"to": "https://rhinoridesllc.com/",
+			"to": "/about",
 			"status": 301
 		}
 	}], $23 = [{
 		name: "redirect",
-		route: "/contact-us/",
+		route: "/about-us/",
 		handler: redirect,
 		options: {
-			"to": "https://rhinoridesllc.com/",
+			"to": "/about",
 			"status": 301
 		}
 	}], $24 = [{
 		name: "redirect",
-		route: "/gallery",
+		route: "/contact-us",
 		handler: redirect,
 		options: {
-			"to": "https://rhinoridesllc.com/",
+			"to": "/contact",
 			"status": 301
 		}
 	}], $25 = [{
 		name: "redirect",
-		route: "/gallery/",
+		route: "/contact-us/",
 		handler: redirect,
 		options: {
-			"to": "https://rhinoridesllc.com/",
+			"to": "/contact",
 			"status": 301
 		}
 	}], $26 = [{
 		name: "redirect",
-		route: "/blog",
+		route: "/terms-and-conditions",
 		handler: redirect,
 		options: {
-			"to": "https://rhinoridesllc.com/",
+			"to": "/terms",
 			"status": 301
 		}
 	}], $27 = [{
 		name: "redirect",
-		route: "/blog/",
+		route: "/terms-and-conditions/",
 		handler: redirect,
 		options: {
-			"to": "https://rhinoridesllc.com/",
+			"to": "/terms",
 			"status": 301
 		}
 	}], $28 = [{
-		name: "redirect",
-		route: "/education",
-		handler: redirect,
-		options: {
-			"to": "https://rhinoridesllc.com/",
-			"status": 301
-		}
-	}], $29 = [{
-		name: "redirect",
-		route: "/education/",
-		handler: redirect,
-		options: {
-			"to": "https://rhinoridesllc.com/",
-			"status": 301
-		}
-	}], $30 = [{
-		name: "redirect",
-		route: "/landing",
-		handler: redirect,
-		options: {
-			"to": "https://rhinoridesllc.com/",
-			"status": 301
-		}
-	}], $31 = [{
-		name: "redirect",
-		route: "/landing/",
-		handler: redirect,
-		options: {
-			"to": "https://rhinoridesllc.com/",
-			"status": 301
-		}
-	}], $32 = [{
 		name: "headers",
 		route: "/assets/**",
 		handler: headers,
@@ -1204,52 +1564,46 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		} else if (p === "/careers") {
 			r.unshift({ data: $10 });
 			r.unshift({ data: $11 });
-		} else if (p === "/terms-and-conditions") {
+		} else if (p === "/services") {
 			r.unshift({ data: $12 });
 			r.unshift({ data: $13 });
-		} else if (p === "/about") {
+		} else if (p === "/gallery") {
 			r.unshift({ data: $14 });
 			r.unshift({ data: $15 });
-		} else if (p === "/about-us") {
+		} else if (p === "/blog") {
 			r.unshift({ data: $16 });
 			r.unshift({ data: $17 });
-		} else if (p === "/services") {
+		} else if (p === "/education") {
 			r.unshift({ data: $18 });
 			r.unshift({ data: $19 });
-		} else if (p === "/contact") {
+		} else if (p === "/landing") {
 			r.unshift({ data: $20 });
 			r.unshift({ data: $21 });
-		} else if (p === "/contact-us") {
+		} else if (p === "/about-us") {
 			r.unshift({ data: $22 });
 			r.unshift({ data: $23 });
-		} else if (p === "/gallery") {
+		} else if (p === "/contact-us") {
 			r.unshift({ data: $24 });
 			r.unshift({ data: $25 });
-		} else if (p === "/blog") {
+		} else if (p === "/terms-and-conditions") {
 			r.unshift({ data: $26 });
 			r.unshift({ data: $27 });
-		} else if (p === "/education") {
-			r.unshift({ data: $28 });
-			r.unshift({ data: $29 });
-		} else if (p === "/landing") {
-			r.unshift({ data: $30 });
-			r.unshift({ data: $31 });
 		}
 		let s = p.split("/");
 		if (s.length > 1) {
 			if (s[1] === "assets") r.unshift({
-				data: $32,
+				data: $28,
 				params: { "_": s.slice(2).join("/") }
 			});
 		}
 		return r;
 	};
 })();
-var _lazy_IO091Z = defineLazyEventHandler(() => import("./_chunks/ssr-renderer.mjs"));
+var _lazy_gvjPu6 = defineLazyEventHandler(() => import("./_chunks/ssr-renderer.mjs"));
 var findRoute = /* @__PURE__ */ (() => {
 	const data = {
 		route: "/**",
-		handler: _lazy_IO091Z
+		handler: _lazy_gvjPu6
 	};
 	return ((_m, p) => {
 		return {
@@ -1260,6 +1614,7 @@ var findRoute = /* @__PURE__ */ (() => {
 })();
 var globalMiddleware = [
 	toEventHandler(static_default),
+	toEventHandler(agentRoutes),
 	toEventHandler(grokPwaMiddleware),
 	toEventHandler(legacyRedirects)
 ].filter(Boolean);

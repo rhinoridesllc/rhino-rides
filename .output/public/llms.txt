@@ -1,0 +1,26 @@
+# Rhino Rides
+
+> Veteran-owned mobile auto detailing and ceramic coating in Chesapeake, VA. Detailed. Convenient. Professional.
+
+Rhino Rides LLC comes to the driveway, the work lot, or an apartment across Hampton Roads. Calls every day, 8 am-8 pm. Detailing is Saturday and Sunday, 8 am-8 pm.
+
+- Phone: 757.276.1298
+- Email: rhinoridesllc@gmail.com
+- Address: 2811 Number 10 Lane, Chesapeake, VA 23323
+
+## Packages
+
+- [Rhino Recharge](https://rhinoridesllc.com/#recharge): exterior ceramic coating, from $790
+- [Rhino Reset](https://rhinoridesllc.com/#reset): complete interior and exterior, from $290
+- [Armor Shine](https://rhinoridesllc.com/#armor): exterior only, from $170
+- [Cabin Comfort](https://rhinoridesllc.com/#cabin): interior only, from $170
+- [Rhino Refresh](https://rhinoridesllc.com/#refresh): interior and exterior maintenance, from $150. Small $150, Medium $165, Large $185, Extra Large $200. Recommended every 60–90 days. Available within a 90-day eligibility window. Interior includes a wet dust of hard surfaces; steam cleaning and leather conditioning are not included.
+
+## Pages
+
+- [Home](https://rhinoridesllc.com/): packages, prices, and booking
+- [About](https://rhinoridesllc.com/about): who we are
+- [Contact](https://rhinoridesllc.com/contact): phone, email, and hours
+- [Terms](https://rhinoridesllc.com/terms): booking terms
+
+Agents can request these pages with `Accept: text/markdown`.

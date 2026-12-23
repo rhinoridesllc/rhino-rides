@@ -107,7 +107,7 @@ export const FAQS = [
   },
   {
     q: "What does it cost?",
-    a: "Armor Shine and Cabin Comfort start at $170. Rhino Reset, the full interior and exterior, starts at $290. Rhino Recharge ceramic coating starts at $790. The price on each card updates when you change the size. Rhino Refresh, interior and exterior maintenance, starts at $175.",
+    a: "Armor Shine and Cabin Comfort start at $170. Rhino Reset, the full interior and exterior, starts at $290. Rhino Recharge ceramic coating starts at $790. The price on each card updates when you change the size. The Rhino Refresh starts at $150 for a sedan or coupe, $165 for a 2-row crossover or small truck, $185 for a 3-row SUV, full-size truck, or minivan, and $200 for a large van or heavy-duty truck.",
   },
   {
     q: "We live near the water. What actually helps?",
@@ -123,11 +123,11 @@ export const FAQS = [
   },
   {
     q: "What if the weather turns?",
-    a: "Exterior work needs a decent day. If the morning looks wrong for the job, we will call and move it. Or drop the car at our garage. We can shuttle you both ways, and the work does not have to wait on the sky.",
+    a: "Exterior work needs a decent day. If the morning looks wrong for the job, we will call and move it. Or drop the car at our garage in Chesapeake. We can shuttle you both ways, and the work does not have to wait on the sky.",
   },
   {
     q: "Can I drop the car off?",
-    a: "Yes. We have a garage. Drop it with us and we will shuttle you both ways.",
+    a: "Yes. Drop it at our garage in Chesapeake and we will shuttle you both ways.",
   },
   {
     q: "When are you open?",
@@ -255,7 +255,7 @@ export const PACKAGES: Package[] = [
     subtitle: "Interior & Exterior Maintenance",
     ribbon: "Maintenance Detail · Every 60–90 Days",
     image: "/media/rhino-refresh.jpg",
-    prices: { small: 175, medium: 210, large: 240, xl: 275 },
+    prices: { small: 150, medium: 165, large: 185, xl: 200 },
     blurb:
       "Our interior and exterior maintenance detail for vehicles that are already in good shape. Recommended every 60–90 days to keep your vehicle fresh between full details.",
     items: [
@@ -265,14 +265,12 @@ export const PACKAGES: Package[] = [
       "Hand drying",
       "Exterior trim cleaned and dressed",
       "Polymer sealant or silica top-up for ceramic-coated vehicles",
-      "Clean, condition, and dress all hard surfaces and crevices",
-      "Clean, condition, and dress leather seats",
-      "Vent cleaning",
-      "Vacuum and light agitation of carpets and seats",
-      "Steam cleaning of hard surfaces",
-      "Streak-free windows and mirrors",
+      "Thorough vacuum",
+      "Rubber floor mats cleaned",
+      "Wet dust of hard surfaces",
+      "Interior windows and mirrors cleaned",
     ],
-    note: "Requires a Rhino Reset, Rhino Recharge, or Rhino Refresh within the last 90 days. Pet hair and sand may incur additional charge.",
+    note: "Available for vehicles serviced with a Rhino Reset, Rhino Recharge, or Rhino Refresh within the last 90 days, or newer vehicles in maintained condition. Steam cleaning and leather conditioning are available as add-ons or included in Rhino Reset. Pet hair and sand may incur an additional charge.",
     bookUrl:
       "https://clienthub.getjobber.com/hubs/5549bd9a-e17f-46f7-89fb-8c076f23a4da/public/requests/5443180/new",
   },

@@ -28,7 +28,7 @@ function TermsPage() {
           {POLICIES.map((policy) => (
             <li key={policy}>{policy}</li>
           ))}
-          <li>Rhino Refresh requires a Rhino Reset, Rhino Recharge, or Rhino Refresh within the last 90 days. Pet hair and sand may incur an additional charge.</li>
+          <li>Rhino Refresh is available for vehicles serviced with a Rhino Reset, Rhino Recharge, or Rhino Refresh within the last 90 days, or newer vehicles in maintained condition. Steam cleaning and leather conditioning are available as add-ons or included in Rhino Reset. Pet hair and sand may incur an additional charge.</li>
         </ul>
       </main>
       <SiteFooter />

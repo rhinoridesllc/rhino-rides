@@ -1,7 +1,7 @@
-import { n as SiteHeader, t as SiteFooter } from "./site-chrome-BA36-j3T.mjs";
-import { m as POLICIES } from "./router-DVjXw-GT.mjs";
+import { n as SiteHeader, t as SiteFooter } from "./site-chrome-6AjAPibZ.mjs";
+import { m as POLICIES } from "./router-B2bn892O.mjs";
 import { b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-// node_modules/.nitro/vite/services/ssr/assets/terms-BaoNOtBL.js
+// node_modules/.nitro/vite/services/ssr/assets/terms-JATj6K_T.js
 var import_jsx_runtime = require_jsx_runtime();
 function TermsPage() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {

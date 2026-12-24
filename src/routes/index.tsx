@@ -148,21 +148,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="border-y border-border bg-surface py-16">
-          <div className="mx-auto max-w-6xl px-4">
-            <h2 className="font-display text-4xl tracking-tight uppercase sm:text-5xl">This climate is hard on a car</h2>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-              {LOCAL.map((item) => (
-                <li key={item.title} className="rounded-[var(--radius-card)] border border-border bg-bg p-5">
-                  <h3 className="font-semibold">{item.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{item.body}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section id="packages" className="scroll-mt-20 py-16 md:py-20">
+        <section id="packages" className="scroll-mt-20 border-t border-border py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-4">
             <p className="text-sm font-semibold tracking-widest text-primary uppercase">Upfront pricing</p>
             <h2 className="mt-2 font-display text-4xl tracking-tight uppercase sm:text-5xl">Pick the size. See the price.</h2>
@@ -259,6 +245,20 @@ function Home() {
         </section>
 
         <WorkGallery />
+
+        <section className="border-y border-border bg-surface py-16">
+          <div className="mx-auto max-w-6xl px-4">
+            <h2 className="font-display text-4xl tracking-tight uppercase sm:text-5xl">This climate is hard on a car</h2>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {LOCAL.map((item) => (
+                <li key={item.title} className="rounded-[var(--radius-card)] border border-border bg-bg p-5">
+                  <h3 className="font-semibold">{item.title}</h3>
+                  <p className="mt-2 text-sm text-muted">{item.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         <section id="reviews" className="scroll-mt-20 border-t border-border bg-surface py-16">
           <div className="mx-auto max-w-6xl px-4">

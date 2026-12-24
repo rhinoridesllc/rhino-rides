@@ -1,9 +1,9 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { a as CERAMIC_POINTS, c as FAQS, d as PACKAGES, g as SIZES, h as REVIEWS, i as AREAS, l as GOOGLE_REVIEWS, m as POLICIES, n as ADDONS, u as HOURS_LINE, v as WORK, y as formatPrice } from "./router-DVjXw-GT.mjs";
-import { n as SiteHeader, t as SiteFooter } from "./site-chrome-BA36-j3T.mjs";
+import { a as CERAMIC_POINTS, c as FAQS, d as PACKAGES, g as SIZES, h as REVIEWS, i as AREAS, l as GOOGLE_REVIEWS, m as POLICIES, n as ADDONS, u as HOURS_LINE, v as WORK, y as formatPrice } from "./router-B2bn892O.mjs";
+import { n as SiteHeader, t as SiteFooter } from "./site-chrome-6AjAPibZ.mjs";
 import { Ht as require_react, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { c as ChevronLeft, i as Sparkles, r as Star, s as ChevronRight } from "../_libs/lucide-react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/routes-hpz28Z7o.js
+// node_modules/.nitro/vite/services/ssr/assets/routes-CnTORGgJ.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function SizePicker({ size, onChange }) {
@@ -336,30 +336,8 @@ function Home() {
 					})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
-					className: "border-y border-border bg-surface py-16",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mx-auto max-w-6xl px-4",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							className: "font-display text-4xl tracking-tight uppercase sm:text-5xl",
-							children: "This climate is hard on a car"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
-							className: "mt-8 grid gap-4 sm:grid-cols-2",
-							children: LOCAL.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
-								className: "rounded-[var(--radius-card)] border border-border bg-bg p-5",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
-									className: "font-semibold",
-									children: item.title
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "mt-2 text-sm text-muted",
-									children: item.body
-								})]
-							}, item.title))
-						})]
-					})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 					id: "packages",
-					className: "scroll-mt-20 py-16 md:py-20",
+					className: "scroll-mt-20 border-t border-border py-16 md:py-20",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "mx-auto max-w-6xl px-4",
 						children: [
@@ -552,6 +530,28 @@ function Home() {
 					})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WorkGallery, {}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
+					className: "border-y border-border bg-surface py-16",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "mx-auto max-w-6xl px-4",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "font-display text-4xl tracking-tight uppercase sm:text-5xl",
+							children: "This climate is hard on a car"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+							className: "mt-8 grid gap-4 sm:grid-cols-2",
+							children: LOCAL.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+								className: "rounded-[var(--radius-card)] border border-border bg-bg p-5",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+									className: "font-semibold",
+									children: item.title
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-2 text-sm text-muted",
+									children: item.body
+								})]
+							}, item.title))
+						})]
+					})
+				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 					id: "reviews",
 					className: "scroll-mt-20 border-t border-border bg-surface py-16",

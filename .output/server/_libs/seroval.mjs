@@ -1,27 +1,6 @@
-import { $ as SerovalUnsupportedNodeError, B as SYM_IS_CONCAT_SPREADABLE, C as CONSTANT_VAL, G as SerovalDeserializationError, H as SYM_TO_STRING_TAG, J as SerovalMissingPluginError, K as SerovalMalformedNodeError, L as SYMBOL_REF, O as PROMISE_CONSTRUCTOR, U as SerovalConflictedNodeIdError, V as SYM_ITERATOR, W as SerovalDepthLimitError, X as SerovalPluginValidationError, _t as streamToAsyncIterable, ft as isSequence, ht as sequenceToIterator, it as createSequence, lt as getReference, mt as resolvePlugins, nt as TEMPORAL_TYPE_NAME, pt as isStream, q as SerovalMissingInstanceError, st as deserializeString, tt as Stream, w as ERROR_CONSTRUCTOR, z as SYM_ASYNC_ITERATOR } from "./@tanstack/react-router+[...].mjs";
-import { l as decodeArrayBuffer, u as getTypedArrayConstructor } from "./@tanstack/router-core+[...].mjs";
-// node_modules/seroval/dist/read-C4xU9VWO.js
-function isValidKey(key) {
-	switch (key) {
-		case "constructor":
-		case "__proto__":
-		case "prototype":
-		case "__defineGetter__":
-		case "__defineSetter__":
-		case "__lookupGetter__":
-		case "__lookupSetter__": return false;
-		default: return true;
-	}
-}
-function isValidSymbol(symbol) {
-	switch (symbol) {
-		case SYM_ASYNC_ITERATOR:
-		case SYM_IS_CONCAT_SPREADABLE:
-		case SYM_TO_STRING_TAG:
-		case SYM_ITERATOR: return true;
-		default: return false;
-	}
-}
+import { A as PROMISE_CONSTRUCTOR, Dt as streamToAsyncIterable, E as ERROR_CONSTRUCTOR, G as SerovalBase64LimitError, H as SYM_IS_CONCAT_SPREADABLE, J as SerovalDeserializationError, K as SerovalConflictedNodeIdError, Q as SerovalMissingPluginError, S as BIG_INT_TYPED_ARRAY_CONSTRUCTOR, St as isStream, T as CONSTANT_VAL, Tt as sequenceToIterator, U as SYM_ITERATOR, V as SYM_ASYNC_ITERATOR, W as SYM_TO_STRING_TAG, X as SerovalMalformedNodeError, Z as SerovalMissingInstanceError, _t as getReference, at as Stream, et as SerovalPluginValidationError, gt as getProdMessage, ot as TEMPORAL_TYPE_NAME, pt as deserializeString, q as SerovalDepthLimitError, rt as SerovalUnsupportedNodeError, st as TYPED_ARRAY_CONSTRUCTOR, ut as createSequence, wt as resolvePlugins, xt as isSequence, z as SYMBOL_REF } from "./@tanstack/react-router+[...].mjs";
+import { d as decodeArrayBuffer, f as isArrayIndexKey, l as assertSerovalJSON, u as constructError } from "./@tanstack/router-core+[...].mjs";
+// node_modules/seroval/dist/id-range-BljHBafZ.js
 function isThenable(value) {
 	return !!value && (typeof value === "object" || typeof value === "function") && "then" in value && typeof value.then === "function";
 }
@@ -50,6 +29,28 @@ var ID_RANGE_FLOOR = 2 ** 20;
 function isIdInRange(id, declared) {
 	return id < ID_RANGE_FLOOR + 4 * declared;
 }
+// node_modules/seroval/dist/read-CcNbeFhT.js
+function isValidKey(key) {
+	switch (key) {
+		case "constructor":
+		case "__proto__":
+		case "prototype":
+		case "__defineGetter__":
+		case "__defineSetter__":
+		case "__lookupGetter__":
+		case "__lookupSetter__": return false;
+		default: return true;
+	}
+}
+function isValidSymbol(symbol) {
+	switch (symbol) {
+		case SYM_ASYNC_ITERATOR:
+		case SYM_IS_CONCAT_SPREADABLE:
+		case SYM_TO_STRING_TAG:
+		case SYM_ITERATOR: return true;
+		default: return false;
+	}
+}
 var DEFAULT_MAX_BASE64_LENGTH = 1e6;
 var MAX_BIGINT_LENGTH = 1e4;
 var MAX_REGEXP_SOURCE_LENGTH = 2e4;
@@ -61,21 +62,33 @@ function applyObjectFlag(obj, flag) {
 		default: return obj;
 	}
 }
-var DEFAULT_DEPTH_LIMIT = 1e3;
 var MAX_REGEXP_PROPERTY_ESCAPES = 32;
+var DEFAULT_MAX_SESSION_REGEXP_ESCAPES = 1024;
 var REGEXP_PROPERTY_ESCAPE = /\\[pP]\{/g;
 var REGEXP_EMOJI_ESCAPE = /\\p\{RGI_Emoji/g;
 function createBaseDeserializerContext(options) {
 	const maxBase64Length = options.maxBase64Length ?? DEFAULT_MAX_BASE64_LENGTH;
-	if (!Number.isSafeInteger(maxBase64Length) || maxBase64Length < 0) throw new RangeError("maxBase64Length must be a non-negative safe integer");
+	if (!Number.isSafeInteger(maxBase64Length) || maxBase64Length < 0) {
+		const error = new RangeError(getProdMessage("SRV019"));
+		throw Object.assign(error, { code: "SRV019" });
+	}
+	const maxSessionRegExpEscapes = options.maxSessionRegExpEscapes ?? DEFAULT_MAX_SESSION_REGEXP_ESCAPES;
+	if (!Number.isSafeInteger(maxSessionRegExpEscapes) || maxSessionRegExpEscapes < 0) {
+		const error = new RangeError(getProdMessage("SRV030"));
+		throw Object.assign(error, { code: "SRV030" });
+	}
 	const refs = options.refs ?? /* @__PURE__ */ new Map();
-	if (!("types" in refs)) Object.assign(refs, { types: /* @__PURE__ */ new Map() });
+	if (!("types" in refs)) Object.assign(refs, {
+		types: /* @__PURE__ */ new Map(),
+		regexpEscapes: 0
+	});
 	return {
 		plugins: options.plugins,
 		refs,
 		features: options.features ?? 127 ^ (options.disabledFeatures ?? 0),
-		depthLimit: options.depthLimit || DEFAULT_DEPTH_LIMIT,
+		depthLimit: options.depthLimit || 64,
 		maxBase64Length,
+		maxSessionRegExpEscapes,
 		regexpPropertyEscapes: MAX_REGEXP_PROPERTY_ESCAPES,
 		settlements: [],
 		declaredIds: refs.size
@@ -116,8 +129,8 @@ function guardIndexedValue(ctx, id) {
 		t: 4,
 		i: id
 	};
-	if (id < 0 || !Number.isInteger(id)) throw new SerovalMalformedNodeError(node);
-	if (!isIdInRange(id, ctx.declaredIds)) throw new SerovalMalformedNodeError(node);
+	if (id < 0 || !Number.isInteger(id)) throw new SerovalMalformedNodeError(node, "id must be a non-negative integer");
+	if (!isIdInRange(id, ctx.declaredIds)) throw new SerovalMalformedNodeError(node, "id is too far past the ids declared before it");
 	if (ctx.refs.has(id)) throw new SerovalConflictedNodeIdError(node);
 	ctx.declaredIds++;
 }
@@ -129,17 +142,22 @@ function assignIndexedValue(ctx, id, value) {
 	if (!marked || marked.has(id)) ctx.base.refs.set(id, value);
 	return value;
 }
+function deserializeIndexedValue(ctx, node) {
+	const refs = ctx.base.refs;
+	if (!refs.has(node.i)) throw new SerovalMalformedNodeError(node, "reference to an id that is not declared");
+	return refs.get(node.i);
+}
 function deserializeKnownValue(node, record, key) {
 	if (Object.hasOwn(record, key)) return record[key];
-	throw new SerovalMalformedNodeError(node);
+	throw new SerovalMalformedNodeError(node, "value is not a known one");
 }
 function deserializeReference(ctx, node) {
 	const value = getReference(deserializeString(node.s));
-	if (isForeignThenable(value)) throw new SerovalMalformedNodeError(node);
+	if (isForeignThenable(value)) throw new SerovalMalformedNodeError(node, "a reference cannot be a thenable");
 	return assignIndexedValue(ctx, node.i, value);
 }
 function validateNodeList(node, list) {
-	if (!Array.isArray(list)) throw new SerovalMalformedNodeError(node);
+	if (!Array.isArray(list)) throw new SerovalMalformedNodeError(node, "expected a list");
 }
 function deserializeArray(ctx, depth, node) {
 	const items = node.a;
@@ -150,11 +168,22 @@ function deserializeArray(ctx, depth, node) {
 		item = items[i];
 		if (item) result[i] = deserialize$1(ctx, depth, item);
 	}
+	deserializeDictionary(ctx, depth, node, result);
 	applyObjectFlag(result, node.o);
 	return result;
 }
+/**
+* The properties of an array node are the string keys that are not indices.
+* An index would replace an item, and `length` would resize the array or
+* throw. A symbol such as `Symbol.iterator` would make the array iterate other
+* values than its items. A key can be a node, so the decoded keys are checked.
+*/
+function validateArrayFields(node, fields) {
+	if (Object.getOwnPropertySymbols(fields).length > 0) throw new SerovalMalformedNodeError(node, "an array property cannot be a symbol");
+	for (const key of Object.keys(fields)) if (key === "length" || isArrayIndexKey(key)) throw new SerovalMalformedNodeError(node, "an array property cannot be an index or length");
+}
 function assignStringProperty(node, object, key, value) {
-	if (isThenMethod(key, value)) throw new SerovalMalformedNodeError(node);
+	if (isThenMethod(key, value)) throw new SerovalMalformedNodeError(node, "an object cannot have a then method");
 	if (isValidKey(key)) object[key] = value;
 	else Object.defineProperty(object, key, {
 		value,
@@ -184,7 +213,7 @@ function assignProperty(ctx, depth, object, key, value) {
 					object[actual] = deserialize$1(ctx, depth, value);
 				}
 				break;
-			default: throw new SerovalMalformedNodeError(key);
+			default: throw new SerovalMalformedNodeError(key, "property key must be a string or a symbol");
 		}
 	}
 }
@@ -192,7 +221,7 @@ function assignNodeType(ctx, id, type) {
 	ctx.base.refs.types.set(id, type);
 }
 function validateNodeType(ctx, node, id, type) {
-	if (ctx.base.refs.types.get(id) !== type) throw new SerovalMalformedNodeError(node);
+	if (ctx.base.refs.types.get(id) !== type) throw new SerovalMalformedNodeError(node, "the node it refers to has a different type");
 }
 function deserializeProperties(ctx, depth, node, result) {
 	const keys = node.k;
@@ -212,30 +241,34 @@ function deserializeDate(ctx, node) {
 	return assignIndexedValue(ctx, node.i, new Date(node.s));
 }
 function deserializeTemporal(ctx, node) {
-	if (!(ctx.base.features & 64)) throw new SerovalUnsupportedNodeError(node);
+	if (!(ctx.base.features & 64)) throw new SerovalUnsupportedNodeError(node, "Temporal is not enabled");
 	const construct = Temporal[deserializeKnownValue(node, TEMPORAL_TYPE_NAME, node.c)];
 	return assignIndexedValue(ctx, node.i, construct.from(node.s));
 }
 function deserializeRegExp(ctx, node) {
 	if (ctx.base.features & 32) {
 		const source = deserializeString(node.c);
-		if (source.length > MAX_REGEXP_SOURCE_LENGTH) throw new SerovalMalformedNodeError(node);
+		if (source.length > MAX_REGEXP_SOURCE_LENGTH) throw new SerovalMalformedNodeError(node, "regexp source is too long");
 		if (/[uv]/.test(String(node.m))) {
 			const escapes = source.match(REGEXP_PROPERTY_ESCAPE);
 			if (escapes) {
 				const emoji = source.match(REGEXP_EMOJI_ESCAPE);
-				ctx.base.regexpPropertyEscapes -= escapes.length + (emoji ? emoji.length * 15 : 0);
-				if (ctx.base.regexpPropertyEscapes < 0) throw new SerovalMalformedNodeError(node);
+				const cost = escapes.length + (emoji ? emoji.length * 15 : 0);
+				ctx.base.regexpPropertyEscapes -= cost;
+				if (ctx.base.regexpPropertyEscapes < 0) throw new SerovalMalformedNodeError(node, "too many regexp property escapes");
+				ctx.base.refs.regexpEscapes += cost;
+				if (ctx.base.refs.regexpEscapes > ctx.base.maxSessionRegExpEscapes) throw new SerovalMalformedNodeError(node, "too many regexp property escapes across calls that share refs");
 			}
 		}
 		return assignIndexedValue(ctx, node.i, new RegExp(source, node.m));
 	}
-	throw new SerovalUnsupportedNodeError(node);
+	throw new SerovalUnsupportedNodeError(node, "RegExp is not enabled");
 }
 function deserializeSet(ctx, depth, node) {
 	const result = assignIndexedValue(ctx, node.i, /* @__PURE__ */ new Set());
 	validateNodeList(node, node.a);
 	for (let i = 0, items = node.a, len = items.length; i < len; i++) result.add(deserialize$1(ctx, depth, items[i]));
+	applyObjectFlag(result, node.o);
 	return result;
 }
 function deserializeMap(ctx, depth, node) {
@@ -243,38 +276,30 @@ function deserializeMap(ctx, depth, node) {
 	validateNodeList(node, node.e.k);
 	validateNodeList(node, node.e.v);
 	for (let i = 0, keys = node.e.k, vals = node.e.v, len = keys.length; i < len; i++) result.set(deserialize$1(ctx, depth, keys[i]), deserialize$1(ctx, depth, vals[i]));
+	applyObjectFlag(result, node.o);
 	return result;
 }
 function deserializeArrayBuffer(ctx, node) {
-	if (typeof node.s !== "string") throw new SerovalMalformedNodeError(node);
-	if (node.s.length > ctx.base.maxBase64Length) throw new RangeError("ArrayBuffer exceeds maxBase64Length (" + ctx.base.maxBase64Length + ")");
+	if (typeof node.s !== "string") throw new SerovalMalformedNodeError(node, "source must be a string");
+	if (node.s.length > ctx.base.maxBase64Length) throw new SerovalBase64LimitError(ctx.base.maxBase64Length);
 	const source = deserializeString(node.s);
 	const buffer = decodeArrayBuffer(source);
 	return assignIndexedValue(ctx, node.i, buffer);
 }
 function deserializeView(ctx, depth, node, construct) {
 	const source = deserialize$1(ctx, depth, node.f);
-	if (!(source instanceof ArrayBuffer)) throw new SerovalMalformedNodeError(node);
+	if (!(source instanceof ArrayBuffer)) throw new SerovalMalformedNodeError(node, "buffer must be an ArrayBuffer");
 	const offset = node.b ?? 0;
-	if (offset < 0 || offset > source.byteLength) throw new SerovalMalformedNodeError(node);
+	if (offset < 0 || offset > source.byteLength) throw new SerovalMalformedNodeError(node, "byte offset is out of range");
 	return assignIndexedValue(ctx, node.i, construct ? new construct(source, offset, node.l) : new DataView(source, offset, node.l));
 }
 function deserializeDictionary(ctx, depth, node, result) {
 	if (node.p) {
 		const fields = deserializeProperties(ctx, depth, node.p, {});
+		if (node.t === 9) validateArrayFields(node, fields);
 		Object.defineProperties(result, Object.getOwnPropertyDescriptors(fields));
 	}
 	return result;
-}
-function constructError(create) {
-	const limit = Error.stackTraceLimit;
-	if (typeof limit !== "number") return create();
-	Reflect.set(Error, "stackTraceLimit", 0);
-	try {
-		return create();
-	} finally {
-		Reflect.set(Error, "stackTraceLimit", limit);
-	}
 }
 function deserializeAggregateError(ctx, depth, node) {
 	const message = deserializeString(node.m);
@@ -304,12 +329,12 @@ function deserializeBoxed(ctx, depth, node) {
 		case "number":
 		case "string":
 		case "bigint": return assignIndexedValue(ctx, node.i, Object(value));
-		default: throw new SerovalMalformedNodeError(node.f);
+		default: throw new SerovalMalformedNodeError(node.f, "a boxed value must wrap a boolean, number, string or bigint");
 	}
 }
 function getPluginFieldChecks(node, validate) {
 	const info = node.s;
-	if (info == null || typeof info !== "object") throw new SerovalMalformedNodeError(node);
+	if (info == null || typeof info !== "object") throw new SerovalMalformedNodeError(node, "plugin payload must be an object");
 	const checks = [];
 	for (const field of Object.keys(validate)) {
 		const check = validate[field];
@@ -336,7 +361,7 @@ function deserializePlugin(ctx, depth, node) {
 					}
 					return value;
 				} }, { id: node.i });
-				if (isForeignThenable(result)) throw new SerovalMalformedNodeError(node);
+				if (isForeignThenable(result)) throw new SerovalMalformedNodeError(node, "a plugin cannot return a thenable");
 				return assignIndexedValue(ctx, node.i, result);
 			}
 		}
@@ -367,13 +392,13 @@ function deserializePromiseFulfill(ctx, depth, node) {
 function deserializeIteratorFactoryInstance(ctx, depth, node) {
 	deserialize$1(ctx, depth, node.a[0]);
 	const source = deserialize$1(ctx, depth, node.a[1]);
-	if (!isSequence(source)) throw new SerovalMalformedNodeError(node.a[1]);
+	if (!isSequence(source)) throw new SerovalMalformedNodeError(node.a[1], "source must be a sequence");
 	return sequenceToIterator(source);
 }
 function deserializeAsyncIteratorFactoryInstance(ctx, depth, node) {
 	deserialize$1(ctx, depth, node.a[0]);
 	const source = deserialize$1(ctx, depth, node.a[1]);
-	if (!isStream(source)) throw new SerovalMalformedNodeError(node.a[1]);
+	if (!isStream(source)) throw new SerovalMalformedNodeError(node.a[1], "source must be a stream");
 	return streamToAsyncIterable(source);
 }
 function deserializeStreamConstructor(ctx, depth, node) {
@@ -397,9 +422,11 @@ function deserializeStreamCall(ctx, depth, node, method) {
 	throw new SerovalMissingInstanceError("Stream");
 }
 function deserializeIteratorFactory(ctx, depth, node) {
+	assignIndexedValue(ctx, node.i, void 0);
 	deserialize$1(ctx, depth, node.f);
 }
 function deserializeAsyncIteratorFactory(ctx, depth, node) {
+	assignIndexedValue(ctx, node.i, void 0);
 	deserialize$1(ctx, depth, node.a[1]);
 }
 function isSequenceIndex(value, size) {
@@ -408,7 +435,7 @@ function isSequenceIndex(value, size) {
 function deserializeSequence(ctx, depth, node) {
 	validateNodeList(node, node.a);
 	const size = node.a.length;
-	if (!(isSequenceIndex(node.s, size) && isSequenceIndex(node.l, size))) throw new SerovalMalformedNodeError(node);
+	if (!(isSequenceIndex(node.s, size) && isSequenceIndex(node.l, size))) throw new SerovalMalformedNodeError(node, "start and end must be integers within the list");
 	const result = assignIndexedValue(ctx, node.i, createSequence([], node.s, node.l));
 	assignNodeType(ctx, node.i, 35);
 	for (let i = 0; i < size; i++) result.v[i] = deserialize$1(ctx, depth, node.a[i]);
@@ -422,9 +449,9 @@ function deserialize$1(ctx, depth, node) {
 		case 0: return Number(node.s);
 		case 1: return deserializeString(String(node.s));
 		case 3:
-			if (String(node.s).length > MAX_BIGINT_LENGTH) throw new SerovalMalformedNodeError(node);
+			if (String(node.s).length > MAX_BIGINT_LENGTH) throw new SerovalMalformedNodeError(node, "value is too long");
 			return BigInt(node.s);
-		case 4: return ctx.base.refs.get(node.i);
+		case 4: return deserializeIndexedValue(ctx, node);
 		case 18: return deserializeReference(ctx, node);
 		case 9: return deserializeArray(ctx, depth, node);
 		case 10:
@@ -434,8 +461,8 @@ function deserialize$1(ctx, depth, node) {
 		case 7: return deserializeSet(ctx, depth, node);
 		case 8: return deserializeMap(ctx, depth, node);
 		case 19: return deserializeArrayBuffer(ctx, node);
-		case 16:
-		case 15: return deserializeView(ctx, depth, node, getTypedArrayConstructor(node.c));
+		case 16: return deserializeView(ctx, depth, node, deserializeKnownValue(node, BIG_INT_TYPED_ARRAY_CONSTRUCTOR, node.s));
+		case 15: return deserializeView(ctx, depth, node, deserializeKnownValue(node, TYPED_ARRAY_CONSTRUCTOR, node.s));
 		case 20: return deserializeView(ctx, depth, node);
 		case 14: return deserializeAggregateError(ctx, depth, node);
 		case 13: return deserializeError(ctx, depth, node);
@@ -456,12 +483,12 @@ function deserialize$1(ctx, depth, node) {
 		case 29: return deserializeAsyncIteratorFactory(ctx, depth, node);
 		case 35: return deserializeSequence(ctx, depth, node);
 		case 36: return deserializeTemporal(ctx, node);
-		default: throw new SerovalUnsupportedNodeError(node);
+		default: throw new SerovalUnsupportedNodeError(node, "unknown node type");
 	}
 }
 function settlePromises(ctx) {
 	const settlements = ctx.base.settlements;
-	for (const settlement of settlements) if (isThenable(settlement.value)) throw new SerovalMalformedNodeError(settlement.node);
+	for (const settlement of settlements) if (isThenable(settlement.value)) throw new SerovalMalformedNodeError(settlement.node, "a promise cannot resolve to a thenable");
 	for (const settlement of settlements) {
 		if (settlement.success) settlement.resolver.s(settlement.value);
 		else settlement.resolver.f(settlement.value);
@@ -481,10 +508,17 @@ function deserializeTop(ctx, node) {
 		ctx.base.settlements = [];
 	}
 }
+/**
+* Rebuilds a value from a {@link SerovalJSON} tree produced by {@link toJSON} /
+* {@link toJSONAsync}. Unlike {@link deserialize} this constructs the value
+* directly without ever evaluating code, so it is the safe choice for input
+* that crossed an untrusted boundary.
+*/
 function fromJSON(source, options = {}) {
+	assertSerovalJSON(source);
 	const plugins = resolvePlugins(options.plugins);
 	const disabledFeatures = options.disabledFeatures ?? 0;
-	const sourceFeatures = source.f ?? 127;
+	const sourceFeatures = source.f;
 	return deserializeTop(createVanillaDeserializerContext({
 		depthLimit: options.depthLimit,
 		maxBase64Length: options.maxBase64Length,

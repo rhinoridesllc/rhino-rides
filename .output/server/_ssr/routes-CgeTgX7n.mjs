@@ -1,7 +1,7 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { a as CERAMIC_POINTS, c as FAQS, d as PACKAGES, g as SIZES, h as REVIEWS, i as AREAS, l as GOOGLE_REVIEWS, m as POLICIES, n as ADDONS, u as HOURS_LINE, v as WORK, y as formatPrice } from "./router-CFcfhuzp.mjs";
 import { n as SiteHeader, t as SiteFooter } from "./site-chrome-ByLHRtLa.mjs";
-import { Ht as require_react, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
+import { Kt as require_react, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { c as ChevronLeft, i as Sparkles, r as Star, s as ChevronRight } from "../_libs/lucide-react.mjs";
 // node_modules/.nitro/vite/services/ssr/assets/routes-CgeTgX7n.js
 var import_react = /* @__PURE__ */ __toESM(require_react());

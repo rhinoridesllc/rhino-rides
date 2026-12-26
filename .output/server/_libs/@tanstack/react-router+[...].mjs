@@ -3886,34 +3886,12 @@ var BaseRootRoute = class extends BaseRoute {
 		super(options);
 	}
 };
-// node_modules/seroval/dist/validator.js
-var string = (value) => typeof value === "string";
-var number = (value) => typeof value === "number";
-var boolean = (value) => typeof value === "boolean";
-/** Matches an instance of the given constructor. */
-function instanceOf(ctor) {
-	return (value) => value instanceof ctor;
+// node_modules/seroval/dist/opaque-reference-rEQmH-T1.js
+var STRIPPED_SOURCE = /\{\s*\[native code\]\s*\}\s*$/;
+function getFunctionSource(fn, fallback) {
+	const source = fn.toString();
+	return fallback !== void 0 && STRIPPED_SOURCE.test(source) ? fallback : source;
 }
-/** Matches the given validator or `undefined`. */
-function optional(validator) {
-	return (value) => value === void 0 || validator(value);
-}
-/**
-* Matches an object whose declared keys each pass their validator. Extra keys
-* are not checked.
-*/
-function object(shape) {
-	const keys = Object.keys(shape);
-	return (value) => {
-		if (value == null || typeof value !== "object") return false;
-		for (let i = 0, len = keys.length; i < len; i++) {
-			const key = keys[i];
-			if (!shape[key](Reflect.get(value, key))) return false;
-		}
-		return true;
-	};
-}
-// node_modules/seroval/dist/shared-DJIVyqa9.js
 var PROMISE_CONSTRUCTOR = () => {
 	const resolver = {
 		p: 0,
@@ -3932,84 +3910,110 @@ var PROMISE_SUCCESS = (resolver, data) => {
 	resolver.p.v = data;
 };
 var PROMISE_FAILURE = (resolver, data) => {
+	resolver.p.catch(() => {});
 	resolver.f(data);
 	resolver.p.s = 2;
 	resolver.p.v = data;
 };
-var SERIALIZED_PROMISE_CONSTRUCTOR = /* @__PURE__ */ PROMISE_CONSTRUCTOR.toString();
-var SERIALIZED_PROMISE_SUCCESS = /* @__PURE__ */ PROMISE_SUCCESS.toString();
-var SERIALIZED_PROMISE_FAILURE = /* @__PURE__ */ PROMISE_FAILURE.toString();
+var SERIALIZED_PROMISE_CONSTRUCTOR = /* @__PURE__ */ getFunctionSource(PROMISE_CONSTRUCTOR, "()=>{let r={p:0,s:0,f:0};return r.p=new Promise((o,i)=>{r.s=o,r.f=i}),r}");
+var SERIALIZED_PROMISE_SUCCESS = /* @__PURE__ */ getFunctionSource(PROMISE_SUCCESS, "(r,o)=>{r.s(o),r.p.s=1,r.p.v=o}");
+var SERIALIZED_PROMISE_FAILURE = /* @__PURE__ */ getFunctionSource(PROMISE_FAILURE, "(r,o)=>{r.p.catch(()=>{}),r.f(o),r.p.s=2,r.p.v=o}");
 var STREAM_CONSTRUCTOR = (live) => {
-	const buffer = [];
-	const listeners = [];
+	const buf = [];
+	const q = [];
+	let ls = [];
 	let alive = true;
-	let success = false;
-	let count = 0;
+	let ok = false;
+	let busy = false;
+	let dead = 0;
 	const internal = {
-		flush(value, mode, x) {
-			live > 1 || buffer.push(value);
-			for (x = 0; x < count; x++) {
-				const listener = listeners[x];
-				if (listener) listener[mode](value);
+		fire(fn, mode, value) {
+			try {
+				fn[mode](value);
+			} catch (error) {
+				return [error];
 			}
 		},
-		up(listener, x, z, current) {
-			for (x = 0, z = buffer.length; x < z; x++) {
-				current = buffer[x];
-				if (!alive && x === z - 1) listener[success ? "return" : "throw"](current);
-				else listener.next(current);
-			}
+		pack(x, y = 0) {
+			for (x = 0; x < ls.length; x++) if (ls[x].l) ls[y++] = ls[x];
+			ls.length = y;
+			dead = 0;
 		},
-		on(listener, temp = 0) {
+		emit(mode, value, y, list, size, err, c) {
+			if (!(live > 1)) buf.push(value);
+			list = ls;
+			size = ls.length;
+			if (mode !== "next") {
+				alive = false;
+				ok = mode === "return";
+				ls = [];
+				dead = 0;
+			}
+			if (busy) {
+				q.push([
+					mode,
+					value,
+					list,
+					size
+				]);
+				return;
+			}
+			busy = true;
+			for (;;) {
+				for (y = 0; y < size; y++) if (list[y].l) {
+					c = internal.fire(list[y].l, mode, value);
+					if (!err) err = c;
+				}
+				if (!q.length) break;
+				[mode, value, list, size] = q.shift();
+			}
+			busy = false;
+			if (dead) internal.pack();
+			if (err) throw err[0];
+		},
+		on(fn, x = 0, err, c, m, e) {
 			if (live > 1) throw new Error("Stream consumed");
-			let subscribed = alive;
-			if (alive) {
-				for (temp = 0; temp < count; temp++) if (!listeners[temp]) break;
-				if (temp === count) count++;
-				listeners[temp] = listener;
+			for (; x < buf.length; x++) {
+				m = "next";
+				if (!alive && x === buf.length - 1) m = ok ? "return" : "throw";
+				c = internal.fire(fn, m, buf[x]);
+				if (!err) err = c;
 			}
-			internal.up(listener);
+			if (alive) {
+				e = { l: fn };
+				ls.push(e);
+			}
 			if (live) {
 				live = 2;
-				buffer.length = 0;
+				buf.length = 0;
 			}
+			if (err) throw err[0];
 			return () => {
-				if (alive && subscribed) {
-					subscribed = false;
-					listeners[temp] = void 0;
-					while (count > 0 && !listeners[count - 1]) count--;
-					listeners.length = count;
+				if (alive && e && e.l) {
+					e.l = void 0;
+					dead++;
+					if (!busy) internal.pack();
 				}
 			};
 		}
 	};
 	return {
 		__SEROVAL_STREAM__: true,
-		on(listener) {
-			return internal.on(listener);
+		on(fn) {
+			return internal.on(fn);
 		},
 		next(value) {
-			if (alive) internal.flush(value, "next");
+			if (alive) internal.emit("next", value);
 		},
 		throw(value) {
-			if (alive) {
-				internal.flush(value, "throw");
-				alive = false;
-				success = false;
-				listeners.length = 0;
-			}
+			if (alive) internal.emit("throw", value);
 		},
 		return(value) {
-			if (alive) {
-				internal.flush(value, "return");
-				alive = false;
-				success = true;
-				listeners.length = 0;
-			}
+			if (alive) internal.emit("return", value);
 		}
 	};
 };
-var SERIALIZED_STREAM_CONSTRUCTOR = /* @__PURE__ */ STREAM_CONSTRUCTOR.toString();
+var SERIALIZED_STREAM_CONSTRUCTOR = /* @__PURE__ */ getFunctionSource(STREAM_CONSTRUCTOR, "r=>{let o=[],i=[],u=[],s=!0,d=!1,f=!1,a=0,R={fire(e,n,t){try{e[n](t)}catch(c){return[c]}},pack(e,n=0){for(e=0;e<u.length;e++)u[e].l&&(u[n++]=u[e]);u.length=n,a=0},emit(e,n,t,c,l,S,w){if(r>1||o.push(n),c=u,l=u.length,e!==\"next\"&&(s=!1,d=e===\"return\",u=[],a=0),f){i.push([e,n,c,l]);return}for(f=!0;;){for(t=0;t<l;t++)c[t].l&&(w=R.fire(c[t].l,e,n),S||(S=w));if(!i.length)break;[e,n,c,l]=i.shift()}if(f=!1,a&&R.pack(),S)throw S[0]},on(e,n=0,t,c,l,S){if(r>1)throw new Error(\"Stream consumed\");for(;n<o.length;n++)l=\"next\",!s&&n===o.length-1&&(l=d?\"return\":\"throw\"),c=R.fire(e,l,o[n]),t||(t=c);if(s&&(S={l:e},u.push(S)),r&&(r=2,o.length=0),t)throw t[0];return()=>{s&&S&&S.l&&(S.l=void 0,a++,f||R.pack())}}};return{__SEROVAL_STREAM__:!0,on(e){return R.on(e)},next(e){s&&R.emit(\"next\",e)},throw(e){s&&R.emit(\"throw\",e)},return(e){s&&R.emit(\"return\",e)}}}").replace(/\n\s+/g, "\n");
 var ITERATOR_CONSTRUCTOR = (symbol) => (sequence) => () => {
 	let index = 0;
 	const instance = {
@@ -4032,7 +4036,7 @@ var ITERATOR_CONSTRUCTOR = (symbol) => (sequence) => () => {
 	};
 	return instance;
 };
-var SERIALIZED_ITERATOR_CONSTRUCTOR = /* @__PURE__ */ ITERATOR_CONSTRUCTOR.toString();
+var SERIALIZED_ITERATOR_CONSTRUCTOR = /* @__PURE__ */ getFunctionSource(ITERATOR_CONSTRUCTOR, "r=>o=>()=>{let i=0,u={[r](){return u},next(){if(i>o.d)return{done:!0,value:void 0};let s=i++,d=o.v[s];if(s===o.t)throw d;return{done:s===o.d,value:d}}};return u}");
 var ASYNC_ITERATOR_CONSTRUCTOR = (symbol, createPromise) => (stream) => () => {
 	let count = 0;
 	let doneAt = -1;
@@ -4100,7 +4104,7 @@ var ASYNC_ITERATOR_CONSTRUCTOR = (symbol, createPromise) => (stream) => () => {
 				done: false,
 				value
 			};
-			if (isThrow) throw value;
+			if (isThrow) return Promise.reject(value);
 			return {
 				done: true,
 				value
@@ -4109,7 +4113,7 @@ var ASYNC_ITERATOR_CONSTRUCTOR = (symbol, createPromise) => (stream) => () => {
 	};
 	return instance;
 };
-var SERIALIZED_ASYNC_ITERATOR_CONSTRUCTOR = /* @__PURE__ */ ASYNC_ITERATOR_CONSTRUCTOR.toString();
+var SERIALIZED_ASYNC_ITERATOR_CONSTRUCTOR = /* @__PURE__ */ getFunctionSource(ASYNC_ITERATOR_CONSTRUCTOR, "(r,o)=>i=>()=>{let u=0,s=-1,d=!1,f=[],a=[],R={finalize(n=0,t=a.length){for(;n<t;n++)a[n].s({done:!0,value:void 0})}};i.on({next(n){let t=a.shift();t&&t.s({done:!1,value:n}),f.push(n)},throw(n){let t=a.shift();t&&t.f(n),R.finalize(),s=f.length,d=!0,f.push(n)},return(n){let t=a.shift();t&&t.s({done:!0,value:n}),R.finalize(),s=f.length,f.push(n)}});let e={[r](){return e},next(){if(s===-1){let c=u++;if(c>=f.length){let l=o();return a.push(l),l.p}return{done:!1,value:f[c]}}if(u>s)return{done:!0,value:void 0};let n=u++,t=f[n];return n!==s?{done:!1,value:t}:d?Promise.reject(t):{done:!0,value:t}}};return e}");
 var ARRAY_BUFFER_CONSTRUCTOR = (b64) => {
 	const decoded = atob(b64);
 	const length = decoded.length;
@@ -4117,92 +4121,7 @@ var ARRAY_BUFFER_CONSTRUCTOR = (b64) => {
 	for (let i = 0; i < length; i++) arr[i] = decoded.charCodeAt(i);
 	return arr.buffer;
 };
-var SERIALIZED_ARRAY_BUFFER_CONSTRUCTOR = /* @__PURE__ */ ARRAY_BUFFER_CONSTRUCTOR.toString();
-var SYM_ASYNC_ITERATOR = Symbol.asyncIterator;
-var SYM_HAS_INSTANCE = Symbol.hasInstance;
-var SYM_IS_CONCAT_SPREADABLE = Symbol.isConcatSpreadable;
-var SYM_ITERATOR = Symbol.iterator;
-var SYM_MATCH = Symbol.match;
-var SYM_MATCH_ALL = Symbol.matchAll;
-var SYM_REPLACE = Symbol.replace;
-var SYM_SEARCH = Symbol.search;
-var SYM_SPECIES = Symbol.species;
-var SYM_SPLIT = Symbol.split;
-var SYM_TO_PRIMITIVE = Symbol.toPrimitive;
-var SYM_TO_STRING_TAG = Symbol.toStringTag;
-var SYM_UNSCOPABLES = Symbol.unscopables;
-var TEMPORAL_TYPE_NAME = {
-	[0]: "Instant",
-	[1]: "Duration",
-	[2]: "PlainDate",
-	[3]: "PlainDateTime",
-	[4]: "PlainMonthDay",
-	[5]: "PlainTime",
-	[6]: "PlainYearMonth",
-	[7]: "ZonedDateTime"
-};
-var SYMBOL_REF = {
-	[0]: SYM_ASYNC_ITERATOR,
-	[1]: SYM_HAS_INSTANCE,
-	[2]: SYM_IS_CONCAT_SPREADABLE,
-	[3]: SYM_ITERATOR,
-	[4]: SYM_MATCH,
-	[5]: SYM_MATCH_ALL,
-	[6]: SYM_REPLACE,
-	[7]: SYM_SEARCH,
-	[8]: SYM_SPECIES,
-	[9]: SYM_SPLIT,
-	[10]: SYM_TO_PRIMITIVE,
-	[11]: SYM_TO_STRING_TAG,
-	[12]: SYM_UNSCOPABLES
-};
-function createSymbolStringTable() {
-	const result = {};
-	for (let i = 0; i <= 12; i++) result[i] = SYMBOL_REF[i].description;
-	return result;
-}
-var SYMBOL_STRING = /* @__PURE__ */ createSymbolStringTable();
-function createInverseSymbolTable() {
-	const result = {};
-	for (let i = 0; i <= 12; i++) result[SYMBOL_REF[i]] = i;
-	return result;
-}
-var INV_SYMBOL_REF = /* @__PURE__ */ createInverseSymbolTable();
-var CONSTANT_STRING = {
-	[2]: "!0",
-	[3]: "!1",
-	[1]: "void 0",
-	[0]: "null",
-	[4]: "-0",
-	[5]: "1/0",
-	[6]: "-1/0",
-	[7]: "0/0"
-};
-var CONSTANT_VAL = {
-	[2]: true,
-	[3]: false,
-	[1]: void 0,
-	[0]: null,
-	[4]: -0,
-	[5]: Infinity,
-	[6]: -Infinity,
-	[7]: NaN
-};
-var ERROR_CONSTRUCTOR = {
-	[0]: Error,
-	[1]: EvalError,
-	[2]: RangeError,
-	[3]: ReferenceError,
-	[4]: SyntaxError,
-	[5]: TypeError,
-	[6]: URIError
-};
-function createErrorConstructorStringTable() {
-	const result = {};
-	for (let i = 0; i <= 6; i++) result[i] = ERROR_CONSTRUCTOR[i].name;
-	return result;
-}
-var ERROR_CONSTRUCTOR_STRING = /* @__PURE__ */ createErrorConstructorStringTable();
+var SERIALIZED_ARRAY_BUFFER_CONSTRUCTOR = /* @__PURE__ */ getFunctionSource(ARRAY_BUFFER_CONSTRUCTOR, "r=>{let o=atob(r),i=o.length,u=new Uint8Array(i);for(let s=0;s<i;s++)u[s]=o.charCodeAt(s);return u.buffer}");
 var MIN_JSON_STRINGIFY_LENGTH = 64;
 var NEEDS_ESCAPE = /["\\\n\r\b\t\f<\u2028\u2029]/;
 var JSON_ESCAPE_DIFFERENCES = /[\x00-\x07\x0b\x0e-\x1f\ud800-\udfff]/;
@@ -4303,105 +4222,376 @@ function deserializeString(str) {
 	}
 	return result + str.slice(lastPos);
 }
-var STEP_ERROR_CODES = {
-	parsing: 1,
-	serialization: 2,
-	deserialization: 3
-};
-function getErrorMessageProd(type) {
-	return `Seroval Error (step: ${STEP_ERROR_CODES[type]})`;
+/** The production message: the code, the step and the docs link, no values. */
+function getProdMessage(code, step) {
+	return "Seroval " + code + (step ? " (" + step + ")" : "") + ": https://seroval.pages.dev/docs/errors/" + code;
 }
-var SerovalError = class extends Error {
-	constructor(type, cause) {
-		super(getErrorMessageProd(type));
+var STEPS = {
+	parsing: "parse",
+	serialization: "serialize",
+	deserialization: "deserialize"
+};
+var STEP_CODES = {
+	parse: "SRV014",
+	serialize: "SRV015",
+	deserialize: "SRV016"
+};
+function getMessage(init) {
+	return getProdMessage(init.code, init.step);
+}
+function resolveStepInit(type, cause) {
+	const step = STEPS[type];
+	if (!step) return {
+		code: STEP_CODES.parse,
+		details: { cause },
+		message: void 0
+	};
+	if (cause instanceof SerovalError) return {
+		code: cause.code,
+		step,
+		details: { cause },
+		message: void 0,
+		path: Array.isArray(cause.path) ? cause.path.slice() : void 0,
+		nodeType: cause.nodeType,
+		nodeId: cause.nodeId,
+		tag: cause.tag,
+		limit: cause.limit,
+		detail: cause.detail
+	};
+	return {
+		code: STEP_CODES[step],
+		step,
+		details: { cause }
+	};
+}
+function createInit(code, details, fields) {
+	return {
+		code,
+		details,
+		...fields
+	};
+}
+function isNode(value) {
+	return typeof value === "object" && value !== null && typeof value.t === "number";
+}
+var SerovalError = class SerovalError extends Error {
+	/**
+	* `type` is the step that failed (`parsing`, `serialization` or
+	* `deserialization`) and `cause` is the error it wraps. A wrapper takes the
+	* code of a wrapped seroval error. Subclasses pass `init` instead.
+	*/
+	constructor(type, cause, init) {
+		const resolved = init ?? resolveStepInit(type, cause);
+		super(getMessage(resolved), { cause });
+		this.name = "SerovalError";
 		this.cause = cause;
+		this.code = resolved.code;
+		if (resolved.step) this.step = resolved.step;
+		if (resolved.path) this.path = resolved.path;
+		if (resolved.nodeType !== void 0) this.nodeType = resolved.nodeType;
+		if (resolved.nodeId !== void 0) this.nodeId = resolved.nodeId;
+		if (resolved.tag !== void 0) this.tag = resolved.tag;
+		if (resolved.limit !== void 0) this.limit = resolved.limit;
+		if (resolved.detail !== void 0) this.detail = resolved.detail;
+		if (!init && cause instanceof SerovalError && cause.step === void 0 && Object.isExtensible(cause)) cause.step = resolved.step;
 	}
 };
 var SerovalParserError = class extends SerovalError {
 	constructor(cause) {
 		super("parsing", cause);
+		this.name = "SerovalParserError";
 	}
 };
 var SerovalSerializationError = class extends SerovalError {
 	constructor(cause) {
 		super("serialization", cause);
+		this.name = "SerovalSerializationError";
 	}
 };
 var SerovalDeserializationError = class extends SerovalError {
 	constructor(cause) {
 		super("deserialization", cause);
+		this.name = "SerovalDeserializationError";
 	}
 };
-function getSpecificErrorMessage(code) {
-	return `Seroval Error (specific: ${code})`;
-}
-var SerovalUnsupportedTypeError = class extends Error {
+var SerovalUnsupportedTypeError = class extends SerovalError {
 	constructor(value) {
-		super(getSpecificErrorMessage(1));
+		super("", void 0, createInit("SRV001", { value }));
 		this.value = value;
+		this.name = "SerovalUnsupportedTypeError";
 	}
 };
-var SerovalUnsupportedNodeError = class extends Error {
-	constructor(node) {
-		super(getSpecificErrorMessage(2));
+var SerovalUnsupportedNodeError = class extends SerovalError {
+	constructor(node, detail) {
+		const fields = {
+			nodeType: node.t,
+			detail
+		};
+		if (typeof node.i === "number") fields.nodeId = node.i;
+		super("", void 0, createInit("SRV002", {
+			nodeType: node.t,
+			nodeId: fields.nodeId,
+			detail
+		}, fields));
+		this.name = "SerovalUnsupportedNodeError";
 	}
 };
-var SerovalMissingPluginError = class extends Error {
+var SerovalMissingPluginError = class extends SerovalError {
 	constructor(tag) {
-		super(getSpecificErrorMessage(3));
+		super("", void 0, createInit("SRV003", { tag }, { tag }));
+		this.name = "SerovalMissingPluginError";
 	}
 };
-var SerovalPluginValidationError = class extends Error {
+var SerovalPluginValidationError = class extends SerovalError {
 	constructor(tag, field) {
-		super(getSpecificErrorMessage(13));
-		this.tag = tag;
+		super("", void 0, createInit("SRV013", {
+			tag,
+			field
+		}, { tag }));
 		this.field = field;
+		this.name = "SerovalPluginValidationError";
 	}
 };
-var SerovalMissingInstanceError = class extends Error {
+var SerovalMissingInstanceError = class extends SerovalError {
 	constructor(tag) {
-		super(getSpecificErrorMessage(4));
+		super("", void 0, createInit("SRV004", { tag }, { tag }));
+		this.name = "SerovalMissingInstanceError";
 	}
 };
-var SerovalMissingReferenceForIdError = class extends Error {
+var SerovalMissingReferenceForIdError = class extends SerovalError {
 	constructor(id) {
-		super(getSpecificErrorMessage(6));
+		super("", void 0, createInit("SRV006", { id }));
+		this.name = "SerovalMissingReferenceForIdError";
 	}
 };
-var SerovalUnknownTypedArrayError = class extends Error {
+var SerovalUnknownTypedArrayError = class extends SerovalError {
+	/**
+	* `name` is optional. The parsers find the type by `instanceof` and do not
+	* read a name from the value, so they leave it out.
+	*/
 	constructor(name) {
-		super(getSpecificErrorMessage(7));
+		super("", void 0, createInit("SRV007", { name }));
+		this.name = "SerovalUnknownTypedArrayError";
 	}
 };
-var SerovalMalformedNodeError = class extends Error {
+var SerovalMalformedNodeError = class extends SerovalError {
+	/**
+	* `node` is what the throw site has at hand. It can be a part of a node, such
+	* as a key, so `nodeType` and `nodeId` are set only when it is a node.
+	*/
+	constructor(node, detail) {
+		const fields = { detail };
+		if (isNode(node)) {
+			fields.nodeType = node.t;
+			if (typeof node.i === "number") fields.nodeId = node.i;
+		}
+		super("", void 0, createInit("SRV008", {
+			nodeType: fields.nodeType,
+			nodeId: fields.nodeId,
+			detail
+		}, fields));
+		this.name = "SerovalMalformedNodeError";
+	}
+};
+var SerovalConflictedNodeIdError = class extends SerovalError {
 	constructor(node) {
-		super(getSpecificErrorMessage(8));
+		const nodeId = node.i;
+		super("", void 0, createInit("SRV009", { nodeId }, { nodeId }));
+		this.name = "SerovalConflictedNodeIdError";
 	}
 };
-var SerovalConflictedNodeIdError = class extends Error {
-	constructor(node) {
-		super(getSpecificErrorMessage(9));
-	}
-};
-var SerovalDepthLimitError = class extends Error {
+var SerovalDepthLimitError = class extends SerovalError {
 	constructor(limit) {
-		super(getSpecificErrorMessage(10));
+		super("", void 0, createInit("SRV010", { limit }, { limit }));
+		this.name = "SerovalDepthLimitError";
 	}
 };
+var SerovalStreamConsumedError = class extends SerovalError {
+	constructor() {
+		super("", void 0, createInit("SRV017", {}));
+		this.name = "SerovalStreamConsumedError";
+	}
+};
+var SerovalStreamOutputError = class extends SerovalError {
+	constructor() {
+		super("", void 0, createInit("SRV018", {}));
+		this.name = "SerovalStreamOutputError";
+	}
+};
+var SerovalBase64LimitError = class extends SerovalError {
+	constructor(limit) {
+		super("", void 0, createInit("SRV020", { limit }, { limit }));
+		this.name = "SerovalBase64LimitError";
+	}
+};
+var SYM_ASYNC_ITERATOR = Symbol.asyncIterator;
+var SYM_HAS_INSTANCE = Symbol.hasInstance;
+var SYM_IS_CONCAT_SPREADABLE = Symbol.isConcatSpreadable;
+var SYM_ITERATOR = Symbol.iterator;
+var SYM_MATCH = Symbol.match;
+var SYM_MATCH_ALL = Symbol.matchAll;
+var SYM_REPLACE = Symbol.replace;
+var SYM_SEARCH = Symbol.search;
+var SYM_SPECIES = Symbol.species;
+var SYM_SPLIT = Symbol.split;
+var SYM_TO_PRIMITIVE = Symbol.toPrimitive;
+var SYM_TO_STRING_TAG = Symbol.toStringTag;
+var SYM_UNSCOPABLES = Symbol.unscopables;
+var TEMPORAL_TYPE_NAME = {
+	[0]: "Instant",
+	[1]: "Duration",
+	[2]: "PlainDate",
+	[3]: "PlainDateTime",
+	[4]: "PlainMonthDay",
+	[5]: "PlainTime",
+	[6]: "PlainYearMonth",
+	[7]: "ZonedDateTime"
+};
+var SYMBOL_REF = {
+	[0]: SYM_ASYNC_ITERATOR,
+	[1]: SYM_HAS_INSTANCE,
+	[2]: SYM_IS_CONCAT_SPREADABLE,
+	[3]: SYM_ITERATOR,
+	[4]: SYM_MATCH,
+	[5]: SYM_MATCH_ALL,
+	[6]: SYM_REPLACE,
+	[7]: SYM_SEARCH,
+	[8]: SYM_SPECIES,
+	[9]: SYM_SPLIT,
+	[10]: SYM_TO_PRIMITIVE,
+	[11]: SYM_TO_STRING_TAG,
+	[12]: SYM_UNSCOPABLES
+};
+function createSymbolStringTable() {
+	const result = {};
+	for (let i = 0; i <= 12; i++) result[i] = SYMBOL_REF[i].description;
+	return result;
+}
+var SYMBOL_STRING = /* @__PURE__ */ createSymbolStringTable();
+function createInverseSymbolTable() {
+	const result = {};
+	for (let i = 0; i <= 12; i++) result[SYMBOL_REF[i]] = i;
+	return result;
+}
+var INV_SYMBOL_REF = /* @__PURE__ */ createInverseSymbolTable();
+var CONSTANT_STRING = {
+	[2]: "!0",
+	[3]: "!1",
+	[1]: "void 0",
+	[0]: "null",
+	[4]: "-0",
+	[5]: "1/0",
+	[6]: "-1/0",
+	[7]: "0/0"
+};
+var CONSTANT_VAL = {
+	[2]: true,
+	[3]: false,
+	[1]: void 0,
+	[0]: null,
+	[4]: -0,
+	[5]: Infinity,
+	[6]: -Infinity,
+	[7]: NaN
+};
+var ERROR_CONSTRUCTOR = {
+	[0]: Error,
+	[1]: EvalError,
+	[2]: RangeError,
+	[3]: ReferenceError,
+	[4]: SyntaxError,
+	[5]: TypeError,
+	[6]: URIError
+};
+function createErrorConstructorStringTable() {
+	const result = {};
+	for (let i = 0; i <= 6; i++) result[i] = ERROR_CONSTRUCTOR[i].name;
+	return result;
+}
+var ERROR_CONSTRUCTOR_STRING = /* @__PURE__ */ createErrorConstructorStringTable();
+function isWellKnownSymbol(value) {
+	return value in INV_SYMBOL_REF;
+}
+var TYPED_ARRAY_CONSTRUCTOR = {
+	[8]: Float32Array,
+	[9]: Float64Array,
+	[2]: Int16Array,
+	[3]: Int32Array,
+	[1]: Int8Array,
+	[5]: Uint16Array,
+	[6]: Uint32Array,
+	[4]: Uint8Array,
+	[7]: Uint8ClampedArray
+};
+var TYPED_ARRAY_CONSTRUCTOR_STRING = {
+	[8]: "Float32Array",
+	[9]: "Float64Array",
+	[2]: "Int16Array",
+	[3]: "Int32Array",
+	[1]: "Int8Array",
+	[5]: "Uint16Array",
+	[6]: "Uint32Array",
+	[4]: "Uint8Array",
+	[7]: "Uint8ClampedArray"
+};
+var BIG_INT_TYPED_ARRAY_CONSTRUCTOR = {
+	[1]: BigInt64Array,
+	[2]: BigUint64Array
+};
+var BIG_INT_TYPED_ARRAY_CONSTRUCTOR_STRING = {
+	[1]: "BigInt64Array",
+	[2]: "BigUint64Array"
+};
+function getTypedArrayTag(value) {
+	if (value instanceof Int8Array) return 1;
+	if (value instanceof Int16Array) return 2;
+	if (value instanceof Int32Array) return 3;
+	if (value instanceof Uint8Array) return 4;
+	if (value instanceof Uint16Array) return 5;
+	if (value instanceof Uint32Array) return 6;
+	if (value instanceof Uint8ClampedArray) return 7;
+	if (value instanceof Float32Array) return 8;
+	if (value instanceof Float64Array) return 9;
+	throw new SerovalUnknownTypedArrayError();
+}
+function getBigIntTypedArrayTag(value) {
+	if (value instanceof BigInt64Array) return 1;
+	if (value instanceof BigUint64Array) return 2;
+	throw new SerovalUnknownTypedArrayError();
+}
 var REFERENCES_KEY = "__SEROVAL_REFS__";
 var GLOBAL_CONTEXT_R = `self.\$R`;
+/**
+* Returns the JavaScript snippet that initializes the shared cross-reference
+* table (`self.$R`) which {@link crossSerialize} and {@link crossSerializeStream}
+* output depends on. Emit it once on the target realm before evaluating any
+* cross-serialized chunk.
+*
+* @param id When given, scopes the table to that id (`scopeId`); otherwise a
+* single global table is used. The id is escaped before being embedded.
+*/
 function getCrossReferenceHeader(id) {
 	if (id == null) return `${GLOBAL_CONTEXT_R}=${GLOBAL_CONTEXT_R}||[]`;
 	return `(${GLOBAL_CONTEXT_R}=${GLOBAL_CONTEXT_R}||{})["${serializeString(id)}"]=[]`;
 }
 var REFERENCE = /* @__PURE__ */ new Map();
 var INV_REFERENCE = /* @__PURE__ */ new Map();
+/** Returns whether a reference `id` has been registered with {@link createReference}. */
 function hasReference(id) {
 	return INV_REFERENCE.has(id);
 }
+/**
+* Returns the reference id a value was registered under, or `undefined` if the
+* value was never registered.
+*/
 function getReferenceID(value) {
 	return REFERENCE.get(value);
 }
+/**
+* Returns the value registered under a reference id.
+*
+* @throws {SerovalMissingReferenceForIdError} If no value was registered for the id.
+*/
 function getReference(id) {
 	if (hasReference(id)) return INV_REFERENCE.get(id);
 	throw new SerovalMissingReferenceForIdError(id);
@@ -4410,7 +4600,7 @@ function getReference(id) {
 * An internal class rather than a tagged POJO: identity is checked with
 * `instanceof`, which untrusted input cannot forge. The class is exported
 * because bundlers cannot drop an unexported top-level class.
-* The eval-based `deserialize` path still rebuilds a `{__SEROVAL_SEQUENCE__…}`
+* The eval-based `deserialize` path still rebuilds a `{__SEROVAL_SEQUENCE__...}`
 * POJO from embedded source - it has no access to this class - so a value read
 * back through `deserialize` is not an instance and, by design, is not treated
 * as a genuine Sequence on re-serialization.
@@ -4456,6 +4646,13 @@ var BRAND = /* @__PURE__ */ Symbol("LiveStream");
 function isLiveStream(value) {
 	return value != null && value[BRAND] === true;
 }
+function fireListener(listener, mode, value) {
+	try {
+		listener[mode](value);
+	} catch (error) {
+		return [error];
+	}
+}
 /**
 * An internal class rather than a tagged POJO: identity is checked with
 * `instanceof`, which untrusted input cannot forge. The class is exported
@@ -4472,42 +4669,82 @@ var Stream = class {
 	constructor(live) {
 		this.buffer = [];
 		this.listeners = [];
+		this.queue = [];
 		this.alive = true;
 		this.success = false;
-		this.count = 0;
+		this.busy = false;
+		this.dead = 0;
 		this.live = live;
 	}
-	flush(value, mode) {
-		this.live > 1 || this.buffer.push(value);
-		for (let x = 0; x < this.count; x++) this.listeners[x]?.[mode](value);
-	}
-	replay(listener) {
-		for (let x = 0, z = this.buffer.length; x < z; x++) {
-			const current = this.buffer[x];
-			if (!this.alive && x === z - 1) listener[this.success ? "return" : "throw"](current);
-			else listener.next(current);
+	pack() {
+		let kept = 0;
+		for (let x = 0; x < this.listeners.length; x++) {
+			const entry = this.listeners[x];
+			if (entry.listener) this.listeners[kept++] = entry;
 		}
+		this.listeners.length = kept;
+		this.dead = 0;
+	}
+	emit(mode, value) {
+		if (!(this.live > 1)) this.buffer.push(value);
+		let list = this.listeners;
+		let size = list.length;
+		if (mode !== "next") {
+			this.alive = false;
+			this.success = mode === "return";
+			this.listeners = [];
+			this.dead = 0;
+		}
+		if (this.busy) {
+			this.queue.push([
+				mode,
+				value,
+				list,
+				size
+			]);
+			return;
+		}
+		this.busy = true;
+		let failure;
+		for (;;) {
+			for (let x = 0; x < size; x++) {
+				const listener = list[x].listener;
+				if (listener) {
+					const caught = fireListener(listener, mode, value);
+					failure ?? (failure = caught);
+				}
+			}
+			if (!this.queue.length) break;
+			[mode, value, list, size] = this.queue.shift();
+		}
+		this.busy = false;
+		if (this.dead) this.pack();
+		if (failure) throw failure[0];
 	}
 	on(listener) {
-		if (this.live > 1) throw new Error("Stream consumed");
-		let subscribed = this.alive;
-		let temp = 0;
-		if (subscribed) {
-			for (; temp < this.count; temp++) if (!this.listeners[temp]) break;
-			if (temp === this.count) this.count++;
-			this.listeners[temp] = listener;
+		if (this.live > 1) throw new SerovalStreamConsumedError();
+		let failure;
+		for (let x = 0; x < this.buffer.length; x++) {
+			let mode = "next";
+			if (!this.alive && x === this.buffer.length - 1) mode = this.success ? "return" : "throw";
+			const caught = fireListener(listener, mode, this.buffer[x]);
+			failure ?? (failure = caught);
 		}
-		this.replay(listener);
+		let entry;
+		if (this.alive) {
+			entry = { listener };
+			this.listeners.push(entry);
+		}
 		if (this.live) {
 			this.live = 2;
 			this.buffer.length = 0;
 		}
+		if (failure) throw failure[0];
 		return () => {
-			if (this.alive && subscribed) {
-				subscribed = false;
-				this.listeners[temp] = void 0;
-				while (this.count > 0 && !this.listeners[this.count - 1]) this.count--;
-				this.listeners.length = this.count;
+			if (this.alive && entry?.listener) {
+				entry.listener = void 0;
+				this.dead++;
+				if (!this.busy) this.pack();
 			}
 		};
 	}
@@ -4526,32 +4763,28 @@ var Stream = class {
 		};
 	}
 	next(value) {
-		if (this.alive) this.flush(value, "next");
+		if (this.alive) this.emit("next", value);
 	}
 	throw(value) {
-		if (this.alive) {
-			this.flush(value, "throw");
-			this.alive = false;
-			this.success = false;
-			this.listeners.length = 0;
-		}
+		if (this.alive) this.emit("throw", value);
 	}
 	return(value) {
-		if (this.alive) {
-			this.flush(value, "return");
-			this.alive = false;
-			this.success = true;
-			this.listeners.length = 0;
-		}
+		if (this.alive) this.emit("return", value);
 	}
 };
 function isStream(value) {
 	return value instanceof Stream || isLiveStream(value);
 }
+/** Creates an empty {@link Stream} that can be driven manually. */
 function createStream() {
 	return new Stream();
 }
 var createAsyncIterable = /* @__PURE__ */ ASYNC_ITERATOR_CONSTRUCTOR(SYM_ASYNC_ITERATOR, PROMISE_CONSTRUCTOR);
+/**
+* Adapts a {@link Stream} into an async-iterable factory, so a stream can be
+* consumed with `for await`. Each call to the returned factory produces an
+* independent iterator over the stream's values.
+*/
 function streamToAsyncIterable(stream) {
 	return createAsyncIterable(stream);
 }
@@ -4609,7 +4842,13 @@ function getPlainObjectPlugins(plugins) {
 	return plugins;
 }
 /**
-* An opaque reference allows hiding values from the serializer.
+* Hides a value from the serializer. When an `OpaqueReference` is encountered,
+* its `value` is never serialized; the `replacement` is serialized in its place
+* (or `undefined` if none is given). Use it to keep a non-serializable or
+* sensitive value out of the output while still producing a valid result.
+*
+* @typeParam V The hidden value's type.
+* @typeParam R The replacement's type.
 */
 var OpaqueReference = class {
 	constructor(value, replacement) {
@@ -16134,4 +16373,4 @@ var renderRouterToStream = async ({ request, router, responseHeaders, children }
 		throw error;
 	}
 };
-export { SerovalUnsupportedNodeError as $, SERIALIZED_ARRAY_BUFFER_CONSTRUCTOR as A, waitForReason as At, SYM_IS_CONCAT_SPREADABLE as B, rootRouteId as Bt, CONSTANT_VAL as C, string as Ct, OpaqueReference as D, getStylesheetHref as Dt, INV_SYMBOL_REF as E, getScriptPreloadAttrs as Et, SERIALIZED_PROMISE_SUCCESS as F, decodePath as Ft, SerovalDeserializationError as G, SYM_TO_STRING_TAG as H, require_react as Ht, SERIALIZED_STREAM_CONSTRUCTOR as I, isDangerousProtocol as It, SerovalMissingPluginError as J, SerovalMalformedNodeError as K, SYMBOL_REF as L, isPromise as Lt, SERIALIZED_ITERATOR_CONSTRUCTOR as M, executeRewriteInput as Mt, SERIALIZED_PROMISE_CONSTRUCTOR as N, invariant as Nt, PROMISE_CONSTRUCTOR as O, resolveManifestAssetLink as Ot, SERIALIZED_PROMISE_FAILURE as P, createSieveCache as Pt, SerovalUnknownTypedArrayError as Q, SYMBOL_STRING as R, dehydrateSsrMatchId as Rt, CONSTANT_STRING as S, optional as St, ERROR_CONSTRUCTOR_STRING as T, createInlineCssStyleAsset as Tt, SerovalConflictedNodeIdError as U, SYM_ITERATOR as V, isNotFound as Vt, SerovalDepthLimitError as W, SerovalPluginValidationError as X, SerovalParserError as Y, SerovalSerializationError as Z, createFileRoute as _, streamToAsyncIterable as _t, isSsrResponse as a, createSequenceFromIterable as at, require_jsx_runtime as b, number as bt, stripSsrResponseBody as c, getPlainObjectPlugins as ct, Scripts as d, isLiveStream as dt, SerovalUnsupportedTypeError as et, HeadContent as f, isSequence as ft, lazyRouteComponent as g, serializeString as gt, Outlet as h, sequenceToIterator as ht, disposeSsrResponse as i, createSequence as it, SERIALIZED_ASYNC_ITERATOR_CONSTRUCTOR as j, _getRenderedMatches as jt, REFERENCES_KEY as k, resolveManifestCssLink as kt, createHydrationScripts as l, getReference as lt, createRouter as m, resolvePlugins as mt, bindSsrResponseToRequest as n, TEMPORAL_TYPE_NAME as nt, normalizeSsrResponse as o, createStream as ot, RouterProvider as p, isStream as pt, SerovalMissingInstanceError as q, defineHandlerCallback as r, createPlugin as rt, replaceSsrResponse as s, deserializeString as st, renderRouterToStream as t, Stream as tt, GLOBAL_TSR as u, getReferenceID as ut, createRootRoute as v, boolean as vt, ERROR_CONSTRUCTOR as w, createInlineCssPlaceholderAsset as wt, ARRAY_BUFFER_CONSTRUCTOR as x, object as xt, useRouter as y, instanceOf as yt, SYM_ASYNC_ITERATOR as z, isRedirect as zt };
+export { SerovalParserError as $, PROMISE_CONSTRUCTOR as A, getScriptPreloadAttrs as At, SYMBOL_STRING as B, isDangerousProtocol as Bt, BIG_INT_TYPED_ARRAY_CONSTRUCTOR_STRING as C, isWellKnownSymbol as Ct, ERROR_CONSTRUCTOR_STRING as D, streamToAsyncIterable as Dt, ERROR_CONSTRUCTOR as E, serializeString as Et, SERIALIZED_PROMISE_CONSTRUCTOR as F, _getRenderedMatches as Ft, SerovalBase64LimitError as G, isNotFound as Gt, SYM_IS_CONCAT_SPREADABLE as H, dehydrateSsrMatchId as Ht, SERIALIZED_PROMISE_FAILURE as I, executeRewriteInput as It, SerovalDeserializationError as J, SerovalConflictedNodeIdError as K, require_react as Kt, SERIALIZED_PROMISE_SUCCESS as L, invariant as Lt, SERIALIZED_ARRAY_BUFFER_CONSTRUCTOR as M, resolveManifestAssetLink as Mt, SERIALIZED_ASYNC_ITERATOR_CONSTRUCTOR as N, resolveManifestCssLink as Nt, INV_SYMBOL_REF as O, createInlineCssPlaceholderAsset as Ot, SERIALIZED_ITERATOR_CONSTRUCTOR as P, waitForReason as Pt, SerovalMissingPluginError as Q, SERIALIZED_STREAM_CONSTRUCTOR as R, createSieveCache as Rt, BIG_INT_TYPED_ARRAY_CONSTRUCTOR as S, isStream as St, CONSTANT_VAL as T, sequenceToIterator as Tt, SYM_ITERATOR as U, isRedirect as Ut, SYM_ASYNC_ITERATOR as V, isPromise as Vt, SYM_TO_STRING_TAG as W, rootRouteId as Wt, SerovalMalformedNodeError as X, SerovalError as Y, SerovalMissingInstanceError as Z, createFileRoute as _, getReference as _t, isSsrResponse as a, Stream as at, require_jsx_runtime as b, isLiveStream as bt, stripSsrResponseBody as c, TYPED_ARRAY_CONSTRUCTOR_STRING as ct, Scripts as d, createSequenceFromIterable as dt, SerovalPluginValidationError as et, HeadContent as f, createStream as ft, lazyRouteComponent as g, getProdMessage as gt, Outlet as h, getPlainObjectPlugins as ht, disposeSsrResponse as i, SerovalUnsupportedTypeError as it, REFERENCES_KEY as j, getStylesheetHref as jt, OpaqueReference as k, createInlineCssStyleAsset as kt, createHydrationScripts as l, createPlugin as lt, createRouter as m, getBigIntTypedArrayTag as mt, bindSsrResponseToRequest as n, SerovalStreamOutputError as nt, normalizeSsrResponse as o, TEMPORAL_TYPE_NAME as ot, RouterProvider as p, deserializeString as pt, SerovalDepthLimitError as q, defineHandlerCallback as r, SerovalUnsupportedNodeError as rt, replaceSsrResponse as s, TYPED_ARRAY_CONSTRUCTOR as st, renderRouterToStream as t, SerovalSerializationError as tt, GLOBAL_TSR as u, createSequence as ut, createRootRoute as v, getReferenceID as vt, CONSTANT_STRING as w, resolvePlugins as wt, ARRAY_BUFFER_CONSTRUCTOR as x, isSequence as xt, useRouter as y, getTypedArrayTag as yt, SYMBOL_REF as z, decodePath as zt };

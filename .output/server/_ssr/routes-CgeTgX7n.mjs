@@ -1,9 +1,9 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { a as CERAMIC_POINTS, c as FAQS, d as PACKAGES, g as SIZES, h as REVIEWS, i as AREAS, l as GOOGLE_REVIEWS, m as POLICIES, n as ADDONS, u as HOURS_LINE, v as WORK, y as formatPrice } from "./router-DZp6HH6F.mjs";
-import { n as SiteHeader, t as SiteFooter } from "./site-chrome-pyhSMsmJ.mjs";
+import { a as CERAMIC_POINTS, c as FAQS, d as PACKAGES, g as SIZES, h as REVIEWS, i as AREAS, l as GOOGLE_REVIEWS, m as POLICIES, n as ADDONS, u as HOURS_LINE, v as WORK, y as formatPrice } from "./router-CFcfhuzp.mjs";
+import { n as SiteHeader, t as SiteFooter } from "./site-chrome-ByLHRtLa.mjs";
 import { Ht as require_react, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { c as ChevronLeft, i as Sparkles, r as Star, s as ChevronRight } from "../_libs/lucide-react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/routes-JC37ifts.js
+// node_modules/.nitro/vite/services/ssr/assets/routes-CgeTgX7n.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function prefersReducedMotion() {
@@ -16,7 +16,6 @@ function saveDataEnabled() {
 function HeroBackground() {
 	const videoRef = (0, import_react.useRef)(null);
 	const [showVideo, setShowVideo] = (0, import_react.useState)(true);
-	const [paused, setPaused] = (0, import_react.useState)(false);
 	(0, import_react.useEffect)(() => {
 		const video = videoRef.current;
 		const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -37,7 +36,7 @@ function HeroBackground() {
 			video.defaultMuted = true;
 			video.playsInline = true;
 			const playAttempt = video.play();
-			if (playAttempt) playAttempt.then(() => setPaused(false)).catch(() => {
+			if (playAttempt) playAttempt.catch(() => {
 				usePosterOnly();
 			});
 		};
@@ -96,21 +95,7 @@ function HeroBackground() {
 		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 			className: "absolute inset-0 pointer-events-none hidden md:block",
 			style: { background: "linear-gradient(90deg, rgba(10,10,10,0.94) 0%, rgba(10,10,10,0.84) 30%, rgba(10,10,10,0.52) 48%, rgba(10,10,10,0.16) 70%, rgba(10,10,10,0.04) 100%), linear-gradient(to top, rgba(10,10,10,0.48) 0%, rgba(10,10,10,0) 28%), linear-gradient(to bottom, rgba(10,10,10,0.50) 0%, rgba(10,10,10,0) 22%)" }
-		}),
-		showVideo ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-			type: "button",
-			className: "absolute right-4 bottom-4 z-20 inline-flex min-h-11 items-center rounded-full border border-white/35 bg-[#0a0a0a]/55 px-4 text-sm font-semibold text-white backdrop-blur-sm hover:bg-[#0a0a0a]/80",
-			onClick: () => {
-				const video = videoRef.current;
-				if (!video) return;
-				if (video.paused) video.play().then(() => setPaused(false));
-				else {
-					video.pause();
-					setPaused(true);
-				}
-			},
-			children: paused ? "Play video" : "Pause video"
-		}) : null
+		})
 	] });
 }
 function SizePicker({ size, onChange }) {

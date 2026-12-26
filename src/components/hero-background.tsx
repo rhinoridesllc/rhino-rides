@@ -16,7 +16,6 @@ function saveDataEnabled() {
 export function HeroBackground() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [showVideo, setShowVideo] = useState(true);
-  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -42,11 +41,9 @@ export function HeroBackground() {
       video.playsInline = true;
       const playAttempt = video.play();
       if (playAttempt) {
-        playAttempt
-          .then(() => setPaused(false))
-          .catch(() => {
-            usePosterOnly();
-          });
+        playAttempt.catch(() => {
+          usePosterOnly();
+        });
       }
     };
 
@@ -121,24 +118,6 @@ export function HeroBackground() {
             "linear-gradient(90deg, rgba(10,10,10,0.94) 0%, rgba(10,10,10,0.84) 30%, rgba(10,10,10,0.52) 48%, rgba(10,10,10,0.16) 70%, rgba(10,10,10,0.04) 100%), linear-gradient(to top, rgba(10,10,10,0.48) 0%, rgba(10,10,10,0) 28%), linear-gradient(to bottom, rgba(10,10,10,0.50) 0%, rgba(10,10,10,0) 22%)",
         }}
       />
-      {showVideo ? (
-        <button
-          type="button"
-          className="absolute right-4 bottom-4 z-20 inline-flex min-h-11 items-center rounded-full border border-white/35 bg-[#0a0a0a]/55 px-4 text-sm font-semibold text-white backdrop-blur-sm hover:bg-[#0a0a0a]/80"
-          onClick={() => {
-            const video = videoRef.current;
-            if (!video) return;
-            if (video.paused) {
-              void video.play().then(() => setPaused(false));
-            } else {
-              video.pause();
-              setPaused(true);
-            }
-          }}
-        >
-          {paused ? "Play video" : "Pause video"}
-        </button>
-      ) : null}
     </>
   );
 }

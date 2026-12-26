@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { _ as SOCIALS, f as PHONE_DISPLAY, o as EMAIL, p as PHONE_TEL, s as EMAIL_MAILTO, u as HOURS_LINE } from "./router-B2bn892O.mjs";
+import { _ as SOCIALS, f as PHONE_DISPLAY, o as EMAIL, p as PHONE_TEL, s as EMAIL_MAILTO, u as HOURS_LINE } from "./router-DZp6HH6F.mjs";
 import { Ht as require_react, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Phone, o as Menu, t as X } from "../_libs/lucide-react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/site-chrome-6AjAPibZ.js
+// node_modules/.nitro/vite/services/ssr/assets/site-chrome-pyhSMsmJ.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var LINKS = [
@@ -31,10 +31,19 @@ var LINKS = [
 		label: "FAQs"
 	}
 ];
-function SiteHeader() {
+function SiteHeader({ overlay = false }) {
 	const [open, setOpen] = (0, import_react.useState)(false);
+	const [scrolled, setScrolled] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		if (!overlay) return;
+		const onScroll = () => setScrolled(window.scrollY > 24);
+		onScroll();
+		window.addEventListener("scroll", onScroll, { passive: true });
+		return () => window.removeEventListener("scroll", onScroll);
+	}, [overlay]);
+	const solid = !overlay || scrolled || open;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-		className: "sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur",
+		className: overlay ? `fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${solid ? "border-b border-border bg-bg/95 backdrop-blur" : "border-b border-transparent bg-black/25 backdrop-blur-[2px]"}` : "sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3",
 			children: [
@@ -52,7 +61,7 @@ function SiteHeader() {
 					children: [
 						LINKS.map((link) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 							href: link.href,
-							className: "text-muted hover:text-fg",
+							className: overlay && !solid ? "text-white hover:text-white" : "text-muted hover:text-fg",
 							children: link.label
 						}, link.href)),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
@@ -72,7 +81,7 @@ function SiteHeader() {
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
-					className: "inline-flex size-11 items-center justify-center rounded-md border border-border lg:hidden",
+					className: `inline-flex size-11 items-center justify-center rounded-md border lg:hidden ${overlay && !solid ? "border-white/40 text-white" : "border-border"}`,
 					"aria-expanded": open,
 					"aria-label": open ? "Close menu" : "Open menu",
 					onClick: () => setOpen((value) => !value),

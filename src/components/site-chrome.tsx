@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import { EMAIL, EMAIL_MAILTO, HOURS_LINE, PHONE_DISPLAY, PHONE_TEL, SOCIALS } from "@/lib/site";
 
@@ -11,18 +11,41 @@ const LINKS = [
   { href: "#faq", label: "FAQs" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    if (!overlay) return;
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [overlay]);
+
+  const solid = !overlay || scrolled || open;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur">
+    <header
+      className={
+        overlay
+          ? `fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${
+              solid ? "border-b border-border bg-bg/95 backdrop-blur" : "border-b border-transparent bg-black/25 backdrop-blur-[2px]"
+            }`
+          : "sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur"
+      }
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <a href="#top" className="flex items-center gap-2">
           <img src="/brand/logo-mark.png" alt="Rhino Rides" className="h-[6.75rem] w-auto" />
         </a>
         <nav className="hidden items-center gap-4 text-sm font-semibold lg:flex">
           {LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="text-muted hover:text-fg">
+            <a
+              key={link.href}
+              href={link.href}
+              className={overlay && !solid ? "text-white hover:text-white" : "text-muted hover:text-fg"}
+            >
               {link.label}
             </a>
           ))}
@@ -39,7 +62,9 @@ export function SiteHeader() {
         </nav>
         <button
           type="button"
-          className="inline-flex size-11 items-center justify-center rounded-md border border-border lg:hidden"
+          className={`inline-flex size-11 items-center justify-center rounded-md border lg:hidden ${
+            overlay && !solid ? "border-white/40 text-white" : "border-border"
+          }`}
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((value) => !value)}

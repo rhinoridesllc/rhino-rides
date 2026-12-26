@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Sparkles, Star } from "lucide-react";
+import { HeroBackground } from "@/components/hero-background";
 import { PricingCard, SizePicker } from "@/components/pricing-card";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { WorkGallery } from "@/components/work-gallery";
@@ -25,7 +26,10 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://rhinoridesllc.com/" },
       { property: "og:image", content: "https://rhinoridesllc.com/brand/logo-og.png" },
     ],
-    links: [{ rel: "canonical", href: "https://rhinoridesllc.com/" }],
+    links: [
+      { rel: "canonical", href: "https://rhinoridesllc.com/" },
+      { rel: "preload", as: "image", href: "/media/hero-poster.jpg" },
+    ],
   }),
 });
 
@@ -68,18 +72,19 @@ function Home() {
 
   return (
     <div id="top" className="min-h-screen bg-bg text-fg">
-      <SiteHeader />
+      <SiteHeader overlay />
       <main>
-        <section className="border-b border-border">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
-            <div className="min-w-0">
-              <p className="text-sm font-semibold tracking-widest text-primary uppercase">
+        <section className="relative flex min-h-svh items-center overflow-hidden border-b border-border bg-[#0a0a0a]">
+          <HeroBackground />
+          <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 pt-40 md:pb-24 md:pt-44">
+            <div className="max-w-xl">
+              <p className="text-sm font-semibold tracking-widest text-primary uppercase drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]">
                 Veteran owned · Hampton Roads
               </p>
-              <h1 className="mt-3 max-w-xl font-display text-4xl leading-none tracking-tight uppercase sm:text-6xl">
+              <h1 className="mt-3 max-w-xl font-display text-4xl leading-none tracking-tight text-white uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] sm:text-6xl">
                 Mobile car detailing in Hampton Roads
               </h1>
-              <p className="mt-5 max-w-md text-lg text-muted">
+              <p className="mt-5 max-w-md text-lg text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.7)]">
                 Salt air, pine pollen, and beach sand do not wait for your day off. We come to the driveway while you are on shift, at the yard, or home with the kids.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -91,18 +96,13 @@ function Home() {
                 </a>
                 <a
                   href="#packages"
-                  className="inline-flex min-h-12 items-center justify-center rounded-md border border-border px-6 font-semibold"
+                  className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/30 bg-[#0a0a0a]/70 px-6 font-semibold text-white backdrop-blur-sm hover:bg-[#0a0a0a]/90"
                 >
                   See the prices
                 </a>
               </div>
-              <p className="mt-4 text-sm text-muted">Detailed. Convenient. Professional.</p>
+              <p className="mt-4 text-sm text-white/90 drop-shadow-[0_1px_8px_rgba(0,0,0,0.7)]">Detailed. Convenient. Professional.</p>
             </div>
-            <img
-              src="/media/cybertruck.jpg"
-              alt="Rhino Rides red Cybertruck"
-              className="min-w-0 aspect-[16/10] w-full rounded-[var(--radius-card)] border border-border object-cover"
-            />
           </div>
         </section>
 

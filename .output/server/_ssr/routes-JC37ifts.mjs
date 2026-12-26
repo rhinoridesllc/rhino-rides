@@ -1,11 +1,118 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { a as CERAMIC_POINTS, c as FAQS, d as PACKAGES, g as SIZES, h as REVIEWS, i as AREAS, l as GOOGLE_REVIEWS, m as POLICIES, n as ADDONS, u as HOURS_LINE, v as WORK, y as formatPrice } from "./router-B2bn892O.mjs";
-import { n as SiteHeader, t as SiteFooter } from "./site-chrome-6AjAPibZ.mjs";
+import { a as CERAMIC_POINTS, c as FAQS, d as PACKAGES, g as SIZES, h as REVIEWS, i as AREAS, l as GOOGLE_REVIEWS, m as POLICIES, n as ADDONS, u as HOURS_LINE, v as WORK, y as formatPrice } from "./router-DZp6HH6F.mjs";
+import { n as SiteHeader, t as SiteFooter } from "./site-chrome-pyhSMsmJ.mjs";
 import { Ht as require_react, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { c as ChevronLeft, i as Sparkles, r as Star, s as ChevronRight } from "../_libs/lucide-react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/routes-CnTORGgJ.js
+// node_modules/.nitro/vite/services/ssr/assets/routes-JC37ifts.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
+function prefersReducedMotion() {
+	return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function saveDataEnabled() {
+	const connection = navigator.connection;
+	return Boolean(connection?.saveData);
+}
+function HeroBackground() {
+	const videoRef = (0, import_react.useRef)(null);
+	const [showVideo, setShowVideo] = (0, import_react.useState)(true);
+	const [paused, setPaused] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		const video = videoRef.current;
+		const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+		const usePosterOnly = () => {
+			if (video) {
+				video.pause();
+				video.removeAttribute("autoplay");
+			}
+			setShowVideo(false);
+		};
+		const tryPlay = () => {
+			if (!video) return;
+			if (prefersReducedMotion() || saveDataEnabled()) {
+				usePosterOnly();
+				return;
+			}
+			video.muted = true;
+			video.defaultMuted = true;
+			video.playsInline = true;
+			const playAttempt = video.play();
+			if (playAttempt) playAttempt.then(() => setPaused(false)).catch(() => {
+				usePosterOnly();
+			});
+		};
+		const onMotionChange = () => {
+			if (motionQuery.matches) {
+				usePosterOnly();
+				return;
+			}
+			if (!saveDataEnabled()) setShowVideo(true);
+		};
+		if (prefersReducedMotion() || saveDataEnabled()) usePosterOnly();
+		else tryPlay();
+		motionQuery.addEventListener("change", onMotionChange);
+		video?.addEventListener("error", usePosterOnly);
+		return () => {
+			motionQuery.removeEventListener("change", onMotionChange);
+			video?.removeEventListener("error", usePosterOnly);
+		};
+	}, [showVideo]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+			src: "/media/hero-poster.jpg",
+			alt: "",
+			"aria-hidden": "true",
+			className: "hero-bg-media absolute inset-0 h-full w-full object-cover object-[65%_center] pointer-events-none md:object-center"
+		}),
+		showVideo ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("video", {
+			ref: videoRef,
+			className: "hero-bg-media hero-bg-video absolute inset-0 h-full w-full object-cover object-[65%_center] pointer-events-none motion-reduce:hidden md:object-center",
+			autoPlay: true,
+			muted: true,
+			loop: true,
+			playsInline: true,
+			preload: "metadata",
+			poster: "/media/hero-poster.jpg",
+			"aria-hidden": "true",
+			controls: false,
+			disablePictureInPicture: true,
+			disableRemotePlayback: true,
+			onError: () => {
+				videoRef.current?.pause();
+				setShowVideo(false);
+			},
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("source", {
+				src: "/media/hero-bg.webm",
+				type: "video/webm"
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("source", {
+				src: "/media/hero-bg.mp4",
+				type: "video/mp4"
+			})]
+		}) : null,
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "absolute inset-0 pointer-events-none md:hidden",
+			style: { background: "linear-gradient(180deg, rgba(10,10,10,0.58) 0%, rgba(10,10,10,0.42) 38%, rgba(10,10,10,0.62) 100%)" }
+		}),
+		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "absolute inset-0 pointer-events-none hidden md:block",
+			style: { background: "linear-gradient(90deg, rgba(10,10,10,0.94) 0%, rgba(10,10,10,0.84) 30%, rgba(10,10,10,0.52) 48%, rgba(10,10,10,0.16) 70%, rgba(10,10,10,0.04) 100%), linear-gradient(to top, rgba(10,10,10,0.48) 0%, rgba(10,10,10,0) 28%), linear-gradient(to bottom, rgba(10,10,10,0.50) 0%, rgba(10,10,10,0) 22%)" }
+		}),
+		showVideo ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+			type: "button",
+			className: "absolute right-4 bottom-4 z-20 inline-flex min-h-11 items-center rounded-full border border-white/35 bg-[#0a0a0a]/55 px-4 text-sm font-semibold text-white backdrop-blur-sm hover:bg-[#0a0a0a]/80",
+			onClick: () => {
+				const video = videoRef.current;
+				if (!video) return;
+				if (video.paused) video.play().then(() => setPaused(false));
+				else {
+					video.pause();
+					setPaused(true);
+				}
+			},
+			children: paused ? "Play video" : "Pause video"
+		}) : null
+	] });
+}
 function SizePicker({ size, onChange }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		role: "radiogroup",
@@ -214,25 +321,25 @@ function Home() {
 		id: "top",
 		className: "min-h-screen bg-bg text-fg",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SiteHeader, {}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SiteHeader, { overlay: true }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
-					className: "border-b border-border",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "min-w-0",
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+					className: "relative flex min-h-svh items-center overflow-hidden border-b border-border bg-[#0a0a0a]",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeroBackground, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 pt-40 md:pb-24 md:pt-44",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "max-w-xl",
 							children: [
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "text-sm font-semibold tracking-widest text-primary uppercase",
+									className: "text-sm font-semibold tracking-widest text-primary uppercase drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]",
 									children: "Veteran owned · Hampton Roads"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
-									className: "mt-3 max-w-xl font-display text-4xl leading-none tracking-tight uppercase sm:text-6xl",
+									className: "mt-3 max-w-xl font-display text-4xl leading-none tracking-tight text-white uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] sm:text-6xl",
 									children: "Mobile car detailing in Hampton Roads"
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "mt-5 max-w-md text-lg text-muted",
+									className: "mt-5 max-w-md text-lg text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.7)]",
 									children: "Salt air, pine pollen, and beach sand do not wait for your day off. We come to the driveway while you are on shift, at the yard, or home with the kids."
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -243,21 +350,17 @@ function Home() {
 										children: "Book now"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 										href: "#packages",
-										className: "inline-flex min-h-12 items-center justify-center rounded-md border border-border px-6 font-semibold",
+										className: "inline-flex min-h-12 items-center justify-center rounded-md border border-white/30 bg-[#0a0a0a]/70 px-6 font-semibold text-white backdrop-blur-sm hover:bg-[#0a0a0a]/90",
 										children: "See the prices"
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "mt-4 text-sm text-muted",
+									className: "mt-4 text-sm text-white/90 drop-shadow-[0_1px_8px_rgba(0,0,0,0.7)]",
 									children: "Detailed. Convenient. Professional."
 								})
 							]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-							src: "/media/cybertruck.jpg",
-							alt: "Rhino Rides red Cybertruck",
-							className: "min-w-0 aspect-[16/10] w-full rounded-[var(--radius-card)] border border-border object-cover"
-						})]
-					})
+						})
+					})]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 					className: "border-b border-border",

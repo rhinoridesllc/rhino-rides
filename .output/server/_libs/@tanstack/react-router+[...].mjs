@@ -6118,6 +6118,27 @@ function RouterProvider({ router, ...rest }) {
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Matches, {})
 	});
 }
+// node_modules/@tanstack/react-router/dist/esm/useRouterState.js
+/**
+* Subscribe to the router's state store with optional selection and
+* structural sharing for render optimization.
+*
+* Options:
+* - `select`: Project the full router state to a derived slice
+* - `structuralSharing`: Replace-equal semantics for stable references
+* - `router`: Read state from a specific router instance instead of context
+*
+* @returns The selected router state (or the full state by default).
+* @link https://tanstack.com/router/latest/docs/framework/react/api/router/useRouterStateHook
+*/
+function useRouterState(opts) {
+	const contextRouter = useRouter({ warn: opts?.router === void 0 });
+	const router = opts?.router || contextRouter;
+	{
+		const state = router.stores.__store.get();
+		return opts?.select ? opts.select(state) : state;
+	}
+}
 // node_modules/@tanstack/react-router/dist/esm/Asset.js
 var noopScriptHandler = () => {};
 function setScriptAttrs(script, attrs) {
@@ -16373,4 +16394,4 @@ var renderRouterToStream = async ({ request, router, responseHeaders, children }
 		throw error;
 	}
 };
-export { SerovalParserError as $, PROMISE_CONSTRUCTOR as A, getScriptPreloadAttrs as At, SYMBOL_STRING as B, isDangerousProtocol as Bt, BIG_INT_TYPED_ARRAY_CONSTRUCTOR_STRING as C, isWellKnownSymbol as Ct, ERROR_CONSTRUCTOR_STRING as D, streamToAsyncIterable as Dt, ERROR_CONSTRUCTOR as E, serializeString as Et, SERIALIZED_PROMISE_CONSTRUCTOR as F, _getRenderedMatches as Ft, SerovalBase64LimitError as G, isNotFound as Gt, SYM_IS_CONCAT_SPREADABLE as H, dehydrateSsrMatchId as Ht, SERIALIZED_PROMISE_FAILURE as I, executeRewriteInput as It, SerovalDeserializationError as J, SerovalConflictedNodeIdError as K, require_react as Kt, SERIALIZED_PROMISE_SUCCESS as L, invariant as Lt, SERIALIZED_ARRAY_BUFFER_CONSTRUCTOR as M, resolveManifestAssetLink as Mt, SERIALIZED_ASYNC_ITERATOR_CONSTRUCTOR as N, resolveManifestCssLink as Nt, INV_SYMBOL_REF as O, createInlineCssPlaceholderAsset as Ot, SERIALIZED_ITERATOR_CONSTRUCTOR as P, waitForReason as Pt, SerovalMissingPluginError as Q, SERIALIZED_STREAM_CONSTRUCTOR as R, createSieveCache as Rt, BIG_INT_TYPED_ARRAY_CONSTRUCTOR as S, isStream as St, CONSTANT_VAL as T, sequenceToIterator as Tt, SYM_ITERATOR as U, isRedirect as Ut, SYM_ASYNC_ITERATOR as V, isPromise as Vt, SYM_TO_STRING_TAG as W, rootRouteId as Wt, SerovalMalformedNodeError as X, SerovalError as Y, SerovalMissingInstanceError as Z, createFileRoute as _, getReference as _t, isSsrResponse as a, Stream as at, require_jsx_runtime as b, isLiveStream as bt, stripSsrResponseBody as c, TYPED_ARRAY_CONSTRUCTOR_STRING as ct, Scripts as d, createSequenceFromIterable as dt, SerovalPluginValidationError as et, HeadContent as f, createStream as ft, lazyRouteComponent as g, getProdMessage as gt, Outlet as h, getPlainObjectPlugins as ht, disposeSsrResponse as i, SerovalUnsupportedTypeError as it, REFERENCES_KEY as j, getStylesheetHref as jt, OpaqueReference as k, createInlineCssStyleAsset as kt, createHydrationScripts as l, createPlugin as lt, createRouter as m, getBigIntTypedArrayTag as mt, bindSsrResponseToRequest as n, SerovalStreamOutputError as nt, normalizeSsrResponse as o, TEMPORAL_TYPE_NAME as ot, RouterProvider as p, deserializeString as pt, SerovalDepthLimitError as q, defineHandlerCallback as r, SerovalUnsupportedNodeError as rt, replaceSsrResponse as s, TYPED_ARRAY_CONSTRUCTOR as st, renderRouterToStream as t, SerovalSerializationError as tt, GLOBAL_TSR as u, createSequence as ut, createRootRoute as v, getReferenceID as vt, CONSTANT_STRING as w, resolvePlugins as wt, ARRAY_BUFFER_CONSTRUCTOR as x, isSequence as xt, useRouter as y, getTypedArrayTag as yt, SYMBOL_REF as z, decodePath as zt };
+export { SerovalMissingPluginError as $, OpaqueReference as A, createInlineCssStyleAsset as At, SYMBOL_REF as B, decodePath as Bt, BIG_INT_TYPED_ARRAY_CONSTRUCTOR as C, isStream as Ct, ERROR_CONSTRUCTOR as D, serializeString as Dt, CONSTANT_VAL as E, sequenceToIterator as Et, SERIALIZED_ITERATOR_CONSTRUCTOR as F, waitForReason as Ft, SYM_TO_STRING_TAG as G, rootRouteId as Gt, SYM_ASYNC_ITERATOR as H, isPromise as Ht, SERIALIZED_PROMISE_CONSTRUCTOR as I, _getRenderedMatches as It, SerovalDepthLimitError as J, SerovalBase64LimitError as K, isNotFound as Kt, SERIALIZED_PROMISE_FAILURE as L, executeRewriteInput as Lt, REFERENCES_KEY as M, getStylesheetHref as Mt, SERIALIZED_ARRAY_BUFFER_CONSTRUCTOR as N, resolveManifestAssetLink as Nt, ERROR_CONSTRUCTOR_STRING as O, streamToAsyncIterable as Ot, SERIALIZED_ASYNC_ITERATOR_CONSTRUCTOR as P, resolveManifestCssLink as Pt, SerovalMissingInstanceError as Q, SERIALIZED_PROMISE_SUCCESS as R, invariant as Rt, ARRAY_BUFFER_CONSTRUCTOR as S, isSequence as St, CONSTANT_STRING as T, resolvePlugins as Tt, SYM_IS_CONCAT_SPREADABLE as U, dehydrateSsrMatchId as Ut, SYMBOL_STRING as V, isDangerousProtocol as Vt, SYM_ITERATOR as W, isRedirect as Wt, SerovalError as X, SerovalDeserializationError as Y, SerovalMalformedNodeError as Z, lazyRouteComponent as _, getProdMessage as _t, isSsrResponse as a, SerovalUnsupportedTypeError as at, useRouter as b, getTypedArrayTag as bt, stripSsrResponseBody as c, TYPED_ARRAY_CONSTRUCTOR as ct, Scripts as d, createSequence as dt, SerovalParserError as et, HeadContent as f, createSequenceFromIterable as ft, Outlet as g, getPlainObjectPlugins as gt, createRouter as h, getBigIntTypedArrayTag as ht, disposeSsrResponse as i, SerovalUnsupportedNodeError as it, PROMISE_CONSTRUCTOR as j, getScriptPreloadAttrs as jt, INV_SYMBOL_REF as k, createInlineCssPlaceholderAsset as kt, createHydrationScripts as l, TYPED_ARRAY_CONSTRUCTOR_STRING as lt, RouterProvider as m, deserializeString as mt, bindSsrResponseToRequest as n, SerovalSerializationError as nt, normalizeSsrResponse as o, Stream as ot, useRouterState as p, createStream as pt, SerovalConflictedNodeIdError as q, require_react as qt, defineHandlerCallback as r, SerovalStreamOutputError as rt, replaceSsrResponse as s, TEMPORAL_TYPE_NAME as st, renderRouterToStream as t, SerovalPluginValidationError as tt, GLOBAL_TSR as u, createPlugin as ut, createFileRoute as v, getReference as vt, BIG_INT_TYPED_ARRAY_CONSTRUCTOR_STRING as w, isWellKnownSymbol as wt, require_jsx_runtime as x, isLiveStream as xt, createRootRoute as y, getReferenceID as yt, SERIALIZED_STREAM_CONSTRUCTOR as z, createSieveCache as zt };

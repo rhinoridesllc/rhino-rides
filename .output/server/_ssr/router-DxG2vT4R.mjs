@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { Kt as require_react, _ as createFileRoute, b as require_jsx_runtime, d as Scripts, f as HeadContent, g as lazyRouteComponent, h as Outlet, m as createRouter, v as createRootRoute, y as useRouter } from "../_libs/@tanstack/react-router+[...].mjs";
-import { n as TriangleAlert } from "../_libs/lucide-react.mjs";
+import { _ as lazyRouteComponent, b as useRouter, d as Scripts, f as HeadContent, g as Outlet, h as createRouter, p as useRouterState, qt as require_react, v as createFileRoute, x as require_jsx_runtime, y as createRootRoute } from "../_libs/@tanstack/react-router+[...].mjs";
+import { a as Phone, n as TriangleAlert, o as MessageCircle, t as X } from "../_libs/lucide-react.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/router-CFcfhuzp.js
+// node_modules/.nitro/vite/services/ssr/assets/router-DxG2vT4R.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -758,6 +758,834 @@ function formatPrice(amount) {
 		maximumFractionDigits: 0
 	}).format(amount);
 }
+/** Live GA4 Measurement ID. */
+var GA4_MEASUREMENT_ID = "G-ZWP5TM5W9D";
+/** Live Microsoft Clarity project ID. */
+var CLARITY_PROJECT_ID = "zzwb0qojuj";
+var ATTRIBUTION_KEY = "rhino_attribution";
+var UTM_KEYS = [
+	"utm_source",
+	"utm_medium",
+	"utm_campaign",
+	"utm_content"
+];
+var PACKAGE_BY_ID = {
+	reset: {
+		slug: "rhino_reset",
+		formId: "5442766"
+	},
+	armor: {
+		slug: "armor_shine",
+		formId: "5442772"
+	},
+	cabin: {
+		slug: "cabin_comfort",
+		formId: "5442779"
+	},
+	refresh: {
+		slug: "rhino_refresh",
+		formId: "5443180"
+	},
+	recharge: {
+		slug: "rhino_recharge",
+		formId: "5442767"
+	}
+};
+var PACKAGE_BY_FORM_ID = {
+	"5442766": {
+		id: "reset",
+		slug: "rhino_reset"
+	},
+	"5442772": {
+		id: "armor",
+		slug: "armor_shine"
+	},
+	"5442779": {
+		id: "cabin",
+		slug: "cabin_comfort"
+	},
+	"5443180": {
+		id: "refresh",
+		slug: "rhino_refresh"
+	},
+	"5442767": {
+		id: "recharge",
+		slug: "rhino_recharge"
+	}
+};
+function isAppPath(pathname = typeof window === "undefined" ? "" : window.location.pathname) {
+	const stripped = pathname.replace(/^\/hds-[a-z0-9]+-\d+-[a-z0-9]+/i, "") || "/";
+	return pathname === "/app" || pathname.startsWith("/app/") || stripped === "/app" || stripped.startsWith("/app/");
+}
+function packageSlugFromId(id) {
+	if (!id) return "general";
+	return PACKAGE_BY_ID[id]?.slug ?? "general";
+}
+function jobberFormIdFromUrl(href) {
+	return href.match(/\/requests\/(\d+)\//)?.[1] ?? "";
+}
+function packageFromJobberUrl(href) {
+	const formId = jobberFormIdFromUrl(href);
+	return PACKAGE_BY_FORM_ID[formId] ?? {
+		id: "",
+		slug: "general",
+		formId
+	};
+}
+function isLiveGaId(id) {
+	return /^G-[A-Z0-9]+$/i.test(id) && !/X{4,}/i.test(id);
+}
+function isLiveClarityId(id) {
+	return Boolean(id) && id !== "CLARITY_PROJECT_ID" && /^[a-z0-9]+$/i.test(id);
+}
+function readAttribution() {
+	if (typeof window === "undefined") return {};
+	try {
+		const raw = sessionStorage.getItem(ATTRIBUTION_KEY);
+		return raw ? JSON.parse(raw) : {};
+	} catch {
+		return {};
+	}
+}
+function captureAttribution() {
+	if (typeof window === "undefined" || isAppPath()) return;
+	try {
+		const current = readAttribution();
+		const params = new URLSearchParams(window.location.search);
+		const next = { ...current };
+		let changed = !sessionStorage.getItem(ATTRIBUTION_KEY);
+		for (const key of UTM_KEYS) {
+			const value = params.get(key)?.trim();
+			if (value) {
+				next[key] = value;
+				changed = true;
+			}
+		}
+		if (!next.referrer && document.referrer) {
+			next.referrer = document.referrer;
+			changed = true;
+		}
+		if (changed) sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(next));
+	} catch {}
+}
+function attributionParams() {
+	const stored = readAttribution();
+	const params = {};
+	for (const key of UTM_KEYS) {
+		const value = stored[key];
+		if (value) params[key] = value;
+	}
+	return params;
+}
+function trackEvent(name, params = {}) {
+	try {
+		if (typeof window === "undefined" || isAppPath()) return;
+		if (typeof window.gtag !== "function") return;
+		window.gtag("event", name, params);
+	} catch {}
+}
+function trackBookNow(input) {
+	const params = {
+		package_name: input.package_name,
+		vehicle_size: input.vehicle_size,
+		cta_location: input.cta_location,
+		jobber_form_id: input.jobber_form_id,
+		...attributionParams()
+	};
+	if (typeof input.estimated_price === "number") params.estimated_price = input.estimated_price;
+	trackEvent("book_now_click", params);
+}
+function trackQuickQuoteStep(input) {
+	const params = { step_number: input.step_number };
+	if (input.package_name) params.package_name = input.package_name;
+	if (input.vehicle_size) params.vehicle_size = input.vehicle_size;
+	if (typeof input.estimated_price === "number") params.estimated_price = input.estimated_price;
+	trackEvent("quick_quote_step", params);
+}
+function trackContactClick(input) {
+	trackEvent("contact_click", {
+		contact_method: input.contact_method,
+		cta_location: input.cta_location,
+		...attributionParams()
+	});
+}
+function trackFaqPolicyOpen(topic) {
+	trackEvent("faq_policy_open", { topic });
+}
+function trackScrollDepth(percent) {
+	trackEvent("scroll_depth", {
+		percent_scrolled: percent,
+		page_path: window.location.pathname
+	});
+}
+function inferCtaLocation(element) {
+	if (!element) return "footer";
+	if (element.closest("[data-quick-quote]")) return "quick_quote_widget";
+	if (element.closest("header")) return "nav";
+	if (element.closest("footer")) return "footer";
+	if (element.closest("article[id]")) return "package_card";
+	if (document.querySelector("main > section")?.contains(element)) return "hero";
+	return "footer";
+}
+function homepageVehicleSize() {
+	const label = document.querySelector("[aria-label=\"Vehicle size\"] [aria-checked=\"true\"]")?.textContent?.trim().toLowerCase() ?? "";
+	if (label === "small") return "small";
+	if (label === "medium") return "medium";
+	if (label === "large") return "large";
+	if (label === "extra large") return "xl";
+	return "unspecified";
+}
+function estimatedPriceFor(packageId, size) {
+	if (size === "unspecified") return void 0;
+	return PACKAGES.find((pkg) => pkg.id === packageId)?.prices[size];
+}
+function loadGa4() {
+	if (!isLiveGaId("G-ZWP5TM5W9D")) return;
+	if (document.querySelector("script[data-rhino-ga]")) return;
+	window.dataLayer = window.dataLayer || [];
+	window.gtag = function gtag(...args) {
+		window.dataLayer?.push(args);
+	};
+	window.gtag("js", /* @__PURE__ */ new Date());
+	window.gtag("config", GA4_MEASUREMENT_ID, { send_page_view: true });
+	const script = document.createElement("script");
+	script.async = true;
+	script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA4_MEASUREMENT_ID)}`;
+	script.dataset.rhinoGa = "true";
+	document.head.appendChild(script);
+}
+function loadClarity() {
+	if (!isLiveClarityId("zzwb0qojuj")) return;
+	if (document.querySelector("script[data-rhino-clarity]")) return;
+	const clarity = window.clarity || function clarityFn(...args) {
+		const queued = clarityFn;
+		queued.q = queued.q || [];
+		queued.q.push(args);
+	};
+	window.clarity = clarity;
+	const script = document.createElement("script");
+	script.async = true;
+	script.src = `https://www.clarity.ms/tag/${encodeURIComponent(CLARITY_PROJECT_ID)}`;
+	script.dataset.rhinoClarity = "true";
+	document.head.appendChild(script);
+}
+function initAnalytics() {
+	if (typeof window === "undefined" || isAppPath()) return;
+	captureAttribution();
+	loadGa4();
+	loadClarity();
+}
+function trackPageView() {
+	if (typeof window === "undefined" || isAppPath()) return;
+	if (typeof window.gtag !== "function" || !isLiveGaId("G-ZWP5TM5W9D")) return;
+	window.gtag("event", "page_view", {
+		page_path: window.location.pathname,
+		page_location: window.location.href,
+		page_title: document.title
+	});
+}
+function faqTopicFromSummary(text) {
+	return text.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+}
+var SMS_HREF = "sms:+17572761298";
+var PACKAGE_CHOICES = [
+	{
+		id: "reset",
+		title: "Full Detail — Rhino Reset",
+		detail: "Complete inside & out — most popular"
+	},
+	{
+		id: "armor",
+		title: "Exterior Only — Armor Shine",
+		detail: "Wash, decon & exterior protection"
+	},
+	{
+		id: "cabin",
+		title: "Interior Only — Cabin Comfort",
+		detail: "Deep interior clean & refresh"
+	},
+	{
+		id: "refresh",
+		title: "Maintenance Detail — Rhino Refresh",
+		detail: "Back by popular demand · every 60–90 days"
+	},
+	{
+		id: "recharge",
+		title: "Ceramic Coating — Rhino Recharge",
+		detail: "3–7 yr protection · 50% up front"
+	}
+];
+var SIZE_CHOICES = [
+	{
+		key: "small",
+		label: "Small (Sedan / Coupe)"
+	},
+	{
+		key: "medium",
+		label: "Medium (2-Row Crossover / Small Truck)"
+	},
+	{
+		key: "large",
+		label: "Large (3-Row SUV / Full-Size Truck / Minivan)"
+	},
+	{
+		key: "xl",
+		label: "Extra Large (Large Van / Heavy-Duty Truck)"
+	}
+];
+var SCOPE_NOTES = {
+	reset: "Complete inside and out, including the sand, the pollen, and the daily mess.",
+	armor: "Wash, decontamination, and exterior protection.",
+	cabin: "Deep interior clean and refresh. Sand and heavy pet hair may cost extra.",
+	refresh: "Back by popular demand — recommended every 60–90 days (eligible within 90 days of a Rhino Reset, Rhino Recharge, or Rhino Refresh). Includes thorough vacuum, rubber floor mats cleaned, wet dust of hard surfaces, and interior windows & mirrors cleaned (does not include steam cleaning or leather conditioning).",
+	recharge: "50% up front for ceramic coatings. Warranty matches package rating (3–7 years, excluding accidents, rock chips, brush washes, and neglect). Cure time: 24–48 hours dry and 7 days before first wash."
+};
+var QUICK_ANSWERS = [
+	{
+		topic: "mobile_water_restroom",
+		title: "Mobile Service",
+		body: "We come to you across Hampton Roads. Water spigot and restroom access. We can bring our own water if notified in advance."
+	},
+	{
+		topic: "garage_chesapeake_shuttle",
+		title: "Garage Drop-Off",
+		body: "Prefer to drop off? Bring your vehicle to our garage in Chesapeake — two-way shuttle service is available."
+	},
+	{
+		topic: "hours",
+		title: "Hours",
+		body: "Calls every day, 8 AM–8 PM. Detailing Saturday & Sunday, 8 AM–8 PM."
+	},
+	{
+		topic: "payments",
+		title: "Accepted Payments",
+		body: "Credit/debit card, Cash, Zelle, Venmo, Cash App, and Checks."
+	},
+	{
+		topic: "ceramic_cure_time",
+		title: "Ceramic Coating Cure Time",
+		body: "24–48 hours dry cure time and 7 days before your first wash. Warranty matches package rating (3–7 years, excluding accidents, rock chips, brush washes, and neglect)."
+	}
+];
+function prefersReducedMotion() {
+	return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function QuickQuoteWidget() {
+	const titleId = (0, import_react.useId)();
+	const launcherRef = (0, import_react.useRef)(null);
+	const panelRef = (0, import_react.useRef)(null);
+	const closeRef = (0, import_react.useRef)(null);
+	const [ready, setReady] = (0, import_react.useState)(false);
+	const [open, setOpen] = (0, import_react.useState)(false);
+	const [view, setView] = (0, import_react.useState)("packages");
+	const [packageId, setPackageId] = (0, import_react.useState)(null);
+	const [size, setSize] = (0, import_react.useState)(null);
+	const [openAnswer, setOpenAnswer] = (0, import_react.useState)(null);
+	const [launcherLift, setLauncherLift] = (0, import_react.useState)(0);
+	const pkg = PACKAGES.find((item) => item.id === packageId) ?? null;
+	const slug = packageSlugFromId(packageId ?? void 0);
+	const price = pkg && size ? pkg.prices[size] : void 0;
+	(0, import_react.useEffect)(() => {
+		setReady(!isAppPath());
+	}, []);
+	(0, import_react.useEffect)(() => {
+		if (!ready) return;
+		const previousPadding = document.body.style.paddingBottom;
+		document.body.style.paddingBottom = "5.5rem";
+		return () => {
+			document.body.style.paddingBottom = previousPadding;
+		};
+	}, [ready]);
+	(0, import_react.useEffect)(() => {
+		if (!ready || open) {
+			setLauncherLift(0);
+			return;
+		}
+		const updateLift = () => {
+			const launcher = launcherRef.current;
+			if (!launcher) return;
+			const previousBottom = launcher.style.bottom;
+			launcher.style.bottom = "";
+			const launcherRect = launcher.getBoundingClientRect();
+			launcher.style.bottom = previousBottom;
+			let lift = 0;
+			document.querySelectorAll("a[href=\"#packages\"], a[href*=\"getjobber.com\"], header button[aria-label]").forEach((cta) => {
+				const rect = cta.getBoundingClientRect();
+				if (rect.width === 0 || rect.height === 0) return;
+				if (!(rect.right < launcherRect.left || rect.left > launcherRect.right || rect.bottom < launcherRect.top || rect.top > launcherRect.bottom)) lift = Math.max(lift, Math.ceil(window.innerHeight - rect.top + 12));
+			});
+			setLauncherLift(lift);
+		};
+		updateLift();
+		window.addEventListener("scroll", updateLift, { passive: true });
+		window.addEventListener("resize", updateLift);
+		return () => {
+			window.removeEventListener("scroll", updateLift);
+			window.removeEventListener("resize", updateLift);
+		};
+	}, [ready, open]);
+	(0, import_react.useEffect)(() => {
+		if (!open) return;
+		const previousOverflow = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
+		closeRef.current?.focus();
+		const onKeyDown = (event) => {
+			if (event.key === "Escape") {
+				event.preventDefault();
+				closeWidget();
+				return;
+			}
+			if (event.key !== "Tab" || !panelRef.current) return;
+			const focusable = [...panelRef.current.querySelectorAll("a[href], button:not([disabled]), [tabindex]:not([tabindex=\"-1\"])")].filter((node) => !node.hasAttribute("disabled") && node.tabIndex !== -1);
+			if (focusable.length === 0) return;
+			const first = focusable[0];
+			const last = focusable[focusable.length - 1];
+			if (event.shiftKey && document.activeElement === first) {
+				event.preventDefault();
+				last.focus();
+			} else if (!event.shiftKey && document.activeElement === last) {
+				event.preventDefault();
+				first.focus();
+			}
+		};
+		document.addEventListener("keydown", onKeyDown);
+		return () => {
+			document.body.style.overflow = previousOverflow;
+			document.removeEventListener("keydown", onKeyDown);
+		};
+	}, [open]);
+	function resetFlow() {
+		setView("packages");
+		setPackageId(null);
+		setSize(null);
+		setOpenAnswer(null);
+	}
+	function openWidget() {
+		resetFlow();
+		setOpen(true);
+		trackQuickQuoteStep({ step_number: "1_open" });
+	}
+	function closeWidget() {
+		if (!open) return;
+		setOpen(false);
+		trackQuickQuoteStep({
+			step_number: "closed",
+			package_name: packageId ? slug : void 0,
+			vehicle_size: size ?? void 0,
+			estimated_price: price
+		});
+		window.setTimeout(() => launcherRef.current?.focus(), 0);
+	}
+	function choosePackage(id) {
+		setPackageId(id);
+		setSize(null);
+		setView("sizes");
+		trackQuickQuoteStep({
+			step_number: "2_package",
+			package_name: packageSlugFromId(id)
+		});
+	}
+	function chooseSize(next) {
+		if (!pkg) return;
+		setSize(next);
+		setView("quote");
+		const nextPrice = pkg.prices[next];
+		trackQuickQuoteStep({
+			step_number: "3_size",
+			package_name: slug,
+			vehicle_size: next,
+			estimated_price: nextPrice
+		});
+		trackQuickQuoteStep({
+			step_number: "4_quote_shown",
+			package_name: slug,
+			vehicle_size: next,
+			estimated_price: nextPrice
+		});
+	}
+	function openAnswers() {
+		setView("answers");
+		setOpenAnswer(null);
+		trackQuickQuoteStep({ step_number: "faq_view" });
+	}
+	function toggleAnswer(topic) {
+		setOpenAnswer((current) => {
+			const next = current === topic ? null : topic;
+			if (next) trackFaqPolicyOpen(topic);
+			return next;
+		});
+	}
+	function goToPackages() {
+		closeWidget();
+		const target = document.getElementById("packages");
+		if (target) {
+			target.scrollIntoView({
+				behavior: prefersReducedMotion() ? "auto" : "smooth",
+				block: "start"
+			});
+			return;
+		}
+		window.location.assign("/#packages");
+	}
+	function onBookClick() {
+		if (!pkg || !size || typeof price !== "number") return;
+		trackQuickQuoteStep({
+			step_number: "5_book_clicked",
+			package_name: slug,
+			vehicle_size: size,
+			estimated_price: price
+		});
+		trackBookNow({
+			package_name: slug,
+			vehicle_size: size,
+			estimated_price: price,
+			cta_location: "quick_quote_widget",
+			jobber_form_id: pkg.bookUrl.match(/\/requests\/(\d+)\//)?.[1] ?? ""
+		});
+	}
+	if (!ready) return null;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		"data-quick-quote": "true",
+		children: [open ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+			type: "button",
+			className: "fixed inset-0 z-50 bg-bg/70 motion-reduce:transition-none",
+			"aria-label": "Close Quick Quote and Book",
+			onClick: closeWidget
+		}) : null, open ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			ref: panelRef,
+			role: "dialog",
+			"aria-modal": "true",
+			"aria-labelledby": titleId,
+			className: "fixed inset-x-0 bottom-0 z-50 flex max-h-screen flex-col overflow-hidden rounded-t-[var(--radius-card)] border border-border bg-bg text-fg shadow-lg transition-transform duration-200 motion-reduce:transition-none md:inset-auto md:right-5 md:bottom-5 md:w-full md:max-w-sm md:rounded-[var(--radius-card)]",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-start justify-between gap-3 border-b border-border px-4 py-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+						id: titleId,
+						className: "font-display text-2xl tracking-wide uppercase",
+						children: "Quick Quote & Book"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "mt-1 text-sm text-muted",
+						children: "Pick a service and vehicle size for instant pricing and direct booking."
+					})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						ref: closeRef,
+						type: "button",
+						className: "inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-border",
+						"aria-label": "Close Quick Quote and Book",
+						onClick: closeWidget,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
+							className: "size-5",
+							"aria-hidden": "true"
+						})
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "overflow-y-auto px-4 py-4",
+					children: [
+						view === "packages" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-sm font-semibold tracking-wide uppercase",
+							children: "What does your vehicle need?"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-3 grid gap-2",
+							children: [PACKAGE_CHOICES.map((choice) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								className: "min-h-12 rounded-md border border-border bg-surface px-3 py-3 text-left transition-colors duration-200 hover:border-primary",
+								onClick: () => choosePackage(choice.id),
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "block font-semibold",
+									children: choice.title
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "mt-1 block text-sm text-muted",
+									children: choice.detail
+								})]
+							}, choice.id)), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								className: "min-h-12 rounded-md border border-border bg-surface px-3 py-3 text-left transition-colors duration-200 hover:border-primary",
+								onClick: openAnswers,
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "block font-semibold",
+									children: "Mobile vs. Garage, Hours & FAQs"
+								})
+							})]
+						})] }) : null,
+						view === "sizes" && pkg ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								className: "text-sm font-semibold text-primary",
+								onClick: () => {
+									setView("packages");
+									setPackageId(null);
+								},
+								children: "Back"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-3 text-sm font-semibold tracking-wide uppercase",
+								children: "Select your vehicle size"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1 text-sm text-muted",
+								children: pkg.name
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "mt-3 grid gap-2",
+								children: SIZE_CHOICES.map((choice) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									className: "min-h-12 rounded-md border border-border bg-surface px-3 py-3 text-left font-semibold transition-colors duration-200 hover:border-primary",
+									onClick: () => chooseSize(choice.key),
+									children: choice.label
+								}, choice.key))
+							})
+						] }) : null,
+						view === "quote" && pkg && size && typeof price === "number" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								className: "text-sm font-semibold text-primary",
+								onClick: () => {
+									setView("packages");
+									setSize(null);
+								},
+								children: "Back / Change package"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-3 font-display text-3xl tracking-wide uppercase",
+								children: pkg.name
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1 text-sm text-muted",
+								children: SIZE_CHOICES.find((choice) => choice.key === size)?.label
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-3 font-display text-5xl leading-none text-primary",
+								children: formatPrice(price)
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-3 text-sm text-muted",
+								children: SCOPE_NOTES[pkg.id]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+								href: pkg.bookUrl,
+								target: "_blank",
+								rel: "noopener noreferrer",
+								className: "mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-bold tracking-wide text-primary-ink uppercase",
+								onClick: onBookClick,
+								children: [
+									"Book ",
+									pkg.name,
+									" Now"
+								]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-3 grid grid-cols-2 gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+									href: PHONE_TEL,
+									className: "inline-flex min-h-12 items-center justify-center rounded-md border border-border px-3 text-sm font-semibold",
+									onClick: () => trackContactClick({
+										contact_method: "call",
+										cta_location: "quick_quote_widget"
+									}),
+									children: ["Call ", PHONE_DISPLAY]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+									href: SMS_HREF,
+									className: "inline-flex min-h-12 items-center justify-center rounded-md border border-border px-3 text-sm font-semibold",
+									onClick: () => trackContactClick({
+										contact_method: "sms",
+										cta_location: "quick_quote_widget"
+									}),
+									children: "Text Us"
+								})]
+							})
+						] }) : null,
+						view === "answers" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								className: "text-sm font-semibold text-primary",
+								onClick: () => setView("packages"),
+								children: "Back"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-3 text-sm font-semibold tracking-wide uppercase",
+								children: "Quick answers"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "mt-3 divide-y divide-border border-y border-border",
+								children: QUICK_ANSWERS.map((item) => {
+									const expanded = openAnswer === item.topic;
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										className: "flex min-h-12 w-full items-center justify-between gap-3 py-3 text-left font-semibold",
+										"aria-expanded": expanded,
+										onClick: () => toggleAnswer(item.topic),
+										children: [item.title, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-primary",
+											"aria-hidden": "true",
+											children: expanded ? "–" : "+"
+										})]
+									}), expanded ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "pb-3 text-sm text-muted",
+										children: item.body
+									}) : null] }, item.topic);
+								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-4 grid gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									className: "inline-flex min-h-12 items-center justify-center rounded-md bg-primary px-4 text-sm font-bold tracking-wide text-primary-ink uppercase",
+									onClick: goToPackages,
+									children: "Compare All Packages"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+									href: PHONE_TEL,
+									className: "inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-border px-4 text-sm font-semibold",
+									onClick: () => trackContactClick({
+										contact_method: "call",
+										cta_location: "quick_quote_widget"
+									}),
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Phone, {
+											className: "size-4 text-primary",
+											"aria-hidden": "true"
+										}),
+										"Call ",
+										PHONE_DISPLAY
+									]
+								})]
+							})
+						] }) : null
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "border-t border-border px-4 py-3 text-center text-xs font-semibold tracking-widest text-muted uppercase",
+					children: "Detailed. Convenient. Professional."
+				})
+			]
+		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+			ref: launcherRef,
+			type: "button",
+			className: "fixed right-5 bottom-5 z-50 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-bold text-primary-ink shadow-lg",
+			style: launcherLift ? { bottom: launcherLift } : void 0,
+			"aria-haspopup": "dialog",
+			"aria-expanded": open,
+			"aria-label": "Open Quick Quote and Book",
+			onClick: openWidget,
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageCircle, {
+				className: "size-5",
+				"aria-hidden": "true"
+			}), "Quick Quote & Book"]
+		})]
+	});
+}
+var SCROLL_MARKS = [
+	25,
+	50,
+	75,
+	90
+];
+function maybeTrackPoliciesOrTerms(pathname) {
+	const path = pathname.replace(/\/+$/, "") || "/";
+	if (path === "/terms" || path.endsWith("/terms")) {
+		trackFaqPolicyOpen("/terms");
+		return;
+	}
+	if (path === "/policies" || path.endsWith("/policies") || window.location.hash === "#policies") trackFaqPolicyOpen("/policies");
+}
+function SiteAnalytics() {
+	const pathname = useRouterState({ select: (state) => state.location.pathname });
+	const seenPath = (0, import_react.useRef)(null);
+	const firedScroll = (0, import_react.useRef)(/* @__PURE__ */ new Set());
+	(0, import_react.useEffect)(() => {
+		if (isAppPath()) return;
+		initAnalytics();
+		const onClick = (event) => {
+			const target = event.target;
+			if (!(target instanceof Element)) return;
+			if (target.closest("[data-quick-quote]")) return;
+			const link = target.closest("a");
+			if (link) {
+				const href = link.getAttribute("href") ?? "";
+				if (href.includes("getjobber.com")) {
+					const pkg = packageFromJobberUrl(href);
+					const packageId = link.closest("article[id]")?.id || pkg.id;
+					const size = homepageVehicleSize();
+					trackBookNow({
+						package_name: pkg.slug,
+						vehicle_size: size,
+						estimated_price: estimatedPriceFor(packageId, size),
+						cta_location: inferCtaLocation(link),
+						jobber_form_id: jobberFormIdFromUrl(href)
+					});
+					return;
+				}
+				if (href.startsWith("tel:")) {
+					trackContactClick({
+						contact_method: "call",
+						cta_location: inferCtaLocation(link)
+					});
+					return;
+				}
+				if (href.startsWith("sms:")) {
+					trackContactClick({
+						contact_method: "sms",
+						cta_location: inferCtaLocation(link)
+					});
+					return;
+				}
+				if (href.startsWith("mailto:")) {
+					trackContactClick({
+						contact_method: "email",
+						cta_location: inferCtaLocation(link)
+					});
+					return;
+				}
+				if (href === "#policies" || href.endsWith("#policies") || href === "/policies") trackFaqPolicyOpen("/policies");
+				if (href === "/terms" || href.endsWith("/terms")) trackFaqPolicyOpen("/terms");
+			}
+			const form = target.closest("form");
+			if (form?.getAttribute("action")?.startsWith("mailto:") && target.closest("button[type='submit'], input[type='submit']")) trackContactClick({
+				contact_method: "email",
+				cta_location: inferCtaLocation(form)
+			});
+		};
+		const onToggle = (event) => {
+			const details = event.target;
+			if (!(details instanceof HTMLDetailsElement) || !details.open) return;
+			if (details.closest("[data-quick-quote]")) return;
+			const summary = details.querySelector("summary")?.textContent?.trim() ?? "";
+			if (summary) trackFaqPolicyOpen(faqTopicFromSummary(summary));
+		};
+		const onHash = () => {
+			if (window.location.hash === "#policies") trackFaqPolicyOpen("/policies");
+		};
+		document.addEventListener("click", onClick, true);
+		document.addEventListener("toggle", onToggle, true);
+		window.addEventListener("hashchange", onHash);
+		return () => {
+			document.removeEventListener("click", onClick, true);
+			document.removeEventListener("toggle", onToggle, true);
+			window.removeEventListener("hashchange", onHash);
+		};
+	}, []);
+	(0, import_react.useEffect)(() => {
+		if (isAppPath(pathname)) return;
+		captureAttribution();
+		firedScroll.current = /* @__PURE__ */ new Set();
+		if (seenPath.current && seenPath.current !== pathname) trackPageView();
+		seenPath.current = pathname;
+		maybeTrackPoliciesOrTerms(pathname);
+		const onScroll = () => {
+			const max = document.documentElement.scrollHeight - window.innerHeight;
+			if (max <= 0) return;
+			const percent = window.scrollY / max * 100;
+			for (const mark of SCROLL_MARKS) if (percent >= mark && !firedScroll.current.has(mark)) {
+				firedScroll.current.add(mark);
+				trackScrollDepth(mark);
+			}
+		};
+		window.addEventListener("scroll", onScroll, { passive: true });
+		onScroll();
+		return () => window.removeEventListener("scroll", onScroll);
+	}, [pathname]);
+	return null;
+}
 function catalogOffers(pkg) {
 	const base = {
 		description: pkg.blurb,
@@ -1011,7 +1839,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 else register();
 })();`;
 }
-var styles_default = "/assets/styles-Nx41BGvk.css";
+var styles_default = "/assets/styles-D7qaX0jM.css";
 var Route$4 = createRootRoute({
 	head: () => ({
 		meta: [
@@ -1072,12 +1900,16 @@ var Route$4 = createRootRoute({
 		suppressHydrationWarning: true,
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("head", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HeadContent, {}) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("body", { children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PreviewHostBridge, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {}) }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AuthProvider, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SiteAnalytics, {}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuickQuoteWidget, {})
+			] }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Scripts, {})
 		] })]
 	})
 });
-var $$splitComponentImporter$3 = () => import("./routes-CgeTgX7n.mjs");
+var $$splitComponentImporter$3 = () => import("./routes-CSJ1cVPQ.mjs");
 var Route$3 = createFileRoute("/")({
 	component: lazyRouteComponent($$splitComponentImporter$3, "component"),
 	head: () => ({
@@ -1114,7 +1946,7 @@ var Route$3 = createFileRoute("/")({
 		}]
 	})
 });
-var $$splitComponentImporter$2 = () => import("./about-DUmp16I-.mjs");
+var $$splitComponentImporter$2 = () => import("./about-CwYeMSQb.mjs");
 var Route$2 = createFileRoute("/about")({
 	component: lazyRouteComponent($$splitComponentImporter$2, "component"),
 	head: () => ({
@@ -1128,7 +1960,7 @@ var Route$2 = createFileRoute("/about")({
 		}]
 	})
 });
-var $$splitComponentImporter$1 = () => import("./contact-DtHlTv8W.mjs");
+var $$splitComponentImporter$1 = () => import("./contact-Bv-oe95m.mjs");
 var Route$1 = createFileRoute("/contact")({
 	component: lazyRouteComponent($$splitComponentImporter$1, "component"),
 	head: () => ({
@@ -1142,7 +1974,7 @@ var Route$1 = createFileRoute("/contact")({
 		}]
 	})
 });
-var $$splitComponentImporter = () => import("./terms-tJRvC8Gs.mjs");
+var $$splitComponentImporter = () => import("./terms-DTrFxAaz.mjs");
 var Route = createFileRoute("/terms")({
 	component: lazyRouteComponent($$splitComponentImporter, "component"),
 	head: () => ({

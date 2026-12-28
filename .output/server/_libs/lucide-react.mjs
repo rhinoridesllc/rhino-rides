@@ -1,5 +1,5 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { Kt as require_react } from "./@tanstack/react-router+[...].mjs";
+import { qt as require_react } from "./@tanstack/react-router+[...].mjs";
 // node_modules/lucide-react/dist/esm/shared/src/utils.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 /**
@@ -119,6 +119,16 @@ var Menu = createLucideIcon("menu", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var MessageCircle = createLucideIcon("message-circle", [["path", {
+	d: "M7.9 20A9 9 0 1 0 4 16.1L2 22Z",
+	key: "vv11sd"
+}]]);
+/**
+* @license lucide-react v0.510.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Phone = createLucideIcon("phone", [["path", {
 	d: "M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384",
 	key: "9njp5v"
@@ -194,4 +204,4 @@ var X = createLucideIcon("x", [["path", {
 	d: "m6 6 12 12",
 	key: "d8bk6v"
 }]]);
-export { Phone as a, ChevronLeft as c, Sparkles as i, TriangleAlert as n, Menu as o, Star as r, ChevronRight as s, X as t };
+export { Phone as a, ChevronRight as c, Sparkles as i, ChevronLeft as l, TriangleAlert as n, MessageCircle as o, Star as r, Menu as s, X as t };

@@ -1,4 +1,4 @@
-// node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-B7QRTmAd.js
+// node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-NswLBY3g.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
 		filePath: "C:/Users/YHVHi/OneDrive/Documents/GitHub/rhino-rides/src/routes/__root.tsx",
@@ -8,32 +8,32 @@ var tsrStartManifest = () => ({ routes: {
 			"/contact",
 			"/terms"
 		],
-		preloads: ["/assets/index-BO2p9-ZZ.js"],
+		preloads: ["/assets/index-CDpfQCt7.js"],
 		scripts: [{ attrs: {
 			type: "module",
 			async: !0,
-			src: "/assets/index-BO2p9-ZZ.js"
+			src: "/assets/index-CDpfQCt7.js"
 		} }]
 	},
 	"/": {
 		filePath: "C:/Users/YHVHi/OneDrive/Documents/GitHub/rhino-rides/src/routes/index.tsx",
 		children: void 0,
-		preloads: ["/assets/routes-Bp7aewL1.js", "/assets/site-chrome-DomE44wQ.js"]
+		preloads: ["/assets/routes-BzsVNUki.js", "/assets/site-chrome-CNauHE-7.js"]
 	},
 	"/about": {
 		filePath: "C:/Users/YHVHi/OneDrive/Documents/GitHub/rhino-rides/src/routes/about.tsx",
 		children: void 0,
-		preloads: ["/assets/about-cpzW7jp8.js", "/assets/site-chrome-DomE44wQ.js"]
+		preloads: ["/assets/about-BMFCz3zn.js", "/assets/site-chrome-CNauHE-7.js"]
 	},
 	"/contact": {
 		filePath: "C:/Users/YHVHi/OneDrive/Documents/GitHub/rhino-rides/src/routes/contact.tsx",
 		children: void 0,
-		preloads: ["/assets/contact-BWsx0LE9.js", "/assets/site-chrome-DomE44wQ.js"]
+		preloads: ["/assets/contact-d4JMy8sW.js", "/assets/site-chrome-CNauHE-7.js"]
 	},
 	"/terms": {
 		filePath: "C:/Users/YHVHi/OneDrive/Documents/GitHub/rhino-rides/src/routes/terms.tsx",
 		children: void 0,
-		preloads: ["/assets/terms-BWdO4Ia1.js", "/assets/site-chrome-DomE44wQ.js"]
+		preloads: ["/assets/terms-hVCvuFoY.js", "/assets/site-chrome-CNauHE-7.js"]
 	}
 } });
 export { tsrStartManifest };

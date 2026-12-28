@@ -1,6 +1,8 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { QuickQuoteWidget } from "@/components/quick-quote-widget";
+import { SiteAnalytics } from "@/components/site-analytics";
 import { localBusinessJsonLd } from "@/lib/seo";
 import { webMcpBootstrap } from "@/lib/webmcp";
 import appCss from "../styles.css?url";
@@ -46,6 +48,8 @@ export const Route = createRootRoute({
         <PreviewHostBridge />
         <AuthProvider>
           <Outlet />
+          <SiteAnalytics />
+          <QuickQuoteWidget />
         </AuthProvider>
         <Scripts />
       </body>

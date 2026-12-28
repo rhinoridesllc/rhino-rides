@@ -1,4 +1,4 @@
-import { $ as SerovalMissingPluginError, A as OpaqueReference, At as createInlineCssStyleAsset, Bt as decodePath, Ct as isStream, D as ERROR_CONSTRUCTOR, Dt as serializeString, F as SERIALIZED_ITERATOR_CONSTRUCTOR, Ft as waitForReason, G as SYM_TO_STRING_TAG, Gt as rootRouteId, H as SYM_ASYNC_ITERATOR, I as SERIALIZED_PROMISE_CONSTRUCTOR, It as _getRenderedMatches, J as SerovalDepthLimitError, L as SERIALIZED_PROMISE_FAILURE, M as REFERENCES_KEY, Mt as getStylesheetHref, N as SERIALIZED_ARRAY_BUFFER_CONSTRUCTOR, O as ERROR_CONSTRUCTOR_STRING, P as SERIALIZED_ASYNC_ITERATOR_CONSTRUCTOR, R as SERIALIZED_PROMISE_SUCCESS, Rt as invariant, S as ARRAY_BUFFER_CONSTRUCTOR, St as isSequence, T as CONSTANT_STRING, Tt as resolvePlugins, U as SYM_IS_CONCAT_SPREADABLE, Ut as dehydrateSsrMatchId, V as SYMBOL_STRING, W as SYM_ITERATOR, X as SerovalError, Z as SerovalMalformedNodeError, at as SerovalUnsupportedTypeError, bt as getTypedArrayTag, et as SerovalParserError, ft as createSequenceFromIterable, gt as getPlainObjectPlugins, ht as getBigIntTypedArrayTag, it as SerovalUnsupportedNodeError, k as INV_SYMBOL_REF, kt as createInlineCssPlaceholderAsset, l as createHydrationScripts, lt as TYPED_ARRAY_CONSTRUCTOR_STRING, mt as deserializeString, nt as SerovalSerializationError, ot as Stream, pt as createStream, rt as SerovalStreamOutputError, st as TEMPORAL_TYPE_NAME, u as GLOBAL_TSR, ut as createPlugin, w as BIG_INT_TYPED_ARRAY_CONSTRUCTOR_STRING, wt as isWellKnownSymbol, xt as isLiveStream, yt as getReferenceID, z as SERIALIZED_STREAM_CONSTRUCTOR, zt as createSieveCache } from "./react-router+[...].mjs";
+import { $ as SerovalMissingPluginError, A as OpaqueReference, At as createInlineCssStyleAsset, Bt as decodePath, Ct as isStream, D as ERROR_CONSTRUCTOR, Dt as serializeString, F as SERIALIZED_ITERATOR_CONSTRUCTOR, Ft as waitForReason, G as SYM_TO_STRING_TAG, Gt as rootRouteId, H as SYM_ASYNC_ITERATOR, I as SERIALIZED_PROMISE_CONSTRUCTOR, It as _getRenderedMatches, J as SerovalDepthLimitError, L as SERIALIZED_PROMISE_FAILURE, M as REFERENCES_KEY, Mt as getStylesheetHref, N as SERIALIZED_ARRAY_BUFFER_CONSTRUCTOR, O as ERROR_CONSTRUCTOR_STRING, P as SERIALIZED_ASYNC_ITERATOR_CONSTRUCTOR, R as SERIALIZED_PROMISE_SUCCESS, Rt as invariant, S as ARRAY_BUFFER_CONSTRUCTOR, St as isSequence, T as CONSTANT_STRING, Tt as resolvePlugins, U as SYM_IS_CONCAT_SPREADABLE, Ut as dehydrateSsrMatchId, V as SYMBOL_STRING, W as SYM_ITERATOR, X as SerovalError, Z as SerovalMalformedNodeError, at as SerovalUnsupportedTypeError, bt as getTypedArrayTag, et as SerovalParserError, ft as createSequenceFromIterable, gt as getPlainObjectPlugins, ht as getBigIntTypedArrayTag, it as SerovalUnsupportedNodeError, k as INV_SYMBOL_REF, kt as createInlineCssPlaceholderAsset, l as createHydrationScripts, lt as TYPED_ARRAY_CONSTRUCTOR_STRING, mt as deserializeString, nt as SerovalSerializationError, ot as Stream, pt as createStream, rt as SerovalStreamOutputError, st as TEMPORAL_TYPE_NAME, tt as SerovalPluginValidationError, u as GLOBAL_TSR, ut as createPlugin, w as BIG_INT_TYPED_ARRAY_CONSTRUCTOR_STRING, wt as isWellKnownSymbol, xt as isLiveStream, yt as getReferenceID, z as SERIALIZED_STREAM_CONSTRUCTOR, zt as createSieveCache } from "./react-router+[...].mjs";
 // node_modules/@tanstack/router-core/dist/esm/ssr/serializer/transformer.js
 /**
 * Create a strongly-typed serialization adapter for SSR hydration.
@@ -2915,15 +2915,11 @@ var RawStreamJSONDeserializePlugin = /* @__PURE__ */ createPlugin({
 	}
 });
 // node_modules/seroval-plugins/dist/web.js
-var CLAIMED = /* @__PURE__ */ new WeakSet();
-function claim(value) {
-	if (typeof value === "object" && value !== null) {
-		if (CLAIMED.has(value)) throw new Error("Expected a value used by one plugin value only.");
-		CLAIMED.add(value);
-	}
-	return value;
+var STRIPPED_SOURCE = /\{\s*\[native code\]\s*\}\s*$/;
+function getFunctionSource(fn, fallback) {
+	const source = fn.toString();
+	return fallback !== void 0 && STRIPPED_SOURCE.test(source) ? fallback : source;
 }
-var READABLE_STREAM_FACTORY = {};
 var READABLE_STREAM_FACTORY_CONSTRUCTOR = (stream) => new ReadableStream({ start(controller) {
 	stream.on({
 		next(value) {
@@ -2941,6 +2937,16 @@ var READABLE_STREAM_FACTORY_CONSTRUCTOR = (stream) => new ReadableStream({ start
 		}
 	});
 } });
+var SERIALIZED_READABLE_STREAM_FACTORY_CONSTRUCTOR = /* @__PURE__ */ getFunctionSource(READABLE_STREAM_FACTORY_CONSTRUCTOR, "e=>new ReadableStream({start(r){e.on({next(t){try{r.enqueue(t)}catch(n){}},throw(t){r.error(t)},return(){try{r.close()}catch(t){}}})}})");
+var CLAIMED = /* @__PURE__ */ new WeakSet();
+function claim(value, tag, field) {
+	if (typeof value === "object" && value !== null) {
+		if (CLAIMED.has(value)) throw new SerovalPluginValidationError(tag, field);
+		CLAIMED.add(value);
+	}
+	return value;
+}
+var READABLE_STREAM_FACTORY = {};
 var ReadableStreamFactoryPlugin = /* @__PURE__ */ createPlugin({
 	tag: "seroval-plugins/web/ReadableStreamFactory",
 	test(value) {
@@ -2958,10 +2964,18 @@ var ReadableStreamFactoryPlugin = /* @__PURE__ */ createPlugin({
 		}
 	},
 	serialize() {
-		return READABLE_STREAM_FACTORY_CONSTRUCTOR.toString();
+		return SERIALIZED_READABLE_STREAM_FACTORY_CONSTRUCTOR;
 	},
 	deserialize() {
 		return READABLE_STREAM_FACTORY;
+	},
+	binary: {
+		serialize() {
+			return READABLE_STREAM_FACTORY;
+		},
+		deserialize() {
+			return READABLE_STREAM_FACTORY;
+		}
 	}
 });
 function toAsyncIterable(value) {
@@ -3048,7 +3062,16 @@ var ReadableStreamPlugin = /* @__PURE__ */ createPlugin({
 	},
 	validate: { stream: isStream },
 	deserialize(node, ctx) {
-		return READABLE_STREAM_FACTORY_CONSTRUCTOR(claim(ctx.deserialize(node.stream)));
+		return READABLE_STREAM_FACTORY_CONSTRUCTOR(claim(ctx.deserialize(node.stream), "seroval/plugins/web/ReadableStream", "stream"));
+	},
+	binary: {
+		serialize(value, ctx) {
+			return { stream: ctx.streamSource(toAsyncIterable(value)) };
+		},
+		validate: { stream: isStream },
+		deserialize(data) {
+			return READABLE_STREAM_FACTORY_CONSTRUCTOR(claim(claim(data, "seroval/plugins/web/ReadableStream", "stream").stream, "seroval/plugins/web/ReadableStream", "stream"));
+		}
 	}
 });
 // node_modules/@tanstack/router-core/dist/esm/ssr/serializer/seroval-plugins.js

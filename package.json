@@ -10,8 +10,8 @@
     "flatted": "3.6.1",
     "semver@6": "6.3.2",
     "semver@7": "7.8.6",
-    "seroval": "1.9.10",
-    "seroval-plugins": "1.8.1",
+    "seroval": "1.9.11",
+    "seroval-plugins": "1.9.4",
     "srvx": "1.0.9"
   },
   "scripts": {

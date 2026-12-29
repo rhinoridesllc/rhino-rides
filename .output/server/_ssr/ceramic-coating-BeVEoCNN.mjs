@@ -1,7 +1,7 @@
-import { i as page$2 } from "./router-DwWSVjew.mjs";
-import { t as LegalPageView } from "./legal-page-Z5sh9lh_.mjs";
+import { i as page$2 } from "./router-CrNPoZob.mjs";
+import { t as LegalPageView } from "./legal-page-ZgXG0-Y2.mjs";
 import { x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-// node_modules/.nitro/vite/services/ssr/assets/ceramic-coating-CNki5886.js
+// node_modules/.nitro/vite/services/ssr/assets/ceramic-coating-BeVEoCNN.js
 var import_jsx_runtime = require_jsx_runtime();
 function CeramicCoatingPage() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LegalPageView, { page: page$2 });

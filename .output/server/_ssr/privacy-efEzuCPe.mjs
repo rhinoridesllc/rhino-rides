@@ -1,7 +1,7 @@
-import { r as page$1 } from "./router-DwWSVjew.mjs";
-import { t as LegalPageView } from "./legal-page-Z5sh9lh_.mjs";
+import { r as page$1 } from "./router-CrNPoZob.mjs";
+import { t as LegalPageView } from "./legal-page-ZgXG0-Y2.mjs";
 import { x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-// node_modules/.nitro/vite/services/ssr/assets/privacy-BSzOHaVS.js
+// node_modules/.nitro/vite/services/ssr/assets/privacy-efEzuCPe.js
 var import_jsx_runtime = require_jsx_runtime();
 function PrivacyPage() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LegalPageView, { page: page$1 });

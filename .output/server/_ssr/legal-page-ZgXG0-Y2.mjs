@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { n as SiteHeader, t as SiteFooter } from "./site-chrome-Bx1YaRB2.mjs";
-import { E as parseLegalSource } from "./router-DwWSVjew.mjs";
+import { n as SiteHeader, t as SiteFooter } from "./site-chrome-bqtDCG_d.mjs";
+import { E as parseLegalSource } from "./router-CrNPoZob.mjs";
 import { qt as require_react, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-// node_modules/.nitro/vite/services/ssr/assets/legal-page-Z5sh9lh_.js
+// node_modules/.nitro/vite/services/ssr/assets/legal-page-ZgXG0-Y2.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var LINK_PATTERN = /<a href="([^"]+)">([^<]+)<\/a>/g;

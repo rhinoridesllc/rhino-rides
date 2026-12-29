@@ -1,36 +1,88 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { C as SOCIALS, f as EMAIL, g as HOURS_LINE, p as EMAIL_MAILTO, v as PHONE_DISPLAY, y as PHONE_TEL } from "./router-DwWSVjew.mjs";
+import { C as SOCIALS, f as EMAIL, g as HOURS_LINE, p as EMAIL_MAILTO, v as PHONE_DISPLAY, y as PHONE_TEL } from "./router-CrNPoZob.mjs";
 import { qt as require_react, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Phone, s as Menu, t as X } from "../_libs/lucide-react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/site-chrome-Bx1YaRB2.js
+// node_modules/.nitro/vite/services/ssr/assets/site-chrome-bqtDCG_d.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
+function isHomePath(pathname = window.location.pathname) {
+	return (pathname.replace(/\/+$/, "") || "/") === "/";
+}
+function prefersReducedMotion() {
+	return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function headerOffset() {
+	const header = document.querySelector("header");
+	return header ? Math.ceil(header.getBoundingClientRect().height) : 0;
+}
+function scrollToSection(target) {
+	const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset());
+	window.scrollTo({
+		top,
+		behavior: prefersReducedMotion() ? "auto" : "smooth"
+	});
+}
+function scrollToHash(hash) {
+	const id = decodeURIComponent(hash.replace(/^#/, ""));
+	if (!id || id === "top") {
+		window.scrollTo({
+			top: 0,
+			behavior: prefersReducedMotion() ? "auto" : "smooth"
+		});
+		return true;
+	}
+	const target = document.getElementById(id);
+	if (!target) return false;
+	scrollToSection(target);
+	return true;
+}
+/** Homepage section links only. Real pages such as /policies stay untouched. */
+function homeSectionId(href) {
+	let url;
+	try {
+		url = new URL(href, window.location.origin);
+	} catch {
+		return null;
+	}
+	if (url.origin !== window.location.origin) return null;
+	if ((url.pathname.replace(/\/+$/, "") || "/") !== "/") return null;
+	if (!url.hash) return null;
+	return decodeURIComponent(url.hash.slice(1));
+}
 var LINKS = [
 	{
-		href: "#packages",
+		href: "/#packages",
 		label: "Packages"
 	},
 	{
-		href: "#work",
+		href: "/#work",
 		label: "Work"
 	},
 	{
-		href: "#ceramic",
+		href: "/#ceramic",
 		label: "Ceramic"
 	},
 	{
-		href: "#reviews",
+		href: "/#reviews",
 		label: "Reviews"
 	},
 	{
-		href: "#area",
+		href: "/#area",
 		label: "Service areas"
 	},
 	{
-		href: "#faq",
+		href: "/#faq",
 		label: "FAQs"
 	}
 ];
+function onHomeSectionClick(event) {
+	if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+	const id = homeSectionId(event.currentTarget.getAttribute("href") ?? "");
+	if (!id || !isHomePath() || !document.getElementById(id)) return;
+	event.preventDefault();
+	if (window.location.hash !== `#${id}`) history.pushState(null, "", `/#${id}`);
+	scrollToHash(id);
+}
 function SiteHeader({ overlay = false }) {
 	const [open, setOpen] = (0, import_react.useState)(false);
 	const [scrolled, setScrolled] = (0, import_react.useState)(false);
@@ -41,6 +93,33 @@ function SiteHeader({ overlay = false }) {
 		window.addEventListener("scroll", onScroll, { passive: true });
 		return () => window.removeEventListener("scroll", onScroll);
 	}, [overlay]);
+	(0, import_react.useEffect)(() => {
+		const onClick = (event) => {
+			if (event.defaultPrevented || event.button !== 0) return;
+			if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+			const node = event.target;
+			if (!(node instanceof Element)) return;
+			const link = node.closest("a");
+			if (!link || link.target === "_blank" || !isHomePath()) return;
+			const href = link.getAttribute("href") ?? "";
+			if (href === "/") {
+				event.preventDefault();
+				if (window.location.hash) history.pushState(null, "", "/");
+				window.scrollTo({
+					top: 0,
+					behavior: prefersReducedMotion() ? "auto" : "smooth"
+				});
+				return;
+			}
+			const id = homeSectionId(href);
+			if (!id || !document.getElementById(id)) return;
+			event.preventDefault();
+			if (window.location.hash !== `#${id}`) history.pushState(null, "", `/#${id}`);
+			scrollToHash(id);
+		};
+		document.addEventListener("click", onClick);
+		return () => document.removeEventListener("click", onClick);
+	}, []);
 	const solid = !overlay || scrolled || open;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
 		className: overlay ? `fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${solid ? "border-b border-border bg-bg/95 backdrop-blur" : "border-b border-transparent bg-black/25 backdrop-blur-[2px]"}` : "sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur",
@@ -48,8 +127,9 @@ function SiteHeader({ overlay = false }) {
 			className: "mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-					href: "#top",
+					href: "/",
 					className: "flex items-center gap-2",
+					onClick: () => setOpen(false),
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 						src: "/brand/logo-mark.png",
 						alt: "Rhino Rides",
@@ -61,6 +141,7 @@ function SiteHeader({ overlay = false }) {
 					children: [
 						LINKS.map((link) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 							href: link.href,
+							onClick: onHomeSectionClick,
 							className: overlay && !solid ? "text-white hover:text-white" : "text-muted hover:text-fg",
 							children: link.label
 						}, link.href)),
@@ -73,7 +154,8 @@ function SiteHeader({ overlay = false }) {
 							}), PHONE_DISPLAY]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-							href: "#packages",
+							href: "/#packages",
+							onClick: onHomeSectionClick,
 							className: "inline-flex min-h-11 items-center rounded-md bg-primary px-4 font-bold tracking-wide text-primary-ink uppercase",
 							children: "Book now"
 						})
@@ -94,18 +176,25 @@ function SiteHeader({ overlay = false }) {
 				LINKS.map((link) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 					href: link.href,
 					className: "min-h-11 py-2 font-semibold",
-					onClick: () => setOpen(false),
+					onClick: (event) => {
+						setOpen(false);
+						onHomeSectionClick(event);
+					},
 					children: link.label
 				}, link.href)),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
 					href: PHONE_TEL,
 					className: "min-h-11 py-2 font-semibold",
+					onClick: () => setOpen(false),
 					children: PHONE_DISPLAY
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-					href: "#packages",
+					href: "/#packages",
 					className: "mt-2 inline-flex min-h-12 items-center justify-center rounded-md bg-primary font-bold tracking-wide text-primary-ink uppercase",
-					onClick: () => setOpen(false),
+					onClick: (event) => {
+						setOpen(false);
+						onHomeSectionClick(event);
+					},
 					children: "Book now"
 				})
 			]
@@ -120,10 +209,14 @@ function SiteFooter() {
 			className: "mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-						src: "/brand/logo-mark.png",
-						alt: "Rhino Rides",
-						className: "mb-3 h-[7.875rem] w-auto"
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+						href: "/",
+						className: "mb-3 inline-flex",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							src: "/brand/logo-mark.png",
+							alt: "Rhino Rides",
+							className: "h-[7.875rem] w-auto"
+						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "text-sm font-semibold tracking-widest text-muted uppercase",
@@ -203,4 +296,4 @@ function SiteFooter() {
 		})]
 	});
 }
-export { SiteHeader as n, SiteFooter as t };
+export { SiteHeader as n, scrollToHash as r, SiteFooter as t };

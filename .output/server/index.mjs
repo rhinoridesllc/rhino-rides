@@ -41,12 +41,12 @@ var public_assets_data_default = {
 		"size": 669,
 		"path": "../public/favicon.svg"
 	},
-	"/og.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"d831-+tBR7wKUwqAELhqaebA/H1ilugI\"",
-		"mtime": "2026-12-13T18:36:49.818Z",
-		"size": 55345,
-		"path": "../public/og.jpg"
+	"/llms.txt": {
+		"type": "text/plain; charset=utf-8",
+		"etag": "\"721-ErXkBUfZAfb8c/zr67UDApvJDCQ\"",
+		"mtime": "2026-12-28T23:26:09.443Z",
+		"size": 1825,
+		"path": "../public/llms.txt"
 	},
 	"/robots.txt": {
 		"type": "text/plain; charset=utf-8",
@@ -55,13 +55,6 @@ var public_assets_data_default = {
 		"size": 116,
 		"path": "../public/robots.txt"
 	},
-	"/llms.txt": {
-		"type": "text/plain; charset=utf-8",
-		"etag": "\"721-ErXkBUfZAfb8c/zr67UDApvJDCQ\"",
-		"mtime": "2026-12-28T23:26:09.443Z",
-		"size": 1825,
-		"path": "../public/llms.txt"
-	},
 	"/sitemap.xml": {
 		"type": "application/xml",
 		"etag": "\"455-cLos/g94K7c64xTUIFU/GkmHSu8\"",
@@ -69,145 +62,103 @@ var public_assets_data_default = {
 		"size": 1109,
 		"path": "../public/sitemap.xml"
 	},
-	"/brand/logo-mark.png": {
-		"type": "image/png",
-		"etag": "\"c5dc-dVEP5d6vX8nHaTGdnXkahv9DEiY\"",
-		"mtime": "2026-12-13T18:36:50.008Z",
-		"size": 50652,
-		"path": "../public/brand/logo-mark.png"
+	"/og.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"d831-+tBR7wKUwqAELhqaebA/H1ilugI\"",
+		"mtime": "2026-12-13T18:36:49.818Z",
+		"size": 55345,
+		"path": "../public/og.jpg"
 	},
-	"/assets/booking-cancellation-BIDmJzxx.js": {
+	"/assets/about-sTTNX3RN.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"a6-eWxT7C0dqwY0dO/O69gOANwBGNQ\"",
-		"mtime": "2026-12-28T23:45:24.737Z",
-		"size": 166,
-		"path": "../public/assets/booking-cancellation-BIDmJzxx.js"
-	},
-	"/assets/about-CJwarabM.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"528-krW5WH5682O3kL6ZcjkYwIxC2r0\"",
-		"mtime": "2026-12-28T23:45:24.737Z",
+		"etag": "\"528-Ge2wFMKAlSAvHEWd/0YV3VXzeH0\"",
+		"mtime": "2026-12-29T01:51:47.245Z",
 		"size": 1320,
-		"path": "../public/assets/about-CJwarabM.js"
+		"path": "../public/assets/about-sTTNX3RN.js"
 	},
-	"/brand/logo-og.png": {
-		"type": "image/png",
-		"etag": "\"cffb-X0raFFtsOsWmC2pDQmkysJOIwps\"",
-		"mtime": "2026-12-13T18:36:50.026Z",
-		"size": 53243,
-		"path": "../public/brand/logo-og.png"
-	},
-	"/assets/ceramic-coating-DbNjCTU7.js": {
+	"/assets/booking-cancellation-Gw2QLw6f.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"a6-W3zM5eIm9qYGa0jaImJq1ZOy4EU\"",
-		"mtime": "2026-12-28T23:45:24.737Z",
+		"etag": "\"a6-qp6MFXKq3yzQQVPsgDq3tkkhT/0\"",
+		"mtime": "2026-12-29T01:51:47.246Z",
 		"size": 166,
-		"path": "../public/assets/ceramic-coating-DbNjCTU7.js"
+		"path": "../public/assets/booking-cancellation-Gw2QLw6f.js"
 	},
-	"/brand/logo.png": {
-		"type": "image/png",
-		"etag": "\"c5dc-dVEP5d6vX8nHaTGdnXkahv9DEiY\"",
-		"mtime": "2026-12-13T18:36:50.042Z",
-		"size": 50652,
-		"path": "../public/brand/logo.png"
-	},
-	"/brand/logo.webp": {
-		"type": "image/webp",
-		"etag": "\"1f00-QvQcoD1DV1bMUJmiusLRPerkVAg\"",
-		"mtime": "2026-12-13T18:36:50.058Z",
-		"size": 7936,
-		"path": "../public/brand/logo.webp"
-	},
-	"/assets/contact-Drie48gI.js": {
+	"/assets/contact-BOGRVFNX.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"670-wk7M4XDujU5Jp/sF9uTmZbMeUEo\"",
-		"mtime": "2026-12-28T23:45:24.737Z",
+		"etag": "\"670-+01hZmwt39NcFwtadOBZvMyqJPg\"",
+		"mtime": "2026-12-29T01:51:47.246Z",
 		"size": 1648,
-		"path": "../public/assets/contact-Drie48gI.js"
+		"path": "../public/assets/contact-BOGRVFNX.js"
 	},
-	"/assets/legal-page-DnyXq0dV.js": {
+	"/assets/ceramic-coating-DTRPSYc_.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"5aa-mPixhSx/q/TpCqu5V9QfNHshOf8\"",
-		"mtime": "2026-12-28T23:45:24.737Z",
+		"etag": "\"a6-5I8n6uYraK6IsWiRMk9dKy+/am0\"",
+		"mtime": "2026-12-29T01:51:47.246Z",
+		"size": 166,
+		"path": "../public/assets/ceramic-coating-DTRPSYc_.js"
+	},
+	"/assets/legal-page-CCLMEiZq.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"5aa-5iEkCE3AJoTElM86y4cn0o9JoPs\"",
+		"mtime": "2026-12-29T01:51:47.246Z",
 		"size": 1450,
-		"path": "../public/assets/legal-page-DnyXq0dV.js"
+		"path": "../public/assets/legal-page-CCLMEiZq.js"
 	},
-	"/assets/policies-C2e4EE0T.js": {
+	"/assets/policies-BGrGDU5_.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"a6-O5v8zxqb7oJjVGnYp55hz9gb8sY\"",
-		"mtime": "2026-12-28T23:45:24.737Z",
+		"etag": "\"a6-khQ1BSlqOLs7NXvJ9uu+lR50Jvg\"",
+		"mtime": "2026-12-29T01:51:47.246Z",
 		"size": 166,
-		"path": "../public/assets/policies-C2e4EE0T.js"
+		"path": "../public/assets/policies-BGrGDU5_.js"
 	},
-	"/assets/routes-Bco5ih8M.js": {
+	"/assets/privacy-BirWZkRa.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"53a8-tTjzOICSO4v+8KvBI6psvY0MTq0\"",
-		"mtime": "2026-12-28T23:45:24.737Z",
-		"size": 21416,
-		"path": "../public/assets/routes-Bco5ih8M.js"
-	},
-	"/assets/privacy-Bd4bRpQo.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"a6-+3kjf4dqRhYVWAGeIbhCEdHDEaY\"",
-		"mtime": "2026-12-28T23:45:24.737Z",
+		"etag": "\"a6-Brok5DmV+kfAD4ZQ0zvMOBgedII\"",
+		"mtime": "2026-12-29T01:51:47.246Z",
 		"size": 166,
-		"path": "../public/assets/privacy-Bd4bRpQo.js"
-	},
-	"/assets/service-satisfaction-C26i9otk.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"a1-TvBA/MKXgP8P2AiGjZvT2v9BlQU\"",
-		"mtime": "2026-12-28T23:45:24.737Z",
-		"size": 161,
-		"path": "../public/assets/service-satisfaction-C26i9otk.js"
-	},
-	"/assets/site-chrome-CVIGY2HB.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"124e-vLyV+li+k6i/5jO15u9M/nARXMw\"",
-		"mtime": "2026-12-28T23:45:24.737Z",
-		"size": 4686,
-		"path": "../public/assets/site-chrome-CVIGY2HB.js"
-	},
-	"/assets/terms-CQFVWMhC.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"a6-1+4HWwxOgTl8SHppJYBQlghc9t4\"",
-		"mtime": "2026-12-28T23:45:24.737Z",
-		"size": 166,
-		"path": "../public/assets/terms-CQFVWMhC.js"
+		"path": "../public/assets/privacy-BirWZkRa.js"
 	},
 	"/assets/styles-Bp4fyLM3.css": {
 		"type": "text/css; charset=utf-8",
 		"etag": "\"8d41-86KQlfP5HB0yCvX73an9f0X9CKA\"",
-		"mtime": "2026-12-28T23:45:24.737Z",
+		"mtime": "2026-12-29T01:51:47.246Z",
 		"size": 36161,
 		"path": "../public/assets/styles-Bp4fyLM3.css"
 	},
-	"/__grok/icon-180.png": {
-		"type": "image/png",
-		"etag": "\"834-Xk8vfS0DTFn7ggtkfEduWTcNWGE\"",
-		"mtime": "2026-12-13T18:36:49.850Z",
-		"size": 2100,
-		"path": "../public/__grok/icon-180.png"
-	},
-	"/assets/index-ByKTJsuZ.js": {
+	"/assets/routes-Cr5hmvgm.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"7b73f-NAPiIHL7QfDSOuyZIntLW43jCj8\"",
-		"mtime": "2026-12-28T23:45:24.737Z",
-		"size": 505663,
-		"path": "../public/assets/index-ByKTJsuZ.js"
+		"etag": "\"551b-S1dTOaWsv5EPRHQPALee6rw2NDs\"",
+		"mtime": "2026-12-29T01:51:47.246Z",
+		"size": 21787,
+		"path": "../public/assets/routes-Cr5hmvgm.js"
 	},
-	"/media/armor-shine.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"64b45-/kSnBiBiZXKzrK4SJP0rcP5W2J4\"",
-		"mtime": "2026-12-13T18:36:50.090Z",
-		"size": 412485,
-		"path": "../public/media/armor-shine.jpg"
+	"/assets/site-chrome-BiF2mAfk.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"1989-bche/1kOwIG480vPLhbmQk+iZlc\"",
+		"mtime": "2026-12-29T01:51:47.246Z",
+		"size": 6537,
+		"path": "../public/assets/site-chrome-BiF2mAfk.js"
 	},
-	"/media/cabin-comfort.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"79ec7-FWV6EykdvId1K+WonbHxtG6O4iY\"",
-		"mtime": "2026-12-13T18:36:50.109Z",
-		"size": 499399,
-		"path": "../public/media/cabin-comfort.jpg"
+	"/assets/terms-DHR6QM6N.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"a6-HslztIpJ52+fKFY9xQHUI/57mkw\"",
+		"mtime": "2026-12-29T01:51:47.246Z",
+		"size": 166,
+		"path": "../public/assets/terms-DHR6QM6N.js"
+	},
+	"/assets/service-satisfaction-BXxQ2BEY.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"a1-kFmzTZyN7skMC67QXt3MttKPH0g\"",
+		"mtime": "2026-12-29T01:51:47.246Z",
+		"size": 161,
+		"path": "../public/assets/service-satisfaction-BXxQ2BEY.js"
+	},
+	"/assets/index-BZnuUYjs.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"7b755-3iUTV1R/RrplI+ZcZjvjDuhiXag\"",
+		"mtime": "2026-12-29T01:51:47.244Z",
+		"size": 505685,
+		"path": "../public/assets/index-BZnuUYjs.js"
 	},
 	"/media/ceramic.jpg": {
 		"type": "image/jpeg",
@@ -216,12 +167,26 @@ var public_assets_data_default = {
 		"size": 233036,
 		"path": "../public/media/ceramic.jpg"
 	},
+	"/media/armor-shine.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"64b45-/kSnBiBiZXKzrK4SJP0rcP5W2J4\"",
+		"mtime": "2026-12-13T18:36:50.090Z",
+		"size": 412485,
+		"path": "../public/media/armor-shine.jpg"
+	},
 	"/media/cybertruck.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"59053-OyfegkoBwFVtLinDSi1JHl9JJQc\"",
 		"mtime": "2026-12-13T18:36:50.147Z",
 		"size": 364627,
 		"path": "../public/media/cybertruck.jpg"
+	},
+	"/media/cabin-comfort.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"79ec7-FWV6EykdvId1K+WonbHxtG6O4iY\"",
+		"mtime": "2026-12-13T18:36:50.109Z",
+		"size": 499399,
+		"path": "../public/media/cabin-comfort.jpg"
 	},
 	"/media/hero-poster.jpg": {
 		"type": "image/jpeg",
@@ -230,19 +195,12 @@ var public_assets_data_default = {
 		"size": 246347,
 		"path": "../public/media/hero-poster.jpg"
 	},
-	"/__grok/install/styles.css": {
-		"type": "text/css; charset=utf-8",
-		"etag": "\"1a3d-VUsWOMAheo1/P30EqU5qaIkyvIQ\"",
-		"mtime": "2026-12-13T18:36:49.872Z",
-		"size": 6717,
-		"path": "../public/__grok/install/styles.css"
-	},
-	"/media/areas/hampton.jpeg": {
-		"type": "image/jpeg",
-		"etag": "\"687f-tzfGjMPMDeOHVhM4nHNcDW+1QIg\"",
-		"mtime": "2026-12-13T18:36:50.256Z",
-		"size": 26751,
-		"path": "../public/media/areas/hampton.jpeg"
+	"/__grok/icon-180.png": {
+		"type": "image/png",
+		"etag": "\"834-Xk8vfS0DTFn7ggtkfEduWTcNWGE\"",
+		"mtime": "2026-12-13T18:36:49.850Z",
+		"size": 2100,
+		"path": "../public/__grok/icon-180.png"
 	},
 	"/media/rhino-refresh.jpg": {
 		"type": "image/jpeg",
@@ -251,6 +209,27 @@ var public_assets_data_default = {
 		"size": 483838,
 		"path": "../public/media/rhino-refresh.jpg"
 	},
+	"/brand/logo-mark.png": {
+		"type": "image/png",
+		"etag": "\"c5dc-dVEP5d6vX8nHaTGdnXkahv9DEiY\"",
+		"mtime": "2026-12-13T18:36:50.008Z",
+		"size": 50652,
+		"path": "../public/brand/logo-mark.png"
+	},
+	"/brand/logo-og.png": {
+		"type": "image/png",
+		"etag": "\"cffb-X0raFFtsOsWmC2pDQmkysJOIwps\"",
+		"mtime": "2026-12-13T18:36:50.026Z",
+		"size": 53243,
+		"path": "../public/brand/logo-og.png"
+	},
+	"/brand/logo.png": {
+		"type": "image/png",
+		"etag": "\"c5dc-dVEP5d6vX8nHaTGdnXkahv9DEiY\"",
+		"mtime": "2026-12-13T18:36:50.042Z",
+		"size": 50652,
+		"path": "../public/brand/logo.png"
+	},
 	"/media/areas/chesapeake.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"1beda-Laxkhov6c+Em8/BGUpzKcPDcUow\"",
@@ -258,26 +237,19 @@ var public_assets_data_default = {
 		"size": 114394,
 		"path": "../public/media/areas/chesapeake.jpg"
 	},
-	"/.well-known/mcp/server-card.json": {
-		"type": "application/json",
-		"etag": "\"63c-GSbU4OzMD1WD6W/m5k7F3BWzmr4\"",
-		"mtime": "2026-12-23T14:44:28.185Z",
-		"size": 1596,
-		"path": "../public/.well-known/mcp/server-card.json"
-	},
-	"/media/areas/vet-owned.png": {
-		"type": "image/png",
-		"etag": "\"6b31-3KNJ7KgK+I2N/CUJhbpCLMSvnv0\"",
-		"mtime": "2026-12-13T18:36:50.322Z",
-		"size": 27441,
-		"path": "../public/media/areas/vet-owned.png"
-	},
-	"/media/areas/north-carolina.jpeg": {
+	"/media/areas/hampton.jpeg": {
 		"type": "image/jpeg",
-		"etag": "\"15b5d-Vw5g9+DZg8vtiL6yorJuqjxi++U\"",
-		"mtime": "2026-12-13T18:36:50.293Z",
-		"size": 88925,
-		"path": "../public/media/areas/north-carolina.jpeg"
+		"etag": "\"687f-tzfGjMPMDeOHVhM4nHNcDW+1QIg\"",
+		"mtime": "2026-12-13T18:36:50.256Z",
+		"size": 26751,
+		"path": "../public/media/areas/hampton.jpeg"
+	},
+	"/brand/logo.webp": {
+		"type": "image/webp",
+		"etag": "\"1f00-QvQcoD1DV1bMUJmiusLRPerkVAg\"",
+		"mtime": "2026-12-13T18:36:50.058Z",
+		"size": 7936,
+		"path": "../public/brand/logo.webp"
 	},
 	"/media/areas/norfolk.jpeg": {
 		"type": "image/jpeg",
@@ -293,12 +265,19 @@ var public_assets_data_default = {
 		"size": 44963,
 		"path": "../public/media/areas/portsmouth.jpeg"
 	},
-	"/media/areas/virginia-beach.webp": {
-		"type": "image/webp",
-		"etag": "\"fce6-diUo9Ge46WYIjTOe0rXsI3RfvZc\"",
-		"mtime": "2026-12-13T18:36:50.358Z",
-		"size": 64742,
-		"path": "../public/media/areas/virginia-beach.webp"
+	"/media/areas/vet-owned.png": {
+		"type": "image/png",
+		"etag": "\"6b31-3KNJ7KgK+I2N/CUJhbpCLMSvnv0\"",
+		"mtime": "2026-12-13T18:36:50.322Z",
+		"size": 27441,
+		"path": "../public/media/areas/vet-owned.png"
+	},
+	"/media/areas/north-carolina.jpeg": {
+		"type": "image/jpeg",
+		"etag": "\"15b5d-Vw5g9+DZg8vtiL6yorJuqjxi++U\"",
+		"mtime": "2026-12-13T18:36:50.293Z",
+		"size": 88925,
+		"path": "../public/media/areas/north-carolina.jpeg"
 	},
 	"/media/areas/vet.jpg": {
 		"type": "image/jpeg",
@@ -307,19 +286,12 @@ var public_assets_data_default = {
 		"size": 164272,
 		"path": "../public/media/areas/vet.jpg"
 	},
-	"/media/interior.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"a3e35-O47d24BjAhkMabL6qgaoGl08xf0\"",
-		"mtime": "2026-12-13T18:36:50.167Z",
-		"size": 671285,
-		"path": "../public/media/interior.jpg"
-	},
-	"/media/work/corvette-silver.webp": {
+	"/media/areas/virginia-beach.webp": {
 		"type": "image/webp",
-		"etag": "\"39ec4-Q6Sg41OGQXSoRZDhuCezehO/GT8\"",
-		"mtime": "2026-12-13T18:36:50.422Z",
-		"size": 237252,
-		"path": "../public/media/work/corvette-silver.webp"
+		"etag": "\"fce6-diUo9Ge46WYIjTOe0rXsI3RfvZc\"",
+		"mtime": "2026-12-13T18:36:50.358Z",
+		"size": 64742,
+		"path": "../public/media/areas/virginia-beach.webp"
 	},
 	"/media/work/corvette-black.webp": {
 		"type": "image/webp",
@@ -328,19 +300,19 @@ var public_assets_data_default = {
 		"size": 214430,
 		"path": "../public/media/work/corvette-black.webp"
 	},
+	"/media/work/corvette-silver.webp": {
+		"type": "image/webp",
+		"etag": "\"39ec4-Q6Sg41OGQXSoRZDhuCezehO/GT8\"",
+		"mtime": "2026-12-13T18:36:50.422Z",
+		"size": 237252,
+		"path": "../public/media/work/corvette-silver.webp"
+	},
 	"/media/work/acura.webp": {
 		"type": "image/webp",
 		"etag": "\"59b4a-eAV+UO3FwLaRkRKJW/S0cHwxt10\"",
 		"mtime": "2026-12-13T18:36:50.390Z",
 		"size": 367434,
 		"path": "../public/media/work/acura.webp"
-	},
-	"/media/rhino-recharge.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"9b0ea-6NpdaX4w/8xSriircL5ev+C96F8\"",
-		"mtime": "2026-12-13T18:36:50.191Z",
-		"size": 635114,
-		"path": "../public/media/rhino-recharge.jpg"
 	},
 	"/media/work/explorer-interior.webp": {
 		"type": "image/webp",
@@ -349,12 +321,12 @@ var public_assets_data_default = {
 		"size": 220746,
 		"path": "../public/media/work/explorer-interior.webp"
 	},
-	"/media/rhino-reset.jpg": {
+	"/media/interior.jpg": {
 		"type": "image/jpeg",
-		"etag": "\"92ce1-Fhy550EizujL+qTv5OFG0db/pZs\"",
-		"mtime": "2026-12-13T18:36:50.215Z",
-		"size": 601313,
-		"path": "../public/media/rhino-reset.jpg"
+		"etag": "\"a3e35-O47d24BjAhkMabL6qgaoGl08xf0\"",
+		"mtime": "2026-12-13T18:36:50.167Z",
+		"size": 671285,
+		"path": "../public/media/interior.jpg"
 	},
 	"/media/work/f150.webp": {
 		"type": "image/webp",
@@ -362,6 +334,20 @@ var public_assets_data_default = {
 		"mtime": "2026-12-13T18:36:50.448Z",
 		"size": 191450,
 		"path": "../public/media/work/f150.webp"
+	},
+	"/media/rhino-recharge.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"9b0ea-6NpdaX4w/8xSriircL5ev+C96F8\"",
+		"mtime": "2026-12-13T18:36:50.191Z",
+		"size": 635114,
+		"path": "../public/media/rhino-recharge.jpg"
+	},
+	"/media/rhino-reset.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"92ce1-Fhy550EizujL+qTv5OFG0db/pZs\"",
+		"mtime": "2026-12-13T18:36:50.215Z",
+		"size": 601313,
+		"path": "../public/media/rhino-reset.jpg"
 	},
 	"/media/work/ford-interior.webp": {
 		"type": "image/webp",
@@ -384,12 +370,12 @@ var public_assets_data_default = {
 		"size": 162482,
 		"path": "../public/media/work/ram-blue.webp"
 	},
-	"/media/work/ram-white.webp": {
+	"/media/work/subaru-rear.webp": {
 		"type": "image/webp",
-		"etag": "\"41f5a-qJ3/OFM9yh8nXkbCYTnasTvkOOc\"",
-		"mtime": "2026-12-13T18:36:50.505Z",
-		"size": 270170,
-		"path": "../public/media/work/ram-white.webp"
+		"etag": "\"1627e-GH9shIviEeDTIosAEKXkZZlCks0\"",
+		"mtime": "2026-12-13T18:36:50.540Z",
+		"size": 90750,
+		"path": "../public/media/work/subaru-rear.webp"
 	},
 	"/media/work/ram-red.webp": {
 		"type": "image/webp",
@@ -398,12 +384,12 @@ var public_assets_data_default = {
 		"size": 325422,
 		"path": "../public/media/work/ram-red.webp"
 	},
-	"/media/work/subaru-rear.webp": {
+	"/media/work/ram-white.webp": {
 		"type": "image/webp",
-		"etag": "\"1627e-GH9shIviEeDTIosAEKXkZZlCks0\"",
-		"mtime": "2026-12-13T18:36:50.540Z",
-		"size": 90750,
-		"path": "../public/media/work/subaru-rear.webp"
+		"etag": "\"41f5a-qJ3/OFM9yh8nXkbCYTnasTvkOOc\"",
+		"mtime": "2026-12-13T18:36:50.505Z",
+		"size": 270170,
+		"path": "../public/media/work/ram-white.webp"
 	},
 	"/media/work/silverado.webp": {
 		"type": "image/webp",
@@ -426,6 +412,41 @@ var public_assets_data_default = {
 		"size": 175906,
 		"path": "../public/media/work/subaru-front.webp"
 	},
+	"/__grok/install/styles.css": {
+		"type": "text/css; charset=utf-8",
+		"etag": "\"1a3d-VUsWOMAheo1/P30EqU5qaIkyvIQ\"",
+		"mtime": "2026-12-13T18:36:49.872Z",
+		"size": 6717,
+		"path": "../public/__grok/install/styles.css"
+	},
+	"/.well-known/mcp/server-card.json": {
+		"type": "application/json",
+		"etag": "\"63c-GSbU4OzMD1WD6W/m5k7F3BWzmr4\"",
+		"mtime": "2026-12-23T14:44:28.185Z",
+		"size": 1596,
+		"path": "../public/.well-known/mcp/server-card.json"
+	},
+	"/media/work/toyota.webp": {
+		"type": "image/webp",
+		"etag": "\"306cc-yJ7xL78tX++4y1cJhUcaUNDGu+c\"",
+		"mtime": "2026-12-13T18:36:50.568Z",
+		"size": 198348,
+		"path": "../public/media/work/toyota.webp"
+	},
+	"/media/work/volvo.webp": {
+		"type": "image/webp",
+		"etag": "\"36156-2108JxGXGL5+Bdz5A77SWnWSPjY\"",
+		"mtime": "2026-12-13T18:36:50.600Z",
+		"size": 221526,
+		"path": "../public/media/work/volvo.webp"
+	},
+	"/media/work/urus.webp": {
+		"type": "image/webp",
+		"etag": "\"61018-Gv5XSGSG6fnFnLEYeEpCHZZqUA4\"",
+		"mtime": "2026-12-13T18:36:50.580Z",
+		"size": 397336,
+		"path": "../public/media/work/urus.webp"
+	},
 	"/__grok/install/assets/homescreen/glass-puzzle.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"713-AP2wG8KChAGjse1Fn+f/+vDN+sQ\"",
@@ -447,20 +468,6 @@ var public_assets_data_default = {
 		"size": 1059,
 		"path": "../public/__grok/install/assets/homescreen/logo-grok.svg"
 	},
-	"/media/work/toyota.webp": {
-		"type": "image/webp",
-		"etag": "\"306cc-yJ7xL78tX++4y1cJhUcaUNDGu+c\"",
-		"mtime": "2026-12-13T18:36:50.568Z",
-		"size": 198348,
-		"path": "../public/media/work/toyota.webp"
-	},
-	"/__grok/install/assets/homescreen/ob-ipad.png": {
-		"type": "image/png",
-		"etag": "\"18dd3-wlRwrpmBImStuiu+4poVz7ANin4\"",
-		"mtime": "2026-12-13T18:36:49.953Z",
-		"size": 101843,
-		"path": "../public/__grok/install/assets/homescreen/ob-ipad.png"
-	},
 	"/__grok/install/assets/homescreen/plus.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"961-sSBPunx/13vbMNAlPxb7UeO3l3A\"",
@@ -468,19 +475,12 @@ var public_assets_data_default = {
 		"size": 2401,
 		"path": "../public/__grok/install/assets/homescreen/plus.svg"
 	},
-	"/media/work/urus.webp": {
-		"type": "image/webp",
-		"etag": "\"61018-Gv5XSGSG6fnFnLEYeEpCHZZqUA4\"",
-		"mtime": "2026-12-13T18:36:50.580Z",
-		"size": 397336,
-		"path": "../public/media/work/urus.webp"
-	},
-	"/media/work/volvo.webp": {
-		"type": "image/webp",
-		"etag": "\"36156-2108JxGXGL5+Bdz5A77SWnWSPjY\"",
-		"mtime": "2026-12-13T18:36:50.600Z",
-		"size": 221526,
-		"path": "../public/media/work/volvo.webp"
+	"/__grok/install/assets/homescreen/ob-ipad.png": {
+		"type": "image/png",
+		"etag": "\"18dd3-wlRwrpmBImStuiu+4poVz7ANin4\"",
+		"mtime": "2026-12-13T18:36:49.953Z",
+		"size": 101843,
+		"path": "../public/__grok/install/assets/homescreen/ob-ipad.png"
 	},
 	"/__grok/install/assets/homescreen/ob-phone.png": {
 		"type": "image/png",

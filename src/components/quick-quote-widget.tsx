@@ -137,7 +137,7 @@ export function QuickQuoteWidget() {
 
       let lift = 0;
       document
-        .querySelectorAll('a[href="#packages"], a[href*="getjobber.com"], header button[aria-label]')
+        .querySelectorAll('a[href="#packages"], a[href="/#packages"], a[href*="getjobber.com"], header button[aria-label]')
         .forEach((cta) => {
           const rect = cta.getBoundingClientRect();
           if (rect.width === 0 || rect.height === 0) return;

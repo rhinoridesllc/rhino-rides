@@ -1,15 +1,26 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { Menu, Phone, X } from "lucide-react";
+import { homeSectionId, isHomePath, prefersReducedMotion, scrollToHash } from "@/lib/hash-nav";
 import { EMAIL, EMAIL_MAILTO, HOURS_LINE, PHONE_DISPLAY, PHONE_TEL, SOCIALS } from "@/lib/site";
 
 const LINKS = [
-  { href: "#packages", label: "Packages" },
-  { href: "#work", label: "Work" },
-  { href: "#ceramic", label: "Ceramic" },
-  { href: "#reviews", label: "Reviews" },
-  { href: "#area", label: "Service areas" },
-  { href: "#faq", label: "FAQs" },
+  { href: "/#packages", label: "Packages" },
+  { href: "/#work", label: "Work" },
+  { href: "/#ceramic", label: "Ceramic" },
+  { href: "/#reviews", label: "Reviews" },
+  { href: "/#area", label: "Service areas" },
+  { href: "/#faq", label: "FAQs" },
 ];
+
+function onHomeSectionClick(event: ReactMouseEvent<HTMLAnchorElement>) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const href = event.currentTarget.getAttribute("href") ?? "";
+  const id = homeSectionId(href);
+  if (!id || !isHomePath() || !document.getElementById(id)) return;
+  event.preventDefault();
+  if (window.location.hash !== `#${id}`) history.pushState(null, "", `/#${id}`);
+  scrollToHash(id);
+}
 
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -22,6 +33,31 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [overlay]);
+
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const node = event.target;
+      if (!(node instanceof Element)) return;
+      const link = node.closest("a");
+      if (!link || link.target === "_blank" || !isHomePath()) return;
+      const href = link.getAttribute("href") ?? "";
+      if (href === "/") {
+        event.preventDefault();
+        if (window.location.hash) history.pushState(null, "", "/");
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+        return;
+      }
+      const id = homeSectionId(href);
+      if (!id || !document.getElementById(id)) return;
+      event.preventDefault();
+      if (window.location.hash !== `#${id}`) history.pushState(null, "", `/#${id}`);
+      scrollToHash(id);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   const solid = !overlay || scrolled || open;
 
@@ -36,7 +72,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
       }
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <a href="#top" className="flex items-center gap-2">
+        <a href="/" className="flex items-center gap-2" onClick={() => setOpen(false)}>
           <img src="/brand/logo-mark.png" alt="Rhino Rides" className="h-[6.75rem] w-auto" />
         </a>
         <nav className="hidden items-center gap-4 text-sm font-semibold lg:flex">
@@ -44,6 +80,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
             <a
               key={link.href}
               href={link.href}
+              onClick={onHomeSectionClick}
               className={overlay && !solid ? "text-white hover:text-white" : "text-muted hover:text-fg"}
             >
               {link.label}
@@ -54,7 +91,8 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
             {PHONE_DISPLAY}
           </a>
           <a
-            href="#packages"
+            href="/#packages"
+            onClick={onHomeSectionClick}
             className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 font-bold tracking-wide text-primary-ink uppercase"
           >
             Book now
@@ -79,18 +117,24 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
               key={link.href}
               href={link.href}
               className="min-h-11 py-2 font-semibold"
-              onClick={() => setOpen(false)}
+              onClick={(event) => {
+                setOpen(false);
+                onHomeSectionClick(event);
+              }}
             >
               {link.label}
             </a>
           ))}
-          <a href={PHONE_TEL} className="min-h-11 py-2 font-semibold">
+          <a href={PHONE_TEL} className="min-h-11 py-2 font-semibold" onClick={() => setOpen(false)}>
             {PHONE_DISPLAY}
           </a>
           <a
-            href="#packages"
+            href="/#packages"
             className="mt-2 inline-flex min-h-12 items-center justify-center rounded-md bg-primary font-bold tracking-wide text-primary-ink uppercase"
-            onClick={() => setOpen(false)}
+            onClick={(event) => {
+              setOpen(false);
+              onHomeSectionClick(event);
+            }}
           >
             Book now
           </a>
@@ -105,7 +149,9 @@ export function SiteFooter() {
     <footer id="contact" className="scroll-mt-20 border-t border-border">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
         <div>
-          <img src="/brand/logo-mark.png" alt="Rhino Rides" className="mb-3 h-[7.875rem] w-auto" />
+          <a href="/" className="mb-3 inline-flex">
+            <img src="/brand/logo-mark.png" alt="Rhino Rides" className="h-[7.875rem] w-auto" />
+          </a>
           <p className="text-sm font-semibold tracking-widest text-muted uppercase">
             Mobile auto detailing · Hampton Roads
           </p>

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { scrollToHash } from "@/lib/hash-nav";
 import { Sparkles, Star } from "lucide-react";
 import { HeroBackground } from "@/components/hero-background";
 import { PricingCard, SizePicker } from "@/components/pricing-card";
@@ -70,6 +71,23 @@ const LOCAL = [
 function Home() {
   const [size, setSize] = useState<SizeKey>("small");
 
+  useEffect(() => {
+    const align = () => {
+      if (!window.location.hash) return;
+      scrollToHash(window.location.hash);
+    };
+    const frame = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(align);
+    });
+    window.addEventListener("hashchange", align);
+    window.addEventListener("popstate", align);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", align);
+      window.removeEventListener("popstate", align);
+    };
+  }, []);
+
   return (
     <div id="top" className="min-h-screen bg-bg text-fg">
       <SiteHeader overlay />
@@ -89,13 +107,13 @@ function Home() {
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
-                  href="#packages"
+                  href="/#packages"
                   className="inline-flex min-h-12 items-center justify-center rounded-md bg-primary px-6 font-bold tracking-wide text-primary-ink uppercase"
                 >
                   Book now
                 </a>
                 <a
-                  href="#packages"
+                  href="/#packages"
                   className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/30 bg-[#0a0a0a]/70 px-6 font-semibold text-white backdrop-blur-sm hover:bg-[#0a0a0a]/90"
                 >
                   See the prices
@@ -208,7 +226,7 @@ function Home() {
                 ))}
               </ul>
               <a
-                href="#recharge"
+                href="/#recharge"
                 className="mt-6 inline-flex min-h-12 items-center justify-center rounded-md bg-primary px-5 font-bold tracking-wide text-primary-ink uppercase"
               >
                 See Rhino Recharge
@@ -312,7 +330,7 @@ function Home() {
               ))}
             </div>
             <a
-              href="#packages"
+              href="/#packages"
               className="mt-8 inline-flex min-h-12 items-center justify-center rounded-md bg-primary px-6 font-bold tracking-wide text-primary-ink uppercase"
             >
               Book now

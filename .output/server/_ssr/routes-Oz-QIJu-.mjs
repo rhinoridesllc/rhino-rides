@@ -1,9 +1,9 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { S as SIZES, T as formatPrice, _ as PACKAGES, b as POLICIES, c as ADDONS, d as CERAMIC_POINTS, g as HOURS_LINE, h as GOOGLE_REVIEWS, m as FAQS, u as AREAS, w as WORK, x as REVIEWS } from "./router-DwWSVjew.mjs";
-import { n as SiteHeader, t as SiteFooter } from "./site-chrome-Bx1YaRB2.mjs";
+import { n as SiteHeader, r as scrollToHash, t as SiteFooter } from "./site-chrome-bqtDCG_d.mjs";
+import { S as SIZES, T as formatPrice, _ as PACKAGES, b as POLICIES, c as ADDONS, d as CERAMIC_POINTS, g as HOURS_LINE, h as GOOGLE_REVIEWS, m as FAQS, u as AREAS, w as WORK, x as REVIEWS } from "./router-CrNPoZob.mjs";
 import { qt as require_react, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { c as ChevronRight, i as Sparkles, l as ChevronLeft, r as Star } from "../_libs/lucide-react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/routes-DGfUfsu8.js
+// node_modules/.nitro/vite/services/ssr/assets/routes-Oz-QIJu-.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function prefersReducedMotion() {
@@ -302,6 +302,22 @@ var LOCAL = [
 ];
 function Home() {
 	const [size, setSize] = (0, import_react.useState)("small");
+	(0, import_react.useEffect)(() => {
+		const align = () => {
+			if (!window.location.hash) return;
+			scrollToHash(window.location.hash);
+		};
+		const frame = window.requestAnimationFrame(() => {
+			window.requestAnimationFrame(align);
+		});
+		window.addEventListener("hashchange", align);
+		window.addEventListener("popstate", align);
+		return () => {
+			window.cancelAnimationFrame(frame);
+			window.removeEventListener("hashchange", align);
+			window.removeEventListener("popstate", align);
+		};
+	}, []);
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		id: "top",
 		className: "min-h-screen bg-bg text-fg",
@@ -330,11 +346,11 @@ function Home() {
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 									className: "mt-8 flex flex-col gap-3 sm:flex-row",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-										href: "#packages",
+										href: "/#packages",
 										className: "inline-flex min-h-12 items-center justify-center rounded-md bg-primary px-6 font-bold tracking-wide text-primary-ink uppercase",
 										children: "Book now"
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-										href: "#packages",
+										href: "/#packages",
 										className: "inline-flex min-h-12 items-center justify-center rounded-md border border-white/30 bg-[#0a0a0a]/70 px-6 font-semibold text-white backdrop-blur-sm hover:bg-[#0a0a0a]/90",
 										children: "See the prices"
 									})]
@@ -570,7 +586,7 @@ function Home() {
 									}, point))
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-									href: "#recharge",
+									href: "/#recharge",
 									className: "mt-6 inline-flex min-h-12 items-center justify-center rounded-md bg-primary px-5 font-bold tracking-wide text-primary-ink uppercase",
 									children: "See Rhino Recharge"
 								})
@@ -716,7 +732,7 @@ function Home() {
 								}, item.q))
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-								href: "#packages",
+								href: "/#packages",
 								className: "mt-8 inline-flex min-h-12 items-center justify-center rounded-md bg-primary px-6 font-bold tracking-wide text-primary-ink uppercase",
 								children: "Book now"
 							})

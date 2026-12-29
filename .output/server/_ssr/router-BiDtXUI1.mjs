@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { _ as lazyRouteComponent, b as useRouter, d as Scripts, f as HeadContent, g as Outlet, h as createRouter, p as useRouterState, qt as require_react, v as createFileRoute, x as require_jsx_runtime, y as createRootRoute } from "../_libs/@tanstack/react-router+[...].mjs";
-import { a as Phone, n as TriangleAlert, o as MessageCircle, t as X } from "../_libs/lucide-react.mjs";
+import { n as X, o as Phone, r as TriangleAlert, s as MessageCircle } from "../_libs/lucide-react.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/legal-pages-CeaLPXEc.js
+// node_modules/.nitro/vite/services/ssr/assets/legal-pages-DW91wWQy.js
 var LEGAL_PAGES = {
 	terms: {
 		id: "terms",
@@ -78,7 +78,7 @@ Detailed. Convenient. Professional.`
 		description: "Booking, satisfaction, ceramic coating, and privacy policies for Rhino Rides mobile detailing in Chesapeake, VA.",
 		source: `# Policies
 
-*Last updated: December 24, 2026*
+*Last updated: December 29, 2026*
 
 Detailed. Convenient. Professional. Here is how we handle bookings, your vehicle, and your information. These policies are part of our <a href="/terms">Terms of Service</a>.
 
@@ -101,6 +101,14 @@ What ceramic coating protects against, what it does not, and how to keep it perf
 
 What information we collect, how we use it, who helps us provide our services, and how to opt out of texts and emails.
 <a href="/policies/privacy">Read the Privacy Policy</a>
+
+## Ceramic Coating Deposit
+
+Rhino Recharge, our exterior ceramic coating, requires a 25% non-refundable deposit to reserve your appointment. Once your appointment is booked, Rhino Rides will send you an invoice for the deposit before we perform the service. The balance is due when the work is done. No deposit is required for other services.
+
+You can reschedule a Rhino Recharge ceramic coating appointment with at least 24 hours' notice, and your deposit carries over to the new date. Changes made with less than 24 hours' notice are handled case by case. If you cancel a Rhino Recharge ceramic coating appointment, the 25% deposit is forfeited.
+
+<a href="/policies/booking-cancellation">Read the Booking & Cancellation Policy</a>
 
 ## Questions?
 
@@ -433,7 +441,7 @@ function parseLegalSource(source) {
 		blocks
 	};
 }
-// node_modules/.nitro/vite/services/ssr/assets/router-z18DC6os.js
+// node_modules/.nitro/vite/services/ssr/assets/router-BiDtXUI1.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -787,6 +795,10 @@ var SOCIALS = [
 		href: "https://www.instagram.com/rhinoridesllc/"
 	},
 	{
+		label: "YouTube",
+		href: "https://www.youtube.com/@RhinoRides"
+	},
+	{
 		label: "Google",
 		href: GOOGLE_REVIEWS
 	},
@@ -984,6 +996,10 @@ var FAQS = [
 	{
 		q: "When are you open?",
 		a: "We take calls every day, 8 am to 8 pm. Right now, detailing is Saturdays and Sundays, 8 am to 8 pm."
+	},
+	{
+		q: "Do I need to pay a deposit?",
+		a: "A 25% non-refundable deposit is required to reserve ceramic coating appointments. The balance is due when the service is complete. No deposit is required for other services. You can reschedule a ceramic coating appointment with at least 24 hours' notice, and your deposit carries over to the new date. Reschedule requests made with less than 24 hours' notice are handled case by case. If you cancel a ceramic coating appointment, the 25% deposit is not refunded."
 	}
 ];
 var CERAMIC_POINTS = [
@@ -1443,7 +1459,7 @@ var PACKAGE_CHOICES = [
 	{
 		id: "recharge",
 		title: "Ceramic Coating — Rhino Recharge",
-		detail: "3–7 yr protection · 50% up front"
+		detail: "3–7 yr protection · 25% non-refundable deposit"
 	}
 ];
 var SIZE_CHOICES = [
@@ -1469,7 +1485,7 @@ var SCOPE_NOTES = {
 	armor: "Wash, decontamination, and exterior protection.",
 	cabin: "Deep interior clean and refresh. Sand and heavy pet hair may cost extra.",
 	refresh: "Back by popular demand — recommended every 60–90 days (eligible within 90 days of a Rhino Reset, Rhino Recharge, or Rhino Refresh). Includes thorough vacuum, rubber floor mats cleaned, wet dust of hard surfaces, and interior windows & mirrors cleaned (does not include steam cleaning or leather conditioning).",
-	recharge: "50% up front for ceramic coatings. Warranty matches package rating (3–7 years, excluding accidents, rock chips, brush washes, and neglect). Cure time: 24–48 hours dry and 7 days before first wash."
+	recharge: "A 25% non-refundable deposit is required to reserve ceramic coating appointments. The balance is due when the service is complete. Warranty matches package rating (3–7 years, excluding accidents, rock chips, brush washes, and neglect). Cure time: 24–48 hours dry and 7 days before first wash."
 };
 var QUICK_ANSWERS = [
 	{
@@ -2270,7 +2286,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 else register();
 })();`;
 }
-var styles_default = "/assets/styles-Bp4fyLM3.css";
+var styles_default = "/assets/styles-ktDVsXUk.css";
 var Route$9 = createRootRoute({
 	head: () => ({
 		meta: [
@@ -2354,7 +2370,7 @@ var Route$9 = createRootRoute({
 		] })]
 	})
 });
-var $$splitComponentImporter$8 = () => import("./routes-BbQb1rvL.mjs");
+var $$splitComponentImporter$8 = () => import("./routes-BSSGcK1V.mjs");
 var Route$8 = createFileRoute("/")({
 	component: lazyRouteComponent($$splitComponentImporter$8, "component"),
 	head: () => ({
@@ -2391,7 +2407,7 @@ var Route$8 = createFileRoute("/")({
 		}]
 	})
 });
-var $$splitComponentImporter$7 = () => import("./about-C4Nz8XDE.mjs");
+var $$splitComponentImporter$7 = () => import("./about-Fx3k68w9.mjs");
 var Route$7 = createFileRoute("/about")({
 	component: lazyRouteComponent($$splitComponentImporter$7, "component"),
 	head: () => ({
@@ -2405,7 +2421,7 @@ var Route$7 = createFileRoute("/about")({
 		}]
 	})
 });
-var $$splitComponentImporter$6 = () => import("./contact-Bgur3PXD.mjs");
+var $$splitComponentImporter$6 = () => import("./contact-79Aj-CCY.mjs");
 var Route$6 = createFileRoute("/contact")({
 	component: lazyRouteComponent($$splitComponentImporter$6, "component"),
 	head: () => ({
@@ -2420,7 +2436,7 @@ var Route$6 = createFileRoute("/contact")({
 	})
 });
 var page$5 = LEGAL_PAGES.terms;
-var $$splitComponentImporter$5 = () => import("./terms-tFgn-4BM.mjs");
+var $$splitComponentImporter$5 = () => import("./terms--_N8fUGB.mjs");
 var Route$5 = createFileRoute("/terms")({
 	component: lazyRouteComponent($$splitComponentImporter$5, "component"),
 	head: () => ({
@@ -2435,7 +2451,7 @@ var Route$5 = createFileRoute("/terms")({
 	})
 });
 var page$4 = LEGAL_PAGES.policies;
-var $$splitComponentImporter$4 = () => import("./policies-DIrvvKCA.mjs");
+var $$splitComponentImporter$4 = () => import("./policies-B-D5aDOj.mjs");
 var Route$4 = createFileRoute("/policies/")({
 	component: lazyRouteComponent($$splitComponentImporter$4, "component"),
 	head: () => ({
@@ -2450,7 +2466,7 @@ var Route$4 = createFileRoute("/policies/")({
 	})
 });
 var page$3 = LEGAL_PAGES["booking-cancellation"];
-var $$splitComponentImporter$3 = () => import("./booking-cancellation-DtIBzs48.mjs");
+var $$splitComponentImporter$3 = () => import("./booking-cancellation-B4SleHXZ.mjs");
 var Route$3 = createFileRoute("/policies/booking-cancellation")({
 	component: lazyRouteComponent($$splitComponentImporter$3, "component"),
 	head: () => ({
@@ -2465,7 +2481,7 @@ var Route$3 = createFileRoute("/policies/booking-cancellation")({
 	})
 });
 var page$2 = LEGAL_PAGES["ceramic-coating"];
-var $$splitComponentImporter$2 = () => import("./ceramic-coating-CmlNjqQr.mjs");
+var $$splitComponentImporter$2 = () => import("./ceramic-coating-CferKZOp.mjs");
 var Route$2 = createFileRoute("/policies/ceramic-coating")({
 	component: lazyRouteComponent($$splitComponentImporter$2, "component"),
 	head: () => ({
@@ -2480,7 +2496,7 @@ var Route$2 = createFileRoute("/policies/ceramic-coating")({
 	})
 });
 var page$1 = LEGAL_PAGES.privacy;
-var $$splitComponentImporter$1 = () => import("./privacy-aUvEqfbZ.mjs");
+var $$splitComponentImporter$1 = () => import("./privacy-BB25KY0V.mjs");
 var Route$1 = createFileRoute("/policies/privacy")({
 	component: lazyRouteComponent($$splitComponentImporter$1, "component"),
 	head: () => ({
@@ -2495,7 +2511,7 @@ var Route$1 = createFileRoute("/policies/privacy")({
 	})
 });
 var page = LEGAL_PAGES["service-satisfaction"];
-var $$splitComponentImporter = () => import("./service-satisfaction-Bv2sm-HM.mjs");
+var $$splitComponentImporter = () => import("./service-satisfaction-j74Y_9kP.mjs");
 var Route = createFileRoute("/policies/service-satisfaction")({
 	component: lazyRouteComponent($$splitComponentImporter, "component"),
 	head: () => ({

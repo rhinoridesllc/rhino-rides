@@ -17,6 +17,7 @@ export const GOOGLE_REVIEWS =
 export const SOCIALS = [
   { label: "Facebook", href: "https://www.facebook.com/TheRhinoRides" },
   { label: "Instagram", href: "https://www.instagram.com/rhinoridesllc/" },
+  { label: "YouTube", href: "https://www.youtube.com/@RhinoRides" },
   { label: "Google", href: GOOGLE_REVIEWS },
   { label: "Yelp", href: "https://www.yelp.com/biz/rhino-rides-chesapeake" },
 ];
@@ -132,6 +133,10 @@ export const FAQS = [
   {
     q: "When are you open?",
     a: "We take calls every day, 8 am to 8 pm. Right now, detailing is Saturdays and Sundays, 8 am to 8 pm.",
+  },
+  {
+    q: "Do I need to pay a deposit?",
+    a: "A 25% non-refundable deposit is required to reserve ceramic coating appointments. The balance is due when the service is complete. No deposit is required for other services. You can reschedule a ceramic coating appointment with at least 24 hours' notice, and your deposit carries over to the new date. Reschedule requests made with less than 24 hours' notice are handled case by case. If you cancel a ceramic coating appointment, the 25% deposit is not refunded.",
   },
 ];
 

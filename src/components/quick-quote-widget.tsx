@@ -36,7 +36,7 @@ const PACKAGE_CHOICES = [
   {
     id: "recharge",
     title: "Ceramic Coating — Rhino Recharge",
-    detail: "3–7 yr protection · 50% up front",
+    detail: "3–7 yr protection · 25% non-refundable deposit",
   },
 ] as const;
 
@@ -54,7 +54,7 @@ const SCOPE_NOTES: Record<string, string> = {
   refresh:
     "Back by popular demand — recommended every 60–90 days (eligible within 90 days of a Rhino Reset, Rhino Recharge, or Rhino Refresh). Includes thorough vacuum, rubber floor mats cleaned, wet dust of hard surfaces, and interior windows & mirrors cleaned (does not include steam cleaning or leather conditioning).",
   recharge:
-    "50% up front for ceramic coatings. Warranty matches package rating (3–7 years, excluding accidents, rock chips, brush washes, and neglect). Cure time: 24–48 hours dry and 7 days before first wash.",
+    "A 25% non-refundable deposit is required to reserve ceramic coating appointments. The balance is due when the service is complete. Warranty matches package rating (3–7 years, excluding accidents, rock chips, brush washes, and neglect). Cure time: 24–48 hours dry and 7 days before first wash.",
 };
 
 const QUICK_ANSWERS = [

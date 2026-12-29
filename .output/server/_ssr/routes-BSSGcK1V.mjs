@@ -1,9 +1,9 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { n as SiteHeader, r as scrollToHash, t as SiteFooter } from "./site-chrome-DhIqsSFG.mjs";
-import { S as SIZES, T as formatPrice, _ as PACKAGES, b as POLICIES, c as ADDONS, d as CERAMIC_POINTS, g as HOURS_LINE, h as GOOGLE_REVIEWS, m as FAQS, u as AREAS, w as WORK, x as REVIEWS } from "./router-z18DC6os.mjs";
+import { n as SiteHeader, r as scrollToHash, t as SiteFooter } from "./site-chrome-CXp9PLjB.mjs";
+import { S as SIZES, T as formatPrice, _ as PACKAGES, b as POLICIES, c as ADDONS, d as CERAMIC_POINTS, g as HOURS_LINE, h as GOOGLE_REVIEWS, m as FAQS, u as AREAS, w as WORK, x as REVIEWS } from "./router-BiDtXUI1.mjs";
 import { qt as require_react, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-import { c as ChevronRight, i as Sparkles, l as ChevronLeft, r as Star } from "../_libs/lucide-react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/routes-BbQb1rvL.js
+import { a as Sparkles, d as ChevronRight, f as ChevronLeft, i as Star } from "../_libs/lucide-react.mjs";
+// node_modules/.nitro/vite/services/ssr/assets/routes-BSSGcK1V.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function prefersReducedMotion() {
@@ -140,6 +140,10 @@ function PricingCard({ pkg, size }) {
 					className: "text-sm text-muted",
 					children: pkg.blurb
 				}),
+				pkg.id === "recharge" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-sm text-muted",
+					children: "25% non-refundable deposit to reserve. Balance due when the work is done."
+				}) : null,
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-xs font-semibold tracking-widest text-muted uppercase",
 					children: "Starting at"
@@ -575,6 +579,10 @@ function Home() {
 									className: "mt-4 text-muted",
 									children: "A hard layer on the paint. Around here it earns its keep against salt, UV, and the yellow dust that sticks every April."
 								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "mt-2 text-sm text-muted",
+									children: "25% non-refundable deposit to reserve. Balance due when the work is done."
+								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
 									className: "mt-6 space-y-3 text-sm",
 									children: CERAMIC_POINTS.map((point) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
@@ -778,7 +786,7 @@ function Home() {
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "mt-4 text-muted",
-									children: "Rhino Rides emerged during the 2019-2020 pandemic threat, evolving from adversity into a mobile detailing experience – now serving Hampton Roads."
+									children: "Rhino Rides started in December 2021 as a veteran-owned mobile detailing business. Five years later, we're proud to serve drivers across Hampton Roads, right in their driveway or at our garage in Chesapeake."
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 									className: "mt-4 text-muted",

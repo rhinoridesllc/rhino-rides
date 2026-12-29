@@ -57,6 +57,11 @@ export function PricingCard({ pkg, size }: { pkg: Package; size: SizeKey }) {
           <p className="text-sm font-semibold tracking-wide text-primary uppercase">{pkg.subtitle}</p>
         </header>
         <p className="text-sm text-muted">{pkg.blurb}</p>
+        {pkg.id === "recharge" ? (
+          <p className="text-sm text-muted">
+            25% non-refundable deposit to reserve. Balance due when the work is done.
+          </p>
+        ) : null}
         <p className="text-xs font-semibold tracking-widest text-muted uppercase">Starting at</p>
         <p className="font-display text-6xl leading-none text-primary">{formatPrice(price)}</p>
         <p className="text-sm text-muted">for a {sizeLabel.toLowerCase()} vehicle</p>

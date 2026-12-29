@@ -92,7 +92,7 @@ Detailed. Convenient. Professional.`,
       "Booking, satisfaction, ceramic coating, and privacy policies for Rhino Rides mobile detailing in Chesapeake, VA.",
     source: `# Policies
 
-*Last updated: December 24, 2026*
+*Last updated: December 29, 2026*
 
 Detailed. Convenient. Professional. Here is how we handle bookings, your vehicle, and your information. These policies are part of our <a href="/terms">Terms of Service</a>.
 
@@ -115,6 +115,14 @@ What ceramic coating protects against, what it does not, and how to keep it perf
 
 What information we collect, how we use it, who helps us provide our services, and how to opt out of texts and emails.
 <a href="/policies/privacy">Read the Privacy Policy</a>
+
+## Ceramic Coating Deposit
+
+Rhino Recharge, our exterior ceramic coating, requires a 25% non-refundable deposit to reserve your appointment. Once your appointment is booked, Rhino Rides will send you an invoice for the deposit before we perform the service. The balance is due when the work is done. No deposit is required for other services.
+
+You can reschedule a Rhino Recharge ceramic coating appointment with at least 24 hours' notice, and your deposit carries over to the new date. Changes made with less than 24 hours' notice are handled case by case. If you cancel a Rhino Recharge ceramic coating appointment, the 25% deposit is forfeited.
+
+<a href="/policies/booking-cancellation">Read the Booking & Cancellation Policy</a>
 
 ## Questions?
 

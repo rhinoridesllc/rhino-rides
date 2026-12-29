@@ -121,7 +121,7 @@ export function SiteFooter() {
         <div>
           <p className="text-sm font-semibold tracking-wide uppercase">Hours of operation</p>
           <p className="mt-3 text-sm text-muted">{HOURS_LINE}</p>
-          <a href="#policies" className="mt-4 inline-flex text-sm font-semibold text-fg">
+          <a href="/policies" className="mt-4 inline-flex text-sm font-semibold text-fg">
             Policies
           </a>
           <nav aria-label="Company" className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
@@ -133,6 +133,9 @@ export function SiteFooter() {
             </a>
             <a href="/terms" className="text-fg">
               Terms
+            </a>
+            <a href="/policies/privacy" className="text-fg">
+              Privacy
             </a>
           </nav>
         </div>

@@ -41,13 +41,6 @@ var public_assets_data_default = {
 		"size": 669,
 		"path": "../public/favicon.svg"
 	},
-	"/llms.txt": {
-		"type": "text/plain; charset=utf-8",
-		"etag": "\"58d-oRSD/sdd79H6PQthENjdHaFdzFM\"",
-		"mtime": "2026-12-23T14:03:45.288Z",
-		"size": 1421,
-		"path": "../public/llms.txt"
-	},
 	"/og.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"d831-+tBR7wKUwqAELhqaebA/H1ilugI\"",
@@ -62,6 +55,20 @@ var public_assets_data_default = {
 		"size": 116,
 		"path": "../public/robots.txt"
 	},
+	"/llms.txt": {
+		"type": "text/plain; charset=utf-8",
+		"etag": "\"721-ErXkBUfZAfb8c/zr67UDApvJDCQ\"",
+		"mtime": "2026-12-28T23:26:09.443Z",
+		"size": 1825,
+		"path": "../public/llms.txt"
+	},
+	"/sitemap.xml": {
+		"type": "application/xml",
+		"etag": "\"455-cLos/g94K7c64xTUIFU/GkmHSu8\"",
+		"mtime": "2026-12-28T23:26:08.778Z",
+		"size": 1109,
+		"path": "../public/sitemap.xml"
+	},
 	"/brand/logo-mark.png": {
 		"type": "image/png",
 		"etag": "\"c5dc-dVEP5d6vX8nHaTGdnXkahv9DEiY\"",
@@ -69,19 +76,19 @@ var public_assets_data_default = {
 		"size": 50652,
 		"path": "../public/brand/logo-mark.png"
 	},
-	"/sitemap.xml": {
-		"type": "application/xml",
-		"etag": "\"206-Hzot7Kh/j2yBtfjyUEf6EMSnkqQ\"",
-		"mtime": "2026-12-23T14:44:28.189Z",
-		"size": 518,
-		"path": "../public/sitemap.xml"
+	"/assets/booking-cancellation-BIDmJzxx.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"a6-eWxT7C0dqwY0dO/O69gOANwBGNQ\"",
+		"mtime": "2026-12-28T23:45:24.737Z",
+		"size": 166,
+		"path": "../public/assets/booking-cancellation-BIDmJzxx.js"
 	},
-	"/brand/logo.webp": {
-		"type": "image/webp",
-		"etag": "\"1f00-QvQcoD1DV1bMUJmiusLRPerkVAg\"",
-		"mtime": "2026-12-13T18:36:50.058Z",
-		"size": 7936,
-		"path": "../public/brand/logo.webp"
+	"/assets/about-CJwarabM.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"528-krW5WH5682O3kL6ZcjkYwIxC2r0\"",
+		"mtime": "2026-12-28T23:45:24.737Z",
+		"size": 1320,
+		"path": "../public/assets/about-CJwarabM.js"
 	},
 	"/brand/logo-og.png": {
 		"type": "image/png",
@@ -90,12 +97,12 @@ var public_assets_data_default = {
 		"size": 53243,
 		"path": "../public/brand/logo-og.png"
 	},
-	"/media/armor-shine.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"64b45-/kSnBiBiZXKzrK4SJP0rcP5W2J4\"",
-		"mtime": "2026-12-13T18:36:50.090Z",
-		"size": 412485,
-		"path": "../public/media/armor-shine.jpg"
+	"/assets/ceramic-coating-DbNjCTU7.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"a6-W3zM5eIm9qYGa0jaImJq1ZOy4EU\"",
+		"mtime": "2026-12-28T23:45:24.737Z",
+		"size": 166,
+		"path": "../public/assets/ceramic-coating-DbNjCTU7.js"
 	},
 	"/brand/logo.png": {
 		"type": "image/png",
@@ -104,12 +111,96 @@ var public_assets_data_default = {
 		"size": 50652,
 		"path": "../public/brand/logo.png"
 	},
-	"/media/ceramic.jpg": {
+	"/brand/logo.webp": {
+		"type": "image/webp",
+		"etag": "\"1f00-QvQcoD1DV1bMUJmiusLRPerkVAg\"",
+		"mtime": "2026-12-13T18:36:50.058Z",
+		"size": 7936,
+		"path": "../public/brand/logo.webp"
+	},
+	"/assets/contact-Drie48gI.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"670-wk7M4XDujU5Jp/sF9uTmZbMeUEo\"",
+		"mtime": "2026-12-28T23:45:24.737Z",
+		"size": 1648,
+		"path": "../public/assets/contact-Drie48gI.js"
+	},
+	"/assets/legal-page-DnyXq0dV.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"5aa-mPixhSx/q/TpCqu5V9QfNHshOf8\"",
+		"mtime": "2026-12-28T23:45:24.737Z",
+		"size": 1450,
+		"path": "../public/assets/legal-page-DnyXq0dV.js"
+	},
+	"/assets/policies-C2e4EE0T.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"a6-O5v8zxqb7oJjVGnYp55hz9gb8sY\"",
+		"mtime": "2026-12-28T23:45:24.737Z",
+		"size": 166,
+		"path": "../public/assets/policies-C2e4EE0T.js"
+	},
+	"/assets/routes-Bco5ih8M.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"53a8-tTjzOICSO4v+8KvBI6psvY0MTq0\"",
+		"mtime": "2026-12-28T23:45:24.737Z",
+		"size": 21416,
+		"path": "../public/assets/routes-Bco5ih8M.js"
+	},
+	"/assets/privacy-Bd4bRpQo.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"a6-+3kjf4dqRhYVWAGeIbhCEdHDEaY\"",
+		"mtime": "2026-12-28T23:45:24.737Z",
+		"size": 166,
+		"path": "../public/assets/privacy-Bd4bRpQo.js"
+	},
+	"/assets/service-satisfaction-C26i9otk.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"a1-TvBA/MKXgP8P2AiGjZvT2v9BlQU\"",
+		"mtime": "2026-12-28T23:45:24.737Z",
+		"size": 161,
+		"path": "../public/assets/service-satisfaction-C26i9otk.js"
+	},
+	"/assets/site-chrome-CVIGY2HB.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"124e-vLyV+li+k6i/5jO15u9M/nARXMw\"",
+		"mtime": "2026-12-28T23:45:24.737Z",
+		"size": 4686,
+		"path": "../public/assets/site-chrome-CVIGY2HB.js"
+	},
+	"/assets/terms-CQFVWMhC.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"a6-1+4HWwxOgTl8SHppJYBQlghc9t4\"",
+		"mtime": "2026-12-28T23:45:24.737Z",
+		"size": 166,
+		"path": "../public/assets/terms-CQFVWMhC.js"
+	},
+	"/assets/styles-Bp4fyLM3.css": {
+		"type": "text/css; charset=utf-8",
+		"etag": "\"8d41-86KQlfP5HB0yCvX73an9f0X9CKA\"",
+		"mtime": "2026-12-28T23:45:24.737Z",
+		"size": 36161,
+		"path": "../public/assets/styles-Bp4fyLM3.css"
+	},
+	"/__grok/icon-180.png": {
+		"type": "image/png",
+		"etag": "\"834-Xk8vfS0DTFn7ggtkfEduWTcNWGE\"",
+		"mtime": "2026-12-13T18:36:49.850Z",
+		"size": 2100,
+		"path": "../public/__grok/icon-180.png"
+	},
+	"/assets/index-ByKTJsuZ.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"7b73f-NAPiIHL7QfDSOuyZIntLW43jCj8\"",
+		"mtime": "2026-12-28T23:45:24.737Z",
+		"size": 505663,
+		"path": "../public/assets/index-ByKTJsuZ.js"
+	},
+	"/media/armor-shine.jpg": {
 		"type": "image/jpeg",
-		"etag": "\"38e4c-fTAWehyulT2m4RCm/y1yzw4svhQ\"",
-		"mtime": "2026-12-13T18:36:50.129Z",
-		"size": 233036,
-		"path": "../public/media/ceramic.jpg"
+		"etag": "\"64b45-/kSnBiBiZXKzrK4SJP0rcP5W2J4\"",
+		"mtime": "2026-12-13T18:36:50.090Z",
+		"size": 412485,
+		"path": "../public/media/armor-shine.jpg"
 	},
 	"/media/cabin-comfort.jpg": {
 		"type": "image/jpeg",
@@ -117,6 +208,13 @@ var public_assets_data_default = {
 		"mtime": "2026-12-13T18:36:50.109Z",
 		"size": 499399,
 		"path": "../public/media/cabin-comfort.jpg"
+	},
+	"/media/ceramic.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"38e4c-fTAWehyulT2m4RCm/y1yzw4svhQ\"",
+		"mtime": "2026-12-13T18:36:50.129Z",
+		"size": 233036,
+		"path": "../public/media/ceramic.jpg"
 	},
 	"/media/cybertruck.jpg": {
 		"type": "image/jpeg",
@@ -132,110 +230,12 @@ var public_assets_data_default = {
 		"size": 246347,
 		"path": "../public/media/hero-poster.jpg"
 	},
-	"/assets/about-Ch_ArxN2.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"528-PA9VB6FKsJtH+P58QOCQCk8cltM\"",
-		"mtime": "2026-12-28T02:32:49.158Z",
-		"size": 1320,
-		"path": "../public/assets/about-Ch_ArxN2.js"
-	},
-	"/assets/contact-CkpeO7wJ.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"670-kYANxLAK60xmBOIY22kOaT3J1Vw\"",
-		"mtime": "2026-12-28T02:32:49.158Z",
-		"size": 1648,
-		"path": "../public/assets/contact-CkpeO7wJ.js"
-	},
-	"/assets/site-chrome-C5rnEScy.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"11fd-me2y8eq7ktSKT/UjHIEkH3m+i6I\"",
-		"mtime": "2026-12-28T02:32:49.158Z",
-		"size": 4605,
-		"path": "../public/assets/site-chrome-C5rnEScy.js"
-	},
-	"/assets/routes-BdOE_o8H.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"532e-d3Dge8nfQPhJUtJ2AbglT8yJPbU\"",
-		"mtime": "2026-12-28T02:32:49.158Z",
-		"size": 21294,
-		"path": "../public/assets/routes-BdOE_o8H.js"
-	},
-	"/media/rhino-refresh.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"761fe-w5UU7OcfckEjAR1DYfcCEIN/9xI\"",
-		"mtime": "2026-12-23T14:07:17.234Z",
-		"size": 483838,
-		"path": "../public/media/rhino-refresh.jpg"
-	},
-	"/assets/index-CQ_fHwMp.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"75b25-27pC4Fzi6h/iSUXRgcwMWHuH1Ow\"",
-		"mtime": "2026-12-28T02:32:49.158Z",
-		"size": 482085,
-		"path": "../public/assets/index-CQ_fHwMp.js"
-	},
-	"/media/interior.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"a3e35-O47d24BjAhkMabL6qgaoGl08xf0\"",
-		"mtime": "2026-12-13T18:36:50.167Z",
-		"size": 671285,
-		"path": "../public/media/interior.jpg"
-	},
-	"/media/rhino-recharge.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"9b0ea-6NpdaX4w/8xSriircL5ev+C96F8\"",
-		"mtime": "2026-12-13T18:36:50.191Z",
-		"size": 635114,
-		"path": "../public/media/rhino-recharge.jpg"
-	},
-	"/media/rhino-reset.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"92ce1-Fhy550EizujL+qTv5OFG0db/pZs\"",
-		"mtime": "2026-12-13T18:36:50.215Z",
-		"size": 601313,
-		"path": "../public/media/rhino-reset.jpg"
-	},
-	"/assets/terms-IGN4UgQv.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"3f0-gwkhyzCn3diujFjTBgH/UNlXvTc\"",
-		"mtime": "2026-12-28T02:32:49.158Z",
-		"size": 1008,
-		"path": "../public/assets/terms-IGN4UgQv.js"
-	},
-	"/.well-known/mcp/server-card.json": {
-		"type": "application/json",
-		"etag": "\"63c-GSbU4OzMD1WD6W/m5k7F3BWzmr4\"",
-		"mtime": "2026-12-23T14:44:28.185Z",
-		"size": 1596,
-		"path": "../public/.well-known/mcp/server-card.json"
-	},
-	"/assets/styles-D7qaX0jM.css": {
+	"/__grok/install/styles.css": {
 		"type": "text/css; charset=utf-8",
-		"etag": "\"8bb9-OkCct0k++99Oywo/WGrxpyXHw78\"",
-		"mtime": "2026-12-28T02:32:49.158Z",
-		"size": 35769,
-		"path": "../public/assets/styles-D7qaX0jM.css"
-	},
-	"/__grok/icon-180.png": {
-		"type": "image/png",
-		"etag": "\"834-Xk8vfS0DTFn7ggtkfEduWTcNWGE\"",
-		"mtime": "2026-12-13T18:36:49.850Z",
-		"size": 2100,
-		"path": "../public/__grok/icon-180.png"
-	},
-	"/media/areas/norfolk.jpeg": {
-		"type": "image/jpeg",
-		"etag": "\"a47c-VYV7o+lKpLAjsqJMvu0FY3DtbzE\"",
-		"mtime": "2026-12-13T18:36:50.273Z",
-		"size": 42108,
-		"path": "../public/media/areas/norfolk.jpeg"
-	},
-	"/media/areas/chesapeake.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"1beda-Laxkhov6c+Em8/BGUpzKcPDcUow\"",
-		"mtime": "2026-12-13T18:36:50.241Z",
-		"size": 114394,
-		"path": "../public/media/areas/chesapeake.jpg"
+		"etag": "\"1a3d-VUsWOMAheo1/P30EqU5qaIkyvIQ\"",
+		"mtime": "2026-12-13T18:36:49.872Z",
+		"size": 6717,
+		"path": "../public/__grok/install/styles.css"
 	},
 	"/media/areas/hampton.jpeg": {
 		"type": "image/jpeg",
@@ -244,19 +244,26 @@ var public_assets_data_default = {
 		"size": 26751,
 		"path": "../public/media/areas/hampton.jpeg"
 	},
-	"/media/areas/north-carolina.jpeg": {
+	"/media/rhino-refresh.jpg": {
 		"type": "image/jpeg",
-		"etag": "\"15b5d-Vw5g9+DZg8vtiL6yorJuqjxi++U\"",
-		"mtime": "2026-12-13T18:36:50.293Z",
-		"size": 88925,
-		"path": "../public/media/areas/north-carolina.jpeg"
+		"etag": "\"761fe-w5UU7OcfckEjAR1DYfcCEIN/9xI\"",
+		"mtime": "2026-12-23T14:07:17.234Z",
+		"size": 483838,
+		"path": "../public/media/rhino-refresh.jpg"
 	},
-	"/media/areas/portsmouth.jpeg": {
+	"/media/areas/chesapeake.jpg": {
 		"type": "image/jpeg",
-		"etag": "\"afa3-cdCw6pdjZDMjMYMDjnG3sp6mIRo\"",
-		"mtime": "2026-12-13T18:36:50.310Z",
-		"size": 44963,
-		"path": "../public/media/areas/portsmouth.jpeg"
+		"etag": "\"1beda-Laxkhov6c+Em8/BGUpzKcPDcUow\"",
+		"mtime": "2026-12-13T18:36:50.241Z",
+		"size": 114394,
+		"path": "../public/media/areas/chesapeake.jpg"
+	},
+	"/.well-known/mcp/server-card.json": {
+		"type": "application/json",
+		"etag": "\"63c-GSbU4OzMD1WD6W/m5k7F3BWzmr4\"",
+		"mtime": "2026-12-23T14:44:28.185Z",
+		"size": 1596,
+		"path": "../public/.well-known/mcp/server-card.json"
 	},
 	"/media/areas/vet-owned.png": {
 		"type": "image/png",
@@ -265,12 +272,26 @@ var public_assets_data_default = {
 		"size": 27441,
 		"path": "../public/media/areas/vet-owned.png"
 	},
-	"/__grok/install/styles.css": {
-		"type": "text/css; charset=utf-8",
-		"etag": "\"1a3d-VUsWOMAheo1/P30EqU5qaIkyvIQ\"",
-		"mtime": "2026-12-13T18:36:49.872Z",
-		"size": 6717,
-		"path": "../public/__grok/install/styles.css"
+	"/media/areas/north-carolina.jpeg": {
+		"type": "image/jpeg",
+		"etag": "\"15b5d-Vw5g9+DZg8vtiL6yorJuqjxi++U\"",
+		"mtime": "2026-12-13T18:36:50.293Z",
+		"size": 88925,
+		"path": "../public/media/areas/north-carolina.jpeg"
+	},
+	"/media/areas/norfolk.jpeg": {
+		"type": "image/jpeg",
+		"etag": "\"a47c-VYV7o+lKpLAjsqJMvu0FY3DtbzE\"",
+		"mtime": "2026-12-13T18:36:50.273Z",
+		"size": 42108,
+		"path": "../public/media/areas/norfolk.jpeg"
+	},
+	"/media/areas/portsmouth.jpeg": {
+		"type": "image/jpeg",
+		"etag": "\"afa3-cdCw6pdjZDMjMYMDjnG3sp6mIRo\"",
+		"mtime": "2026-12-13T18:36:50.310Z",
+		"size": 44963,
+		"path": "../public/media/areas/portsmouth.jpeg"
 	},
 	"/media/areas/virginia-beach.webp": {
 		"type": "image/webp",
@@ -286,33 +307,12 @@ var public_assets_data_default = {
 		"size": 164272,
 		"path": "../public/media/areas/vet.jpg"
 	},
-	"/media/work/acura.webp": {
-		"type": "image/webp",
-		"etag": "\"59b4a-eAV+UO3FwLaRkRKJW/S0cHwxt10\"",
-		"mtime": "2026-12-13T18:36:50.390Z",
-		"size": 367434,
-		"path": "../public/media/work/acura.webp"
-	},
-	"/media/work/corvette-black.webp": {
-		"type": "image/webp",
-		"etag": "\"3459e-EpEgBtn7IMkc6IlmVFf88aQcuBU\"",
-		"mtime": "2026-12-13T18:36:50.406Z",
-		"size": 214430,
-		"path": "../public/media/work/corvette-black.webp"
-	},
-	"/media/work/ford-interior.webp": {
-		"type": "image/webp",
-		"etag": "\"22190-UXDx5IN/UQiRpdK56TICvqQB/OA\"",
-		"mtime": "2026-12-13T18:36:50.459Z",
-		"size": 139664,
-		"path": "../public/media/work/ford-interior.webp"
-	},
-	"/media/work/explorer-interior.webp": {
-		"type": "image/webp",
-		"etag": "\"35e4a-fellSHhpGuZ+w/yxwM810kpfivM\"",
-		"mtime": "2026-12-13T18:36:50.435Z",
-		"size": 220746,
-		"path": "../public/media/work/explorer-interior.webp"
+	"/media/interior.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"a3e35-O47d24BjAhkMabL6qgaoGl08xf0\"",
+		"mtime": "2026-12-13T18:36:50.167Z",
+		"size": 671285,
+		"path": "../public/media/interior.jpg"
 	},
 	"/media/work/corvette-silver.webp": {
 		"type": "image/webp",
@@ -321,6 +321,41 @@ var public_assets_data_default = {
 		"size": 237252,
 		"path": "../public/media/work/corvette-silver.webp"
 	},
+	"/media/work/corvette-black.webp": {
+		"type": "image/webp",
+		"etag": "\"3459e-EpEgBtn7IMkc6IlmVFf88aQcuBU\"",
+		"mtime": "2026-12-13T18:36:50.406Z",
+		"size": 214430,
+		"path": "../public/media/work/corvette-black.webp"
+	},
+	"/media/work/acura.webp": {
+		"type": "image/webp",
+		"etag": "\"59b4a-eAV+UO3FwLaRkRKJW/S0cHwxt10\"",
+		"mtime": "2026-12-13T18:36:50.390Z",
+		"size": 367434,
+		"path": "../public/media/work/acura.webp"
+	},
+	"/media/rhino-recharge.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"9b0ea-6NpdaX4w/8xSriircL5ev+C96F8\"",
+		"mtime": "2026-12-13T18:36:50.191Z",
+		"size": 635114,
+		"path": "../public/media/rhino-recharge.jpg"
+	},
+	"/media/work/explorer-interior.webp": {
+		"type": "image/webp",
+		"etag": "\"35e4a-fellSHhpGuZ+w/yxwM810kpfivM\"",
+		"mtime": "2026-12-13T18:36:50.435Z",
+		"size": 220746,
+		"path": "../public/media/work/explorer-interior.webp"
+	},
+	"/media/rhino-reset.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"92ce1-Fhy550EizujL+qTv5OFG0db/pZs\"",
+		"mtime": "2026-12-13T18:36:50.215Z",
+		"size": 601313,
+		"path": "../public/media/rhino-reset.jpg"
+	},
 	"/media/work/f150.webp": {
 		"type": "image/webp",
 		"etag": "\"2ebda-x+Nq7Q0FF3o/sQ0g8plI5F5zDGI\"",
@@ -328,12 +363,12 @@ var public_assets_data_default = {
 		"size": 191450,
 		"path": "../public/media/work/f150.webp"
 	},
-	"/media/work/ram-blue.webp": {
+	"/media/work/ford-interior.webp": {
 		"type": "image/webp",
-		"etag": "\"27ab2-rztP014yBwQ8WIEaevvMiowfJ1s\"",
-		"mtime": "2026-12-13T18:36:50.481Z",
-		"size": 162482,
-		"path": "../public/media/work/ram-blue.webp"
+		"etag": "\"22190-UXDx5IN/UQiRpdK56TICvqQB/OA\"",
+		"mtime": "2026-12-13T18:36:50.459Z",
+		"size": 139664,
+		"path": "../public/media/work/ford-interior.webp"
 	},
 	"/media/work/lucid.webp": {
 		"type": "image/webp",
@@ -342,12 +377,12 @@ var public_assets_data_default = {
 		"size": 405268,
 		"path": "../public/media/work/lucid.webp"
 	},
-	"/media/work/ram-red.webp": {
+	"/media/work/ram-blue.webp": {
 		"type": "image/webp",
-		"etag": "\"4f72e-k92IEuzK83m63q5aqChw+Pkoxew\"",
-		"mtime": "2026-12-13T18:36:50.495Z",
-		"size": 325422,
-		"path": "../public/media/work/ram-red.webp"
+		"etag": "\"27ab2-rztP014yBwQ8WIEaevvMiowfJ1s\"",
+		"mtime": "2026-12-13T18:36:50.481Z",
+		"size": 162482,
+		"path": "../public/media/work/ram-blue.webp"
 	},
 	"/media/work/ram-white.webp": {
 		"type": "image/webp",
@@ -356,33 +391,12 @@ var public_assets_data_default = {
 		"size": 270170,
 		"path": "../public/media/work/ram-white.webp"
 	},
-	"/media/hero-bg.webm": {
-		"type": "video/webm",
-		"etag": "\"360ec3-Dyw//S7g9F5A5HWD6TsUWvfYgjI\"",
-		"mtime": "2026-12-26T20:22:48.936Z",
-		"size": 3542723,
-		"path": "../public/media/hero-bg.webm"
-	},
-	"/media/work/silverado.webp": {
+	"/media/work/ram-red.webp": {
 		"type": "image/webp",
-		"etag": "\"366fa-3w4sMh9B6DC0YiAyg9m1NCuzY3U\"",
-		"mtime": "2026-12-13T18:36:50.516Z",
-		"size": 222970,
-		"path": "../public/media/work/silverado.webp"
-	},
-	"/media/work/subaru-front.webp": {
-		"type": "image/webp",
-		"etag": "\"2af22-civEJdnmz44YTduIQEbBP5UGK7I\"",
-		"mtime": "2026-12-13T18:36:50.526Z",
-		"size": 175906,
-		"path": "../public/media/work/subaru-front.webp"
-	},
-	"/media/work/toyota-interior.webp": {
-		"type": "image/webp",
-		"etag": "\"1a114-NB/1ZuH9Njdu/gr+JVwcYAy04Rc\"",
-		"mtime": "2026-12-13T18:36:50.554Z",
-		"size": 106772,
-		"path": "../public/media/work/toyota-interior.webp"
+		"etag": "\"4f72e-k92IEuzK83m63q5aqChw+Pkoxew\"",
+		"mtime": "2026-12-13T18:36:50.495Z",
+		"size": 325422,
+		"path": "../public/media/work/ram-red.webp"
 	},
 	"/media/work/subaru-rear.webp": {
 		"type": "image/webp",
@@ -391,19 +405,33 @@ var public_assets_data_default = {
 		"size": 90750,
 		"path": "../public/media/work/subaru-rear.webp"
 	},
+	"/media/work/silverado.webp": {
+		"type": "image/webp",
+		"etag": "\"366fa-3w4sMh9B6DC0YiAyg9m1NCuzY3U\"",
+		"mtime": "2026-12-13T18:36:50.516Z",
+		"size": 222970,
+		"path": "../public/media/work/silverado.webp"
+	},
+	"/media/work/toyota-interior.webp": {
+		"type": "image/webp",
+		"etag": "\"1a114-NB/1ZuH9Njdu/gr+JVwcYAy04Rc\"",
+		"mtime": "2026-12-13T18:36:50.554Z",
+		"size": 106772,
+		"path": "../public/media/work/toyota-interior.webp"
+	},
+	"/media/work/subaru-front.webp": {
+		"type": "image/webp",
+		"etag": "\"2af22-civEJdnmz44YTduIQEbBP5UGK7I\"",
+		"mtime": "2026-12-13T18:36:50.526Z",
+		"size": 175906,
+		"path": "../public/media/work/subaru-front.webp"
+	},
 	"/__grok/install/assets/homescreen/glass-puzzle.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"713-AP2wG8KChAGjse1Fn+f/+vDN+sQ\"",
 		"mtime": "2026-12-13T18:36:49.907Z",
 		"size": 1811,
 		"path": "../public/__grok/install/assets/homescreen/glass-puzzle.svg"
-	},
-	"/media/work/toyota.webp": {
-		"type": "image/webp",
-		"etag": "\"306cc-yJ7xL78tX++4y1cJhUcaUNDGu+c\"",
-		"mtime": "2026-12-13T18:36:50.568Z",
-		"size": 198348,
-		"path": "../public/media/work/toyota.webp"
 	},
 	"/__grok/install/assets/homescreen/glass-share.svg": {
 		"type": "image/svg+xml",
@@ -412,26 +440,26 @@ var public_assets_data_default = {
 		"size": 2388,
 		"path": "../public/__grok/install/assets/homescreen/glass-share.svg"
 	},
-	"/media/work/volvo.webp": {
-		"type": "image/webp",
-		"etag": "\"36156-2108JxGXGL5+Bdz5A77SWnWSPjY\"",
-		"mtime": "2026-12-13T18:36:50.600Z",
-		"size": 221526,
-		"path": "../public/media/work/volvo.webp"
-	},
-	"/media/work/urus.webp": {
-		"type": "image/webp",
-		"etag": "\"61018-Gv5XSGSG6fnFnLEYeEpCHZZqUA4\"",
-		"mtime": "2026-12-13T18:36:50.580Z",
-		"size": 397336,
-		"path": "../public/media/work/urus.webp"
-	},
 	"/__grok/install/assets/homescreen/logo-grok.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"423-5mXO+yh9KW40jM3to5JlWPhxNK8\"",
 		"mtime": "2026-12-13T18:36:49.936Z",
 		"size": 1059,
 		"path": "../public/__grok/install/assets/homescreen/logo-grok.svg"
+	},
+	"/media/work/toyota.webp": {
+		"type": "image/webp",
+		"etag": "\"306cc-yJ7xL78tX++4y1cJhUcaUNDGu+c\"",
+		"mtime": "2026-12-13T18:36:50.568Z",
+		"size": 198348,
+		"path": "../public/media/work/toyota.webp"
+	},
+	"/__grok/install/assets/homescreen/ob-ipad.png": {
+		"type": "image/png",
+		"etag": "\"18dd3-wlRwrpmBImStuiu+4poVz7ANin4\"",
+		"mtime": "2026-12-13T18:36:49.953Z",
+		"size": 101843,
+		"path": "../public/__grok/install/assets/homescreen/ob-ipad.png"
 	},
 	"/__grok/install/assets/homescreen/plus.svg": {
 		"type": "image/svg+xml",
@@ -440,6 +468,20 @@ var public_assets_data_default = {
 		"size": 2401,
 		"path": "../public/__grok/install/assets/homescreen/plus.svg"
 	},
+	"/media/work/urus.webp": {
+		"type": "image/webp",
+		"etag": "\"61018-Gv5XSGSG6fnFnLEYeEpCHZZqUA4\"",
+		"mtime": "2026-12-13T18:36:50.580Z",
+		"size": 397336,
+		"path": "../public/media/work/urus.webp"
+	},
+	"/media/work/volvo.webp": {
+		"type": "image/webp",
+		"etag": "\"36156-2108JxGXGL5+Bdz5A77SWnWSPjY\"",
+		"mtime": "2026-12-13T18:36:50.600Z",
+		"size": 221526,
+		"path": "../public/media/work/volvo.webp"
+	},
 	"/__grok/install/assets/homescreen/ob-phone.png": {
 		"type": "image/png",
 		"etag": "\"194bc-oZradWHIHO68q2glHU0Gk5ttpWA\"",
@@ -447,12 +489,12 @@ var public_assets_data_default = {
 		"size": 103612,
 		"path": "../public/__grok/install/assets/homescreen/ob-phone.png"
 	},
-	"/__grok/install/assets/homescreen/ob-ipad.png": {
-		"type": "image/png",
-		"etag": "\"18dd3-wlRwrpmBImStuiu+4poVz7ANin4\"",
-		"mtime": "2026-12-13T18:36:49.953Z",
-		"size": 101843,
-		"path": "../public/__grok/install/assets/homescreen/ob-ipad.png"
+	"/media/hero-bg.webm": {
+		"type": "video/webm",
+		"etag": "\"360ec3-Dyw//S7g9F5A5HWD6TsUWvfYgjI\"",
+		"mtime": "2026-12-26T20:22:48.936Z",
+		"size": 3542723,
+		"path": "../public/media/hero-bg.webm"
 	},
 	"/media/hero-bg.mp4": {
 		"type": "video/mp4",
@@ -666,7 +708,12 @@ function markdownFor(pathname) {
 	const links = `- [Home](${SITE}/): packages and prices
 - [About](${SITE}/about): who we are
 - [Contact](${SITE}/contact): phone, email, and hours
-- [Terms](${SITE}/terms): booking terms`;
+- [Terms](${SITE}/terms): terms of service
+- [Policies](${SITE}/policies): all policies
+- [Booking & Cancellation Policy](${SITE}/policies/booking-cancellation)
+- [Service & Satisfaction Policy](${SITE}/policies/service-satisfaction)
+- [Ceramic Coating Warranty & Aftercare](${SITE}/policies/ceramic-coating)
+- [Privacy Policy](${SITE}/policies/privacy)`;
 	if (path === "/about") return `# About Rhino Rides
 
 ${business.tagline}
@@ -686,13 +733,352 @@ ${links}
 
 ${links}
 `;
-	if (path === "/terms") return `# Terms
+	if (path === "/terms") return `# Terms of Service
 
-- Please remove personal belongings and valuables from the vehicle before we arrive.
-- Cancellations need at least 24 hours' notice, or a $25 cancellation fee may apply.
+*Last updated: December 28, 2026*
+
+These Terms of Service apply when you book or receive services from Rhino Rides LLC ("Rhino Rides," "we," "us"). By booking with us, online, by phone, or by message, you agree to these terms and to the policies linked below. Please read them before your appointment.
+
+## 1. Who we are
+
+Rhino Rides LLC is a veteran-owned mobile auto detailing and ceramic coating business based in Chesapeake, Virginia. We serve Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, and portions of North Carolina. We come to your driveway, work lot, or apartment lot. You can also drop your vehicle off at our garage in Chesapeake.
+
+## 2. Our policies
+
+These policies are part of these terms:
+
+- [Booking & Cancellation Policy](${SITE}/policies/booking-cancellation): booking, pricing and upcharges, payment, cancellations, rescheduling, no-shows, weather, drop-off and shuttle service, discounts, and Rhino Refresh eligibility.
+- [Service & Satisfaction Policy](${SITE}/policies/service-satisfaction): preparing your vehicle, personal belongings, inspection and pre-existing damage, our satisfaction promise, and photos.
+- [Ceramic Coating Warranty & Aftercare](${SITE}/policies/ceramic-coating): what a ceramic coating does and does not do, and how to care for it.
+- [Privacy Policy](${SITE}/policies/privacy): what information we collect, how we use it, and how to opt out of texts and emails.
+
+## 3. Booking and services
+
+Booking requests are made through our online request forms, by phone, or by email. A request is not confirmed until we confirm it with you. We confirm your vehicle size, package, and any add-ons before we start. If you are between sizes, we confirm the closest size before we start.
+
+## 4. Payment
+
+Payment is due when the service is complete. We accept credit and debit cards, cash, Zelle, Venmo, Cash App, and checks. A 25% non-refundable deposit is required to reserve ceramic coating appointments. The balance is due when the service is complete. No deposit is required for other services.
+
+## 5. Cancellations
+
+Cancellations need at least 24 hours' notice, or a $25 cancellation fee may apply. You can reschedule a ceramic coating appointment with at least 24 hours' notice, and your deposit carries over to the new date. Reschedule requests made with less than 24 hours' notice are handled case by case. If you cancel a ceramic coating appointment, the 25% deposit is not refunded. See the Booking & Cancellation Policy for rescheduling, no-shows, and weather.
+
+## 6. Satisfaction
+
+Not happy with the work? Let us know within 48 hours and we'll make it right. See the Service & Satisfaction Policy for details.
+
+## 7. Personal belongings
+
+Please remove personal belongings and valuables from the vehicle before we arrive. We are not responsible for loss of or damage to belongings left in the vehicle.
+
+## 8. Limitation of liability
+
+We take care with every vehicle. Our responsibility for any claim related to our services is limited to redoing the affected service or the amount paid for it. We are not responsible for pre-existing damage or wear, or for damage caused by conditions that were not visible or were not disclosed to us before we started. Nothing in these terms limits any right you have that cannot be limited under Virginia law.
+
+## 9. Changes to these terms
+
+We may update these terms and our policies from time to time. The version posted on this website at the time of your appointment applies to that appointment.
+
+## 10. Governing law
+
+These terms are governed by the laws of the Commonwealth of Virginia.
+
+## 11. Contact
+
+Rhino Rides LLC
+2811 Number 10 Lane, Chesapeake, VA 23323
+Phone: 757.276.1298
+Email: rhinoridesllc@gmail.com
+
+Detailed. Convenient. Professional.
+
+${links}
+`;
+	if (path === "/policies") return `# Policies
+
+*Last updated: December 24, 2026*
+
+Detailed. Convenient. Professional. Here is how we handle bookings, your vehicle, and your information. These policies are part of our [Terms of Service](${SITE}/terms).
+
+## Booking & Cancellation Policy
+
+Booking, pricing and upcharges, payment, cancellations, rescheduling, no-shows, weather, drop-off at our garage in Chesapeake, shuttle service, discounts, and Rhino Refresh eligibility.
+[Read the Booking & Cancellation Policy](${SITE}/policies/booking-cancellation)
+
+## Service & Satisfaction Policy
+
+Preparing your vehicle for mobile service, personal belongings, inspection and pre-existing damage, our 48-hour satisfaction promise, and photos of our work.
+[Read the Service & Satisfaction Policy](${SITE}/policies/service-satisfaction)
+
+## Ceramic Coating Warranty & Aftercare
+
+What ceramic coating protects against, what it does not, and how to keep it performing.
+[Read the Ceramic Coating Warranty & Aftercare](${SITE}/policies/ceramic-coating)
+
+## Privacy Policy
+
+What information we collect, how we use it, who helps us provide our services, and how to opt out of texts and emails.
+[Read the Privacy Policy](${SITE}/policies/privacy)
+
+## Questions?
+
+Call or text 757.276.1298 or email rhinoridesllc@gmail.com. We take calls every day, 8 am to 8 pm.
+
+${links}
+`;
+	if (path === "/policies/booking-cancellation") return `# Booking & Cancellation Policy
+
+*Last updated: December 28, 2026*
+
+## Booking
+
+- You can request an appointment through the booking forms on our website, by phone, or by email. We confirm every request with you before it is scheduled.
+- Please send the service address when you book. We serve Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, and portions of North Carolina, and we will confirm we can reach you.
+- Please tell us when you book about anything that takes extra time, such as heavy sand, pet hair, stains, or odors, so the time on the schedule is honest.
+- We take calls every day, 8 am to 8 pm. Detailing appointments are currently on Saturdays and Sundays, 8 am to 8 pm.
+
+## Pricing and upcharges
+
+- Prices are based on your package and vehicle size. Small is a sedan or coupe. Medium covers most two-row crossovers and smaller trucks. Large is a three-row SUV, full-size truck, or minivan. Extra large is a big van or heavy truck. If you are between sizes, pick the closest one. We confirm before we start.
+- A heavy load of sand or pet hair takes longer and may add a charge. Stains, odors, excess trash, or other conditions beyond a normal detail may also add a charge or call for a different package. We will tell you before we do any extra work.
+
+## Payment
+
 - Payment is due when the service is complete.
-- Not happy with the work? Let us know within 48 hours and we'll make it right.
-- Rhino Refresh is available for vehicles serviced with a Rhino Reset, Rhino Recharge, or Rhino Refresh within the last 90 days, or newer vehicles in maintained condition. Steam cleaning and leather conditioning are available as add-ons or included in Rhino Reset. Pet hair and sand may cost extra.
+- We accept credit and debit cards, cash, Zelle, Venmo, Cash App, and checks.
+- A 25% non-refundable deposit is required to reserve ceramic coating appointments. The balance is due when the service is complete. No deposit is required for other services.
+
+## Cancellations and rescheduling
+
+- Cancellations need at least 24 hours' notice, or a $25 cancellation fee may apply.
+- You can reschedule a ceramic coating appointment with at least 24 hours' notice, and your deposit carries over to the new date. Reschedule requests made with less than 24 hours' notice are handled case by case. If you cancel a ceramic coating appointment, the 25% deposit is not refunded.
+- To reschedule, please give us at least 24 hours' notice. Rescheduling with enough notice has no fee.
+- To cancel or reschedule, call or text 757.276.1298 or email rhinoridesllc@gmail.com.
+
+## No-shows and access
+
+- If we arrive and cannot reach the vehicle or get the keys, and we cannot reach you within 15 minutes, the appointment may be treated as a cancellation without notice, and the $25 cancellation fee may apply.
+- Please leave the vehicle where we can work safely around it, with room to open the doors and walk around it.
+
+## Late arrival
+
+- We work to arrive on time. If we are running late, we will call or text you. If you are running late, please let us know as soon as you can so we can adjust the schedule.
+
+## Weather
+
+- Exterior work needs a decent day. If the morning looks wrong for the job, we will call and move it.
+- Or drop the vehicle off at our garage in Chesapeake. We can shuttle you both ways, and the work does not have to wait on the sky.
+- Weather rescheduling has no cancellation fee.
+
+## Drop-off and shuttle service
+
+- You can drop your vehicle off at our garage in Chesapeake, rain or shine.
+- We offer shuttle service both ways. Let us know when you book if you would like a ride.
+- Please pick up your vehicle at the agreed pickup time.
+
+## Keys and vehicle access
+
+- You do not have to wait around. Leave the vehicle where we can work and a way for us to get the keys.
+
+## Discounts
+
+- Active duty military and veterans receive a discount. Mention it when you book. Military ID is verified at service.
+- Recurring clients enjoy a discounted rate.
+- Discounts cannot be combined unless we say so.
+
+## Rhino Refresh eligibility
+
+Rhino Refresh is our interior and exterior maintenance detail, back by popular demand, for vehicles that are already in good shape. We recommend it every 60–90 days to keep your vehicle fresh between full details.
+
+- Rhino Refresh is available for vehicles serviced with a Rhino Reset, Rhino Recharge, or Rhino Refresh within the last 90 days, or newer vehicles in maintained condition.
+- If it has been longer, please book a Rhino Reset.
+- Steam cleaning and leather conditioning are available as add-ons or included in Rhino Reset.
+- Pet hair and sand may incur an additional charge.
+
+## Questions
+
+Call or text 757.276.1298 or email rhinoridesllc@gmail.com.
+
+[Back to all policies](${SITE}/policies) · [Terms of Service](${SITE}/terms)
+
+${links}
+`;
+	if (path === "/policies/service-satisfaction") return `# Service & Satisfaction Policy
+
+*Last updated: December 24, 2026*
+
+## Preparing your vehicle
+
+- Please remove personal belongings and valuables from the vehicle before we arrive. This includes items in the trunk, glove box, center console, and door pockets, and child car seats if you would like the seats underneath cleaned.
+- Please tell us about anything we should know before we start, such as alarms, aftermarket electronics, loose or damaged trim, fresh paint, or a vehicle that should not be moved.
+
+## Personal belongings
+
+We are not responsible for loss of or damage to personal belongings or valuables left in the vehicle.
+
+## Mobile service: space, water, and restroom access
+
+- Please leave the vehicle where we can work safely around it, such as a driveway, work lot, or apartment lot.
+- For mobile service, we need access to an outdoor water spigot and a restroom. We can bring our own water if notified in advance.
+- If the location does not allow us to work safely, we may need to move the vehicle, reschedule, or suggest drop-off at our garage in Chesapeake.
+
+## Inspection and pre-existing damage
+
+- We look over the vehicle before we start. If we see existing damage, such as scratches, dents, chips, cracked trim, or worn or torn upholstery, we may point it out or photograph it and let you know.
+- Detailing and paint correction improve appearance, but they cannot repair damage that is already there. Some stains, scratches, or odors may not come out completely. We will tell you if we expect that.
+- Please tell us about any existing damage or concerns when you book or before we start.
+
+## Vehicle condition and safety
+
+- If a vehicle has conditions that are unsafe or unsanitary, such as mold, bodily fluids, pests, or hazardous materials, we may decline the service or recommend a different service. We will discuss this with you before any work begins.
+
+## Satisfaction promise
+
+Not happy with the work? Let us know within 48 hours and we'll make it right.
+
+- Contact us within 48 hours of your service by calling or texting 757.276.1298 or emailing rhinoridesllc@gmail.com. Photos of the area of concern help us understand the issue.
+- We will inspect the area and, if the concern is with our work, return to correct it at no charge.
+- Please give us the chance to make it right before having the vehicle cleaned or detailed elsewhere.
+- Our satisfaction promise covers the quality of our work. It does not cover normal wear, new dirt or debris after the service, or issues caused by not following aftercare instructions.
+- If we can't resolve the concern, we'll work out a fair solution with you.
+
+## Photos of our work
+
+- We may take before-and-after photos of your vehicle to document our work and to share on our website and social media.
+- We will not post your license plate, address, or personal information.
+- If you would rather we not photograph your vehicle or share photos of it, just tell us. We will respect your choice.
+
+## Questions
+
+Call or text 757.276.1298 or email rhinoridesllc@gmail.com.
+
+[Back to all policies](${SITE}/policies) · [Terms of Service](${SITE}/terms)
+
+${links}
+`;
+	if (path === "/policies/ceramic-coating") return `# Ceramic Coating Warranty & Aftercare
+
+*Last updated: December 24, 2026*
+
+## About our ceramic coatings
+
+Rhino Recharge is our exterior ceramic coating. It is a hard layer on the paint, not a spray wax from a tunnel wash. It is a 3-year ceramic coating, with a 7-year upgrade. Around Hampton Roads it earns its keep against salt, UV, and the yellow dust that sticks every April.
+
+A ceramic coating:
+
+- Shields against dirt, bird droppings, tree sap, acid rain, and UV rays.
+- Helps water bead and roll off, taking dirt with it for easier cleaning.
+- Enhances paint's reflective properties for a deep, glossy shine.
+- Adds a hard layer that resists minor scratches and swirl marks.
+- Withstands exposure to harsh chemicals and solvents.
+- Helps prevent paint oxidation and fading.
+
+## What ceramic coating does not do
+
+It is not a force field. The car still needs a wash. Ceramic coating does not make paint scratch-proof, chip-proof, or damage-proof, and it does not repair existing scratches, chips, or paint defects. Paint correction, when needed, is assessed in person.
+
+## Warranty
+
+- Our ceramic coating warranty matches the rated durability of the coating package you choose, which is 3 to 7 years depending on the package. Following the aftercare instructions below is expected.
+- The warranty does not cover damage from accidents, rock chips, brush or automatic car washes, abrasive products, or neglect.
+- To ask about your coating, call or text 757.276.1298 or email rhinoridesllc@gmail.com.
+
+## Aftercare
+
+- Keep the coating dry for the first 24–48 hours after application. We will tell you the exact time when we hand back your vehicle.
+- Wait 7 days before the first wash.
+- Wash by hand with a pH-neutral car soap and clean microfiber towels. Avoid automatic brush car washes.
+- Rinse off bird droppings, bug splatter, tree sap, and salt as soon as you can.
+- Avoid abrasive polishes, rubbing compounds, and harsh chemicals on coated surfaces.
+- A Rhino Refresh is a good way to keep a coated vehicle maintained. It includes a silica top-up for ceramic-coated vehicles, and we recommend it every 60–90 days.
+
+## Questions
+
+Call or text 757.276.1298 or email rhinoridesllc@gmail.com.
+
+[Back to all policies](${SITE}/policies) · [Terms of Service](${SITE}/terms)
+
+${links}
+`;
+	if (path === "/policies/privacy") return `# Privacy Policy
+
+*Last updated: December 28, 2026*
+
+Rhino Rides LLC ("Rhino Rides," "we," "us") respects your privacy. This policy explains what information we collect, how we use it, and the choices you have.
+
+## Information we collect
+
+When you request a booking, contact us, or become a client, we may collect:
+
+- Your name, phone number, email address, and service address.
+- Details about your vehicle, such as year, make, model, size, and condition.
+- Your appointment details, service history, quotes, invoices, and payment status.
+- Messages you send us by phone, text, email, or through our website contact form.
+
+When you visit our website, we may also collect usage information, such as pages visited, buttons clicked, device or browser type, and how you arrived at the site.
+
+We do not store full payment card numbers ourselves. Online payments are processed by our scheduling and payment provider.
+
+## How we use it
+
+- To schedule, confirm, and provide your service, including drop-off and shuttle service.
+- To send appointment confirmations, reminders, invoices, and receipts.
+- To follow up after your service and to send Rhino Refresh maintenance reminders.
+- To send occasional updates or offers, only where you have agreed to receive them.
+- To respond to your questions and keep records for our business.
+- To understand how the website is used and to improve booking and contact.
+
+## Who we share it with
+
+We do not sell your personal information. We share it only with service providers that help us run our business, such as our scheduling, invoicing, and payment platform (Jobber and its payment processor) and our website analytics providers (Google Analytics and Microsoft Clarity), and only as needed to provide or improve our services, or when required by law.
+
+## Text messages (SMS)
+
+- If you give us your mobile number, we may text you about your appointments, such as confirmations, reminders, schedule changes, and weather updates.
+- By providing your phone number, you agree to receive text messages from Rhino Rides LLC about your appointments. Message and data rates may apply. Message frequency varies. Reply STOP to opt out and HELP for help.
+- You can opt out of text messages at any time by replying STOP, or by calling or emailing us.
+
+## Email
+
+You can unsubscribe from marketing emails at any time using the unsubscribe link in the email or by contacting us. We may still send you messages about your appointments and invoices.
+
+## Photos
+
+We may take photos of your vehicle to document our work. See our [Service & Satisfaction Policy](${SITE}/policies/service-satisfaction) for how we handle photos.
+
+## Cookies and website analytics
+
+Our website uses Google Analytics and Microsoft Clarity to understand how people use the site, such as which pages are visited and which booking or contact buttons are clicked. These services may set cookies or use similar browser storage. We also keep campaign and referring-page details in your browser for the current visit so we can see how people found us.
+
+We do not use advertising cookies to sell your information or to show ads on other websites.
+
+You can block or delete cookies in your browser settings. The site still works if you do.
+
+## Keeping your information safe
+
+We use reasonable measures to protect your information and keep it only as long as needed for our services, our records, and legal requirements.
+
+## Your choices
+
+To see, correct, or ask us to delete the personal information we have about you, contact us. We will respond as required by applicable law.
+
+## Children
+
+Our services are for adults. We do not knowingly collect personal information from children.
+
+## Changes to this policy
+
+We may update this policy from time to time. The "Last updated" date above shows when it last changed.
+
+## Contact
+
+Rhino Rides LLC
+2811 Number 10 Lane, Chesapeake, VA 23323
+Phone: 757.276.1298
+Email: rhinoridesllc@gmail.com
+
+[Back to all policies](${SITE}/policies) · [Terms of Service](${SITE}/terms)
 
 ${links}
 `;

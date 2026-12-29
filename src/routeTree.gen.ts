@@ -13,6 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as PoliciesIndexRouteImport } from './routes/policies/index'
+import { Route as PoliciesBookingCancellationRouteImport } from './routes/policies/booking-cancellation'
+import { Route as PoliciesCeramicCoatingRouteImport } from './routes/policies/ceramic-coating'
+import { Route as PoliciesPrivacyRouteImport } from './routes/policies/privacy'
+import { Route as PoliciesServiceSatisfactionRouteImport } from './routes/policies/service-satisfaction'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +39,55 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PoliciesIndexRoute = PoliciesIndexRouteImport.update({
+  id: '/policies/',
+  path: '/policies/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliciesBookingCancellationRoute =
+  PoliciesBookingCancellationRouteImport.update({
+    id: '/policies/booking-cancellation',
+    path: '/policies/booking-cancellation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PoliciesCeramicCoatingRoute = PoliciesCeramicCoatingRouteImport.update({
+  id: '/policies/ceramic-coating',
+  path: '/policies/ceramic-coating',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliciesPrivacyRoute = PoliciesPrivacyRouteImport.update({
+  id: '/policies/privacy',
+  path: '/policies/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliciesServiceSatisfactionRoute =
+  PoliciesServiceSatisfactionRouteImport.update({
+    id: '/policies/service-satisfaction',
+    path: '/policies/service-satisfaction',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/terms': typeof TermsRoute
+  '/policies/booking-cancellation': typeof PoliciesBookingCancellationRoute
+  '/policies/ceramic-coating': typeof PoliciesCeramicCoatingRoute
+  '/policies/privacy': typeof PoliciesPrivacyRoute
+  '/policies/service-satisfaction': typeof PoliciesServiceSatisfactionRoute
+  '/policies/': typeof PoliciesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/terms': typeof TermsRoute
+  '/policies/booking-cancellation': typeof PoliciesBookingCancellationRoute
+  '/policies/ceramic-coating': typeof PoliciesCeramicCoatingRoute
+  '/policies/privacy': typeof PoliciesPrivacyRoute
+  '/policies/service-satisfaction': typeof PoliciesServiceSatisfactionRoute
+  '/policies': typeof PoliciesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +95,46 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/terms': typeof TermsRoute
+  '/policies/booking-cancellation': typeof PoliciesBookingCancellationRoute
+  '/policies/ceramic-coating': typeof PoliciesCeramicCoatingRoute
+  '/policies/privacy': typeof PoliciesPrivacyRoute
+  '/policies/service-satisfaction': typeof PoliciesServiceSatisfactionRoute
+  '/policies/': typeof PoliciesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/contact' | '/terms'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/terms'
+    | '/policies/booking-cancellation'
+    | '/policies/ceramic-coating'
+    | '/policies/privacy'
+    | '/policies/service-satisfaction'
+    | '/policies/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact' | '/terms'
-  id: '__root__' | '/' | '/about' | '/contact' | '/terms'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/terms'
+    | '/policies/booking-cancellation'
+    | '/policies/ceramic-coating'
+    | '/policies/privacy'
+    | '/policies/service-satisfaction'
+    | '/policies'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/terms'
+    | '/policies/booking-cancellation'
+    | '/policies/ceramic-coating'
+    | '/policies/privacy'
+    | '/policies/service-satisfaction'
+    | '/policies/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +142,11 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   TermsRoute: typeof TermsRoute
+  PoliciesBookingCancellationRoute: typeof PoliciesBookingCancellationRoute
+  PoliciesCeramicCoatingRoute: typeof PoliciesCeramicCoatingRoute
+  PoliciesPrivacyRoute: typeof PoliciesPrivacyRoute
+  PoliciesServiceSatisfactionRoute: typeof PoliciesServiceSatisfactionRoute
+  PoliciesIndexRoute: typeof PoliciesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +179,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/policies/': {
+      id: '/policies/'
+      path: '/policies'
+      fullPath: '/policies/'
+      preLoaderRoute: typeof PoliciesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/policies/booking-cancellation': {
+      id: '/policies/booking-cancellation'
+      path: '/policies/booking-cancellation'
+      fullPath: '/policies/booking-cancellation'
+      preLoaderRoute: typeof PoliciesBookingCancellationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/policies/ceramic-coating': {
+      id: '/policies/ceramic-coating'
+      path: '/policies/ceramic-coating'
+      fullPath: '/policies/ceramic-coating'
+      preLoaderRoute: typeof PoliciesCeramicCoatingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/policies/privacy': {
+      id: '/policies/privacy'
+      path: '/policies/privacy'
+      fullPath: '/policies/privacy'
+      preLoaderRoute: typeof PoliciesPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/policies/service-satisfaction': {
+      id: '/policies/service-satisfaction'
+      path: '/policies/service-satisfaction'
+      fullPath: '/policies/service-satisfaction'
+      preLoaderRoute: typeof PoliciesServiceSatisfactionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +222,11 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   TermsRoute: TermsRoute,
+  PoliciesBookingCancellationRoute: PoliciesBookingCancellationRoute,
+  PoliciesCeramicCoatingRoute: PoliciesCeramicCoatingRoute,
+  PoliciesPrivacyRoute: PoliciesPrivacyRoute,
+  PoliciesServiceSatisfactionRoute: PoliciesServiceSatisfactionRoute,
+  PoliciesIndexRoute: PoliciesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

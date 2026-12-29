@@ -1,9 +1,9 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { a as CERAMIC_POINTS, c as FAQS, d as PACKAGES, g as SIZES, h as REVIEWS, i as AREAS, l as GOOGLE_REVIEWS, m as POLICIES, n as ADDONS, u as HOURS_LINE, v as WORK, y as formatPrice } from "./router-DxG2vT4R.mjs";
-import { n as SiteHeader, t as SiteFooter } from "./site-chrome-DNWqgnGe.mjs";
+import { S as SIZES, T as formatPrice, _ as PACKAGES, b as POLICIES, c as ADDONS, d as CERAMIC_POINTS, g as HOURS_LINE, h as GOOGLE_REVIEWS, m as FAQS, u as AREAS, w as WORK, x as REVIEWS } from "./router-DwWSVjew.mjs";
+import { n as SiteHeader, t as SiteFooter } from "./site-chrome-Bx1YaRB2.mjs";
 import { qt as require_react, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { c as ChevronRight, i as Sparkles, l as ChevronLeft, r as Star } from "../_libs/lucide-react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/routes-CSJ1cVPQ.js
+// node_modules/.nitro/vite/services/ssr/assets/routes-DGfUfsu8.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function prefersReducedMotion() {
@@ -728,16 +728,24 @@ function Home() {
 					className: "scroll-mt-20 border-t border-border py-16",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "mx-auto max-w-3xl px-4",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
-							className: "font-display text-4xl tracking-tight uppercase sm:text-5xl",
-							children: "Booking policies"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
-							className: "mt-8 space-y-3 text-sm",
-							children: POLICIES.map((policy) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
-								className: "border-b border-border pb-3",
-								children: policy
-							}, policy))
-						})]
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								className: "font-display text-4xl tracking-tight uppercase sm:text-5xl",
+								children: "Booking policies"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+								className: "mt-8 space-y-3 text-sm",
+								children: POLICIES.map((policy) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
+									className: "border-b border-border pb-3",
+									children: policy
+								}, policy))
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+								href: "/policies",
+								className: "mt-6 inline-flex text-sm font-semibold text-fg",
+								children: "Read all policies"
+							})
+						]
 					})
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {

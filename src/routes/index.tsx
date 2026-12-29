@@ -330,6 +330,9 @@ function Home() {
                 </li>
               ))}
             </ul>
+            <a href="/policies" className="mt-6 inline-flex text-sm font-semibold text-fg">
+              Read all policies
+            </a>
           </div>
         </section>
 

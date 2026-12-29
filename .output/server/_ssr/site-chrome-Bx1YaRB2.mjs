@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { _ as SOCIALS, f as PHONE_DISPLAY, o as EMAIL, p as PHONE_TEL, s as EMAIL_MAILTO, u as HOURS_LINE } from "./router-DxG2vT4R.mjs";
+import { C as SOCIALS, f as EMAIL, g as HOURS_LINE, p as EMAIL_MAILTO, v as PHONE_DISPLAY, y as PHONE_TEL } from "./router-DwWSVjew.mjs";
 import { qt as require_react, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Phone, s as Menu, t as X } from "../_libs/lucide-react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/site-chrome-DNWqgnGe.js
+// node_modules/.nitro/vite/services/ssr/assets/site-chrome-Bx1YaRB2.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var LINKS = [
@@ -152,7 +152,7 @@ function SiteFooter() {
 						children: HOURS_LINE
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
-						href: "#policies",
+						href: "/policies",
 						className: "mt-4 inline-flex text-sm font-semibold text-fg",
 						children: "Policies"
 					}),
@@ -174,6 +174,11 @@ function SiteFooter() {
 								href: "/terms",
 								className: "text-fg",
 								children: "Terms"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+								href: "/policies/privacy",
+								className: "text-fg",
+								children: "Privacy"
 							})
 						]
 					})

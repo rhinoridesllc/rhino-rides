@@ -21,6 +21,11 @@ Rhino Rides LLC comes to the driveway, the work lot, or an apartment across Hamp
 - [Home](https://rhinoridesllc.com/): packages, prices, and booking
 - [About](https://rhinoridesllc.com/about): who we are
 - [Contact](https://rhinoridesllc.com/contact): phone, email, and hours
-- [Terms](https://rhinoridesllc.com/terms): booking terms
+- [Terms](https://rhinoridesllc.com/terms): terms of service
+- [Policies](https://rhinoridesllc.com/policies): all policies
+- [Booking & Cancellation Policy](https://rhinoridesllc.com/policies/booking-cancellation)
+- [Service & Satisfaction Policy](https://rhinoridesllc.com/policies/service-satisfaction)
+- [Ceramic Coating Warranty & Aftercare](https://rhinoridesllc.com/policies/ceramic-coating)
+- [Privacy Policy](https://rhinoridesllc.com/policies/privacy)
 
 Agents can request these pages with `Accept: text/markdown`.

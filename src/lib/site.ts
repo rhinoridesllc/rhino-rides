@@ -30,7 +30,7 @@ export const ADDRESS = {
 
 export const WORK = [
   { src: "/media/work/toyota.webp", alt: "Gray Toyota Highlander", label: "Exterior" },
-  { src: "/media/work/ram-blue.webp", alt: "Blue Ram in the shop", label: "Exterior" },
+  { src: "/media/work/ram-blue.webp", alt: "Blue Ram", label: "Exterior" },
   { src: "/media/work/ram-red.webp", alt: "Red Ram 1500", label: "Exterior" },
   { src: "/media/work/f150.webp", alt: "Black Ford F-150", label: "Exterior" },
   { src: "/media/work/silverado.webp", alt: "Black Chevrolet Silverado", label: "Exterior" },

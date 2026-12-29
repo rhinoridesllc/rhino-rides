@@ -25,7 +25,12 @@ function maybeTrackPoliciesOrTerms(pathname: string) {
     trackFaqPolicyOpen("/terms");
     return;
   }
-  if (path === "/policies" || path.endsWith("/policies") || window.location.hash === "#policies") {
+  if (
+    path === "/policies" ||
+    path.startsWith("/policies/") ||
+    path.endsWith("/policies") ||
+    window.location.hash === "#policies"
+  ) {
     trackFaqPolicyOpen("/policies");
   }
 }
@@ -74,7 +79,12 @@ export function SiteAnalytics() {
           trackContactClick({ contact_method: "email", cta_location: inferCtaLocation(link) });
           return;
         }
-        if (href === "#policies" || href.endsWith("#policies") || href === "/policies") {
+        if (
+          href === "#policies" ||
+          href.endsWith("#policies") ||
+          href === "/policies" ||
+          href.startsWith("/policies/")
+        ) {
           trackFaqPolicyOpen("/policies");
         }
         if (href === "/terms" || href.endsWith("/terms")) {

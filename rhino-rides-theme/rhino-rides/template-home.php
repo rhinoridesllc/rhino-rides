@@ -255,7 +255,7 @@ $packages = array(
   <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-[1fr_180px]">
     <div class="min-w-0">
       <h2 class="font-display text-4xl tracking-tight uppercase sm:text-5xl">Our story</h2>
-      <p class="mt-4 text-muted">Rhino Rides emerged during the 2019-2020 pandemic threat, evolving from adversity into a mobile detailing experience – now serving Hampton Roads.</p>
+      <p class="mt-4 text-muted">Rhino Rides started in December 2021 as a veteran-owned mobile detailing business. Five years later, we're proud to serve drivers across Hampton Roads, right in their driveway or at our garage in Chesapeake.</p>
       <p class="mt-4 text-muted">With quality as our foundation, we remain steadfast in delivering exceptional detailing services, educating our customers on proper vehicle upkeep, and continuing to provide top-notch experiences.</p>
       <p class="mt-6 font-display text-4xl tracking-wide text-primary uppercase">Charge!</p>
     </div>

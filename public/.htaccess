@@ -1,0 +1,6 @@
+RewriteEngine On
+
+RewriteRule ^coastalmaine(/.*)?$ / [R=301,L]
+
+# Existing /landing redirect
+RewriteRule ^landing/?$ https://rhinoridesllc.com/ [R=301,L]

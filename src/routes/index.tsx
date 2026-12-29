@@ -217,6 +217,9 @@ function Home() {
               <p className="mt-4 text-muted">
                 A hard layer on the paint. Around here it earns its keep against salt, UV, and the yellow dust that sticks every April.
               </p>
+              <p className="mt-2 text-sm text-muted">
+                25% non-refundable deposit to reserve. Balance due when the work is done.
+              </p>
               <ul className="mt-6 space-y-3 text-sm">
                 {CERAMIC_POINTS.map((point) => (
                   <li key={point} className="flex gap-2">
@@ -359,8 +362,7 @@ function Home() {
             <div className="min-w-0">
               <h2 className="font-display text-4xl tracking-tight uppercase sm:text-5xl">Our story</h2>
               <p className="mt-4 text-muted">
-                Rhino Rides emerged during the 2019-2020 pandemic threat, evolving from adversity into a mobile
-                detailing experience – now serving Hampton Roads.
+                Rhino Rides started in December 2021 as a veteran-owned mobile detailing business. Five years later, we're proud to serve drivers across Hampton Roads, right in their driveway or at our garage in Chesapeake.
               </p>
               <p className="mt-4 text-muted">
                 With quality as our foundation, we remain steadfast in delivering exceptional detailing services,

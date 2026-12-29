@@ -30,5 +30,8 @@ export const LEGACY_REDIRECT_PATHS = Object.keys(LEGACY_REDIRECTS);
 export function legacyRedirectTarget(pathname) {
   const path = String(pathname ?? "/");
   const bare = path.length > 1 ? path.replace(/\/+$/, "") : path;
+  if (bare === "/coastalmaine" || bare.startsWith("/coastalmaine/")) {
+    return LEGACY_REDIRECT_TARGET;
+  }
   return LEGACY_REDIRECTS[bare] ?? "";
 }

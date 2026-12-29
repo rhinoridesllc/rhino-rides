@@ -185,14 +185,19 @@ export default defineConfig(({ command, isPreview }) => ({
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.
             serverDir: "./server",
-            routeRules: Object.fromEntries(
-              Object.entries(LEGACY_REDIRECTS).flatMap(([path, target]) =>
-                [path, `${path}/`].map((route) => [
-                  route,
-                  { redirect: { to: target, status: 301 } },
-                ]),
+            routeRules: {
+              ...Object.fromEntries(
+                Object.entries(LEGACY_REDIRECTS).flatMap(([path, target]) =>
+                  [path, `${path}/`].map((route) => [
+                    route,
+                    { redirect: { to: target, status: 301 } },
+                  ]),
+                ),
               ),
-            ),
+              "/coastalmaine": { redirect: { to: "https://rhinoridesllc.com/", status: 301 } },
+              "/coastalmaine/": { redirect: { to: "https://rhinoridesllc.com/", status: 301 } },
+              "/coastalmaine/**": { redirect: { to: "https://rhinoridesllc.com/", status: 301 } },
+            },
           }),
         ]
       : []),

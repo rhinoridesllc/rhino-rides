@@ -441,7 +441,7 @@ function parseLegalSource(source) {
 		blocks
 	};
 }
-// node_modules/.nitro/vite/services/ssr/assets/router-Dce_vX9T.js
+// node_modules/.nitro/vite/services/ssr/assets/router-DCdKXT0_.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -1400,8 +1400,8 @@ function loadGa4() {
 	if (!isLiveGaId("G-ZWP5TM5W9D")) return;
 	if (document.querySelector("script[data-rhino-ga]")) return;
 	window.dataLayer = window.dataLayer || [];
-	window.gtag = function gtag(...args) {
-		window.dataLayer?.push(args);
+	window.gtag = function gtag() {
+		window.dataLayer.push(arguments);
 	};
 	window.gtag("js", /* @__PURE__ */ new Date());
 	window.gtag("config", GA4_MEASUREMENT_ID, { send_page_view: true });
@@ -2452,7 +2452,7 @@ var Route$9 = createRootRoute({
 		] })]
 	})
 });
-var $$splitComponentImporter$8 = () => import("./routes-DF8NCCqs.mjs");
+var $$splitComponentImporter$8 = () => import("./routes-CdlbcPQa.mjs");
 var Route$8 = createFileRoute("/")({
 	component: lazyRouteComponent($$splitComponentImporter$8, "component"),
 	head: () => ({
@@ -2489,7 +2489,7 @@ var Route$8 = createFileRoute("/")({
 		}]
 	})
 });
-var $$splitComponentImporter$7 = () => import("./about-Ccya6kp0.mjs");
+var $$splitComponentImporter$7 = () => import("./about-Ca_wD3Z1.mjs");
 var Route$7 = createFileRoute("/about")({
 	component: lazyRouteComponent($$splitComponentImporter$7, "component"),
 	head: () => ({
@@ -2503,7 +2503,7 @@ var Route$7 = createFileRoute("/about")({
 		}]
 	})
 });
-var $$splitComponentImporter$6 = () => import("./contact-DBvC7n38.mjs");
+var $$splitComponentImporter$6 = () => import("./contact-BYD2_sEA.mjs");
 var Route$6 = createFileRoute("/contact")({
 	component: lazyRouteComponent($$splitComponentImporter$6, "component"),
 	head: () => ({
@@ -2518,7 +2518,7 @@ var Route$6 = createFileRoute("/contact")({
 	})
 });
 var page$5 = LEGAL_PAGES.terms;
-var $$splitComponentImporter$5 = () => import("./terms-BttkJFLt.mjs");
+var $$splitComponentImporter$5 = () => import("./terms-Crt5zIEE.mjs");
 var Route$5 = createFileRoute("/terms")({
 	component: lazyRouteComponent($$splitComponentImporter$5, "component"),
 	head: () => ({
@@ -2533,7 +2533,7 @@ var Route$5 = createFileRoute("/terms")({
 	})
 });
 var page$4 = LEGAL_PAGES.policies;
-var $$splitComponentImporter$4 = () => import("./policies-Br74GgTV.mjs");
+var $$splitComponentImporter$4 = () => import("./policies-4X2WlT22.mjs");
 var Route$4 = createFileRoute("/policies/")({
 	component: lazyRouteComponent($$splitComponentImporter$4, "component"),
 	head: () => ({
@@ -2548,7 +2548,7 @@ var Route$4 = createFileRoute("/policies/")({
 	})
 });
 var page$3 = LEGAL_PAGES["booking-cancellation"];
-var $$splitComponentImporter$3 = () => import("./booking-cancellation-BzFoft7y.mjs");
+var $$splitComponentImporter$3 = () => import("./booking-cancellation-DJqNFN_8.mjs");
 var Route$3 = createFileRoute("/policies/booking-cancellation")({
 	component: lazyRouteComponent($$splitComponentImporter$3, "component"),
 	head: () => ({
@@ -2563,7 +2563,7 @@ var Route$3 = createFileRoute("/policies/booking-cancellation")({
 	})
 });
 var page$2 = LEGAL_PAGES["ceramic-coating"];
-var $$splitComponentImporter$2 = () => import("./ceramic-coating-ByiRq4lT.mjs");
+var $$splitComponentImporter$2 = () => import("./ceramic-coating-D7o9QAUQ.mjs");
 var Route$2 = createFileRoute("/policies/ceramic-coating")({
 	component: lazyRouteComponent($$splitComponentImporter$2, "component"),
 	head: () => ({
@@ -2578,7 +2578,7 @@ var Route$2 = createFileRoute("/policies/ceramic-coating")({
 	})
 });
 var page$1 = LEGAL_PAGES.privacy;
-var $$splitComponentImporter$1 = () => import("./privacy-rdnwC5Es.mjs");
+var $$splitComponentImporter$1 = () => import("./privacy-BZf5Uuf-.mjs");
 var Route$1 = createFileRoute("/policies/privacy")({
 	component: lazyRouteComponent($$splitComponentImporter$1, "component"),
 	head: () => ({
@@ -2593,7 +2593,7 @@ var Route$1 = createFileRoute("/policies/privacy")({
 	})
 });
 var page = LEGAL_PAGES["service-satisfaction"];
-var $$splitComponentImporter = () => import("./service-satisfaction-Cf2QPsq_.mjs");
+var $$splitComponentImporter = () => import("./service-satisfaction-Bhn1M5u5.mjs");
 var Route = createFileRoute("/policies/service-satisfaction")({
 	component: lazyRouteComponent($$splitComponentImporter, "component"),
 	head: () => ({

@@ -1,1 +1,0 @@
-import{k as e,n as t}from"./index-D75b0j50.js";import{t as n}from"./legal-page-kWJvC1Hy.js";var r=e();function i(){return(0,r.jsx)(n,{page:t})}export{i as component};

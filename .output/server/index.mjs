@@ -36,526 +36,526 @@ function isPathInScope(pathname, base) {
 var public_assets_data_default = {
 	"/.htaccess": {
 		"type": "text/plain; charset=utf-8",
-		"etag": "\"9a-2/3R51x368XSUD+n+QSDuoQdsLw\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
-		"size": 154,
+		"etag": "\"147-znrH5uR0Ir2G3zFuTe7Zg5S5/Ng\"",
+		"mtime": "2026-12-30T02:18:51.455Z",
+		"size": 327,
 		"path": "../public/.htaccess"
 	},
 	"/android-chrome-192.png": {
 		"type": "image/png",
 		"etag": "\"3ac1-MqO60yy+U+zoK0YGRWx5NH7L2c4\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.455Z",
 		"size": 15041,
 		"path": "../public/android-chrome-192.png"
 	},
 	"/android-chrome-512.png": {
 		"type": "image/png",
 		"etag": "\"aabc-1Z32Jnpo2FVTQl9QBtHcNI8W2Wg\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.455Z",
 		"size": 43708,
 		"path": "../public/android-chrome-512.png"
 	},
 	"/apple-touch-icon.png": {
 		"type": "image/png",
 		"etag": "\"2f35-G4elOvZH7UN3PmpKHpx0c2FP6Qk\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.455Z",
 		"size": 12085,
 		"path": "../public/apple-touch-icon.png"
 	},
 	"/favicon-16.png": {
 		"type": "image/png",
 		"etag": "\"2f7-of+Cf6k1gU8J3Wv15nhNTukxNkA\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.455Z",
 		"size": 759,
 		"path": "../public/favicon-16.png"
 	},
 	"/favicon-32.png": {
 		"type": "image/png",
 		"etag": "\"761-vC/4AO/d3xEAkn+Tx4uSUW5vsiU\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.455Z",
 		"size": 1889,
 		"path": "../public/favicon-32.png"
 	},
 	"/favicon.ico": {
 		"type": "image/vnd.microsoft.icon",
 		"etag": "\"1714-3c7MF53eGh1SebASOgVQBwMUHcE\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.455Z",
 		"size": 5908,
 		"path": "../public/favicon.ico"
 	},
 	"/googled654f10d88eb6049.html": {
 		"type": "text/html; charset=utf-8",
 		"etag": "\"36-jlm+QGGsHFIMl58XvVh3bE09o1k\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.459Z",
 		"size": 54,
 		"path": "../public/googled654f10d88eb6049.html"
 	},
 	"/llms.txt": {
 		"type": "text/plain; charset=utf-8",
 		"etag": "\"721-ErXkBUfZAfb8c/zr67UDApvJDCQ\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.459Z",
 		"size": 1825,
 		"path": "../public/llms.txt"
 	},
 	"/og.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"d831-+tBR7wKUwqAELhqaebA/H1ilugI\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.459Z",
 		"size": 55345,
 		"path": "../public/og.jpg"
 	},
 	"/robots.txt": {
 		"type": "text/plain; charset=utf-8",
 		"etag": "\"6f-6nZZ84CCHqMzEjJ0Ac+ZwdvzW18\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.459Z",
 		"size": 111,
 		"path": "../public/robots.txt"
 	},
 	"/site.webmanifest": {
 		"type": "application/manifest+json",
 		"etag": "\"1d7-Wn901BJdJXf3bcrU9RU4kzXGmWI\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.459Z",
 		"size": 471,
 		"path": "../public/site.webmanifest"
 	},
 	"/sitemap.xml": {
 		"type": "application/xml",
 		"etag": "\"42e-p5nH8fh1DXwZ1NRiV16XTs/S2Z8\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.459Z",
 		"size": 1070,
 		"path": "../public/sitemap.xml"
 	},
 	"/__grok/icon-180.png": {
 		"type": "image/png",
 		"etag": "\"834-Xk8vfS0DTFn7ggtkfEduWTcNWGE\"",
-		"mtime": "2026-12-30T01:51:45.209Z",
+		"mtime": "2026-12-30T02:18:51.415Z",
 		"size": 2100,
 		"path": "../public/__grok/icon-180.png"
+	},
+	"/assets/about-BQ7b7izj.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"528-0Bgb0O/Blfn+c3ePc7fuX8AWaCk\"",
+		"mtime": "2026-12-30T02:18:50.227Z",
+		"size": 1320,
+		"path": "../public/assets/about-BQ7b7izj.js"
+	},
+	"/assets/booking-cancellation-DSM-XtSQ.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"a6-gPP5XlU0HVSkwjhqHy79oLhJgh8\"",
+		"mtime": "2026-12-30T02:18:50.227Z",
+		"size": 166,
+		"path": "../public/assets/booking-cancellation-DSM-XtSQ.js"
+	},
+	"/assets/ceramic-coating-BRnhY_m0.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"a6-S5c+Xq0C0KZDMChOxV3G57D1Zn4\"",
+		"mtime": "2026-12-30T02:18:50.227Z",
+		"size": 166,
+		"path": "../public/assets/ceramic-coating-BRnhY_m0.js"
+	},
+	"/assets/contact-BI-S4ETT.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"670-wuPEmZLzYqIK/pwsm0jCQyiJFMg\"",
+		"mtime": "2026-12-30T02:18:50.227Z",
+		"size": 1648,
+		"path": "../public/assets/contact-BI-S4ETT.js"
+	},
+	"/assets/index-D75b0j50.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"7c450-xJkrmZ3+om1gdofNVEVWYkzmEHg\"",
+		"mtime": "2026-12-30T02:18:50.227Z",
+		"size": 509008,
+		"path": "../public/assets/index-D75b0j50.js"
+	},
+	"/assets/legal-page-kWJvC1Hy.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"5aa-hMDN7c7SQdPbNFwEUf9ZZY4zFUg\"",
+		"mtime": "2026-12-30T02:18:50.227Z",
+		"size": 1450,
+		"path": "../public/assets/legal-page-kWJvC1Hy.js"
+	},
+	"/assets/policies-Fa96wJFC.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"a6-pQJxyuFkagdy2/k2yrAe3kztpKo\"",
+		"mtime": "2026-12-30T02:18:50.227Z",
+		"size": 166,
+		"path": "../public/assets/policies-Fa96wJFC.js"
+	},
+	"/assets/privacy-D49DrmKd.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"a6-EaITTX6EKiPEi5waGNmtJsx6tzw\"",
+		"mtime": "2026-12-30T02:18:50.227Z",
+		"size": 166,
+		"path": "../public/assets/privacy-D49DrmKd.js"
+	},
+	"/assets/routes-D-b64PGS.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"567d-4w6T7Ul+/pDb7UtcW7y6yO06VzM\"",
+		"mtime": "2026-12-30T02:18:50.227Z",
+		"size": 22141,
+		"path": "../public/assets/routes-D-b64PGS.js"
+	},
+	"/assets/service-satisfaction-CMdPVcBm.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"a1-QLUmlXaUqtlEEtUSnNL7X/PgT60\"",
+		"mtime": "2026-12-30T02:18:50.227Z",
+		"size": 161,
+		"path": "../public/assets/service-satisfaction-CMdPVcBm.js"
+	},
+	"/assets/site-chrome-D2Z-1Ehx.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"2d3f-Wi3LiWgFZyAFdaAwq2A7lqWnuEA\"",
+		"mtime": "2026-12-30T02:18:50.227Z",
+		"size": 11583,
+		"path": "../public/assets/site-chrome-D2Z-1Ehx.js"
+	},
+	"/assets/styles-ktDVsXUk.css": {
+		"type": "text/css; charset=utf-8",
+		"etag": "\"8d86-US3AdFnoroVyN3y0XYfyX87OhzI\"",
+		"mtime": "2026-12-30T02:18:50.227Z",
+		"size": 36230,
+		"path": "../public/assets/styles-ktDVsXUk.css"
+	},
+	"/assets/terms-BEGPHuXw.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"a6-3Sr4N+LSVO4CV6VnGWMYBjwVlgE\"",
+		"mtime": "2026-12-30T02:18:50.227Z",
+		"size": 166,
+		"path": "../public/assets/terms-BEGPHuXw.js"
 	},
 	"/brand/logo-mark.png": {
 		"type": "image/png",
 		"etag": "\"c5dc-dVEP5d6vX8nHaTGdnXkahv9DEiY\"",
-		"mtime": "2026-12-30T01:51:45.217Z",
+		"mtime": "2026-12-30T02:18:51.415Z",
 		"size": 50652,
 		"path": "../public/brand/logo-mark.png"
 	},
 	"/brand/logo-og.png": {
 		"type": "image/png",
 		"etag": "\"cffb-X0raFFtsOsWmC2pDQmkysJOIwps\"",
-		"mtime": "2026-12-30T01:51:45.237Z",
+		"mtime": "2026-12-30T02:18:51.415Z",
 		"size": 53243,
 		"path": "../public/brand/logo-og.png"
 	},
 	"/brand/logo.png": {
 		"type": "image/png",
 		"etag": "\"c5dc-dVEP5d6vX8nHaTGdnXkahv9DEiY\"",
-		"mtime": "2026-12-30T01:51:45.245Z",
+		"mtime": "2026-12-30T02:18:51.419Z",
 		"size": 50652,
 		"path": "../public/brand/logo.png"
 	},
 	"/brand/logo.webp": {
 		"type": "image/webp",
 		"etag": "\"1f00-QvQcoD1DV1bMUJmiusLRPerkVAg\"",
-		"mtime": "2026-12-30T01:51:45.209Z",
+		"mtime": "2026-12-30T02:18:51.415Z",
 		"size": 7936,
 		"path": "../public/brand/logo.webp"
-	},
-	"/assets/about-D3rYgTmq.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"528-ZecW1dmWHPQzBcIEsNuuXXB6oyc\"",
-		"mtime": "2026-12-30T01:51:43.537Z",
-		"size": 1320,
-		"path": "../public/assets/about-D3rYgTmq.js"
-	},
-	"/assets/booking-cancellation-Cyt1j5mg.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"a6-Vs1poIb1i1FynM1sCGT2ckqadbI\"",
-		"mtime": "2026-12-30T01:51:43.537Z",
-		"size": 166,
-		"path": "../public/assets/booking-cancellation-Cyt1j5mg.js"
-	},
-	"/assets/ceramic-coating-BpQRjfY_.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"a6-IPNPX6LiZ9qBMgHo4hGIpCr3LVE\"",
-		"mtime": "2026-12-30T01:51:43.537Z",
-		"size": 166,
-		"path": "../public/assets/ceramic-coating-BpQRjfY_.js"
-	},
-	"/assets/contact-Ck5frS_o.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"670-zGQBQDZJJPLKrw4CussiI0CLo2w\"",
-		"mtime": "2026-12-30T01:51:43.537Z",
-		"size": 1648,
-		"path": "../public/assets/contact-Ck5frS_o.js"
-	},
-	"/assets/index-iPQgewe9.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"7bd78-TFA9lla+KG+6QEY5mPyXQgCagxI\"",
-		"mtime": "2026-12-30T01:51:43.537Z",
-		"size": 507256,
-		"path": "../public/assets/index-iPQgewe9.js"
-	},
-	"/assets/legal-page-Cp7_MUSm.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"5aa-GgFNPjZn/SXRbZLUUse9vCQiXMI\"",
-		"mtime": "2026-12-30T01:51:43.537Z",
-		"size": 1450,
-		"path": "../public/assets/legal-page-Cp7_MUSm.js"
-	},
-	"/assets/policies-DLU-jZUL.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"a6-xMag1difPIrKzjQ6AOciwbNWq0M\"",
-		"mtime": "2026-12-30T01:51:43.537Z",
-		"size": 166,
-		"path": "../public/assets/policies-DLU-jZUL.js"
-	},
-	"/assets/privacy-B9GUxiuM.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"a6-DDXQ/v+daou/ptenT3adl0ElaEc\"",
-		"mtime": "2026-12-30T01:51:43.537Z",
-		"size": 166,
-		"path": "../public/assets/privacy-B9GUxiuM.js"
-	},
-	"/assets/site-chrome-C_n_j11d.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"2d3f-vTFn6WEuCARnU+EsF2IsV7z8hkw\"",
-		"mtime": "2026-12-30T01:51:43.537Z",
-		"size": 11583,
-		"path": "../public/assets/site-chrome-C_n_j11d.js"
-	},
-	"/assets/styles-ktDVsXUk.css": {
-		"type": "text/css; charset=utf-8",
-		"etag": "\"8d86-US3AdFnoroVyN3y0XYfyX87OhzI\"",
-		"mtime": "2026-12-30T01:51:43.537Z",
-		"size": 36230,
-		"path": "../public/assets/styles-ktDVsXUk.css"
-	},
-	"/assets/terms-1o8cDZbj.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"a6-7xj92nVCQLAAQ5giakD+L0akG+4\"",
-		"mtime": "2026-12-30T01:51:43.537Z",
-		"size": 166,
-		"path": "../public/assets/terms-1o8cDZbj.js"
 	},
 	"/media/armor-shine.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"64b45-/kSnBiBiZXKzrK4SJP0rcP5W2J4\"",
-		"mtime": "2026-12-30T01:51:45.217Z",
+		"mtime": "2026-12-30T02:18:51.415Z",
 		"size": 412485,
 		"path": "../public/media/armor-shine.jpg"
 	},
 	"/media/cabin-comfort.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"79ec7-FWV6EykdvId1K+WonbHxtG6O4iY\"",
-		"mtime": "2026-12-30T01:51:45.209Z",
+		"mtime": "2026-12-30T02:18:51.415Z",
 		"size": 499399,
 		"path": "../public/media/cabin-comfort.jpg"
 	},
 	"/media/ceramic.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"38e4c-fTAWehyulT2m4RCm/y1yzw4svhQ\"",
-		"mtime": "2026-12-30T01:51:45.213Z",
+		"mtime": "2026-12-30T02:18:51.419Z",
 		"size": 233036,
 		"path": "../public/media/ceramic.jpg"
 	},
 	"/media/cybertruck.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"59053-OyfegkoBwFVtLinDSi1JHl9JJQc\"",
-		"mtime": "2026-12-30T01:51:45.213Z",
+		"mtime": "2026-12-30T02:18:51.419Z",
 		"size": 364627,
 		"path": "../public/media/cybertruck.jpg"
+	},
+	"/media/hero-poster.jpg": {
+		"type": "image/jpeg",
+		"etag": "\"3c24b-0X22SpQngrrNeadRq/WQ7pi1Bfc\"",
+		"mtime": "2026-12-30T02:18:51.423Z",
+		"size": 246347,
+		"path": "../public/media/hero-poster.jpg"
 	},
 	"/media/rhino-refresh.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"761fe-w5UU7OcfckEjAR1DYfcCEIN/9xI\"",
-		"mtime": "2026-12-30T01:51:45.217Z",
+		"mtime": "2026-12-30T02:18:51.427Z",
 		"size": 483838,
 		"path": "../public/media/rhino-refresh.jpg"
 	},
 	"/.well-known/mcp/server-card.json": {
 		"type": "application/json",
 		"etag": "\"60b-Bz7bdltgf6EwYKXSR6p1FbN37lk\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.455Z",
 		"size": 1547,
 		"path": "../public/.well-known/mcp/server-card.json"
 	},
 	"/__grok/install/styles.css": {
 		"type": "text/css; charset=utf-8",
 		"etag": "\"1a3d-VUsWOMAheo1/P30EqU5qaIkyvIQ\"",
-		"mtime": "2026-12-30T01:51:45.209Z",
+		"mtime": "2026-12-30T02:18:51.415Z",
 		"size": 6717,
 		"path": "../public/__grok/install/styles.css"
 	},
 	"/media/areas/chesapeake.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"1beda-Laxkhov6c+Em8/BGUpzKcPDcUow\"",
-		"mtime": "2026-12-30T01:51:45.209Z",
+		"mtime": "2026-12-30T02:18:51.415Z",
 		"size": 114394,
 		"path": "../public/media/areas/chesapeake.jpg"
 	},
 	"/media/areas/hampton.jpeg": {
 		"type": "image/jpeg",
 		"etag": "\"687f-tzfGjMPMDeOHVhM4nHNcDW+1QIg\"",
-		"mtime": "2026-12-30T01:51:45.245Z",
+		"mtime": "2026-12-30T02:18:51.431Z",
 		"size": 26751,
 		"path": "../public/media/areas/hampton.jpeg"
 	},
 	"/media/areas/norfolk.jpeg": {
 		"type": "image/jpeg",
 		"etag": "\"a47c-VYV7o+lKpLAjsqJMvu0FY3DtbzE\"",
-		"mtime": "2026-12-30T01:51:45.237Z",
+		"mtime": "2026-12-30T02:18:51.431Z",
 		"size": 42108,
 		"path": "../public/media/areas/norfolk.jpeg"
 	},
 	"/media/areas/north-carolina.jpeg": {
 		"type": "image/jpeg",
 		"etag": "\"15b5d-Vw5g9+DZg8vtiL6yorJuqjxi++U\"",
-		"mtime": "2026-12-30T01:51:45.237Z",
+		"mtime": "2026-12-30T02:18:51.431Z",
 		"size": 88925,
 		"path": "../public/media/areas/north-carolina.jpeg"
-	},
-	"/media/areas/vet-owned.png": {
-		"type": "image/png",
-		"etag": "\"6b31-3KNJ7KgK+I2N/CUJhbpCLMSvnv0\"",
-		"mtime": "2026-12-30T01:51:45.237Z",
-		"size": 27441,
-		"path": "../public/media/areas/vet-owned.png"
 	},
 	"/media/areas/portsmouth.jpeg": {
 		"type": "image/jpeg",
 		"etag": "\"afa3-cdCw6pdjZDMjMYMDjnG3sp6mIRo\"",
-		"mtime": "2026-12-30T01:51:45.237Z",
+		"mtime": "2026-12-30T02:18:51.435Z",
 		"size": 44963,
 		"path": "../public/media/areas/portsmouth.jpeg"
 	},
-	"/assets/routes-CbzaYSWi.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"567d-NYHOP0gXXe6yBop6TBnhUxL5VOY\"",
-		"mtime": "2026-12-30T01:51:43.537Z",
-		"size": 22141,
-		"path": "../public/assets/routes-CbzaYSWi.js"
-	},
-	"/media/hero-poster.jpg": {
-		"type": "image/jpeg",
-		"etag": "\"3c24b-0X22SpQngrrNeadRq/WQ7pi1Bfc\"",
-		"mtime": "2026-12-30T01:51:45.213Z",
-		"size": 246347,
-		"path": "../public/media/hero-poster.jpg"
-	},
-	"/assets/service-satisfaction-Bt9omLbn.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"a1-SOc5cLsQssol1lVH9LbZ5PRHUHY\"",
-		"mtime": "2026-12-30T01:51:43.537Z",
-		"size": 161,
-		"path": "../public/assets/service-satisfaction-Bt9omLbn.js"
+	"/media/areas/vet-owned.png": {
+		"type": "image/png",
+		"etag": "\"6b31-3KNJ7KgK+I2N/CUJhbpCLMSvnv0\"",
+		"mtime": "2026-12-30T02:18:51.435Z",
+		"size": 27441,
+		"path": "../public/media/areas/vet-owned.png"
 	},
 	"/media/interior.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"a3e35-O47d24BjAhkMabL6qgaoGl08xf0\"",
-		"mtime": "2026-12-30T01:51:45.213Z",
+		"mtime": "2026-12-30T02:18:51.423Z",
 		"size": 671285,
 		"path": "../public/media/interior.jpg"
 	},
 	"/media/rhino-recharge.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"9b0ea-6NpdaX4w/8xSriircL5ev+C96F8\"",
-		"mtime": "2026-12-30T01:51:45.217Z",
+		"mtime": "2026-12-30T02:18:51.423Z",
 		"size": 635114,
 		"path": "../public/media/rhino-recharge.jpg"
 	},
 	"/media/rhino-reset.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"92ce1-Fhy550EizujL+qTv5OFG0db/pZs\"",
-		"mtime": "2026-12-30T01:51:45.233Z",
+		"mtime": "2026-12-30T02:18:51.431Z",
 		"size": 601313,
 		"path": "../public/media/rhino-reset.jpg"
 	},
 	"/media/areas/vet.jpg": {
 		"type": "image/jpeg",
 		"etag": "\"281b0-/F3NUebawdL0fcWiq0BUn/IGZ74\"",
-		"mtime": "2026-12-30T01:51:45.237Z",
+		"mtime": "2026-12-30T02:18:51.431Z",
 		"size": 164272,
 		"path": "../public/media/areas/vet.jpg"
 	},
 	"/media/areas/virginia-beach.webp": {
 		"type": "image/webp",
 		"etag": "\"fce6-diUo9Ge46WYIjTOe0rXsI3RfvZc\"",
-		"mtime": "2026-12-30T01:51:45.237Z",
+		"mtime": "2026-12-30T02:18:51.435Z",
 		"size": 64742,
 		"path": "../public/media/areas/virginia-beach.webp"
 	},
 	"/media/work/acura.webp": {
 		"type": "image/webp",
 		"etag": "\"59b4a-eAV+UO3FwLaRkRKJW/S0cHwxt10\"",
-		"mtime": "2026-12-30T01:51:45.209Z",
+		"mtime": "2026-12-30T02:18:51.415Z",
 		"size": 367434,
 		"path": "../public/media/work/acura.webp"
 	},
 	"/media/work/corvette-black.webp": {
 		"type": "image/webp",
 		"etag": "\"3459e-EpEgBtn7IMkc6IlmVFf88aQcuBU\"",
-		"mtime": "2026-12-30T01:51:45.245Z",
+		"mtime": "2026-12-30T02:18:51.447Z",
 		"size": 214430,
 		"path": "../public/media/work/corvette-black.webp"
 	},
 	"/media/work/corvette-silver.webp": {
 		"type": "image/webp",
 		"etag": "\"39ec4-Q6Sg41OGQXSoRZDhuCezehO/GT8\"",
-		"mtime": "2026-12-30T01:51:45.237Z",
+		"mtime": "2026-12-30T02:18:51.435Z",
 		"size": 237252,
 		"path": "../public/media/work/corvette-silver.webp"
-	},
-	"/media/work/explorer-interior.webp": {
-		"type": "image/webp",
-		"etag": "\"35e4a-fellSHhpGuZ+w/yxwM810kpfivM\"",
-		"mtime": "2026-12-30T01:51:45.237Z",
-		"size": 220746,
-		"path": "../public/media/work/explorer-interior.webp"
 	},
 	"/media/work/f150.webp": {
 		"type": "image/webp",
 		"etag": "\"2ebda-x+Nq7Q0FF3o/sQ0g8plI5F5zDGI\"",
-		"mtime": "2026-12-30T01:51:45.237Z",
+		"mtime": "2026-12-30T02:18:51.447Z",
 		"size": 191450,
 		"path": "../public/media/work/f150.webp"
+	},
+	"/media/work/explorer-interior.webp": {
+		"type": "image/webp",
+		"etag": "\"35e4a-fellSHhpGuZ+w/yxwM810kpfivM\"",
+		"mtime": "2026-12-30T02:18:51.435Z",
+		"size": 220746,
+		"path": "../public/media/work/explorer-interior.webp"
 	},
 	"/media/work/ford-interior.webp": {
 		"type": "image/webp",
 		"etag": "\"22190-UXDx5IN/UQiRpdK56TICvqQB/OA\"",
-		"mtime": "2026-12-30T01:51:45.237Z",
+		"mtime": "2026-12-30T02:18:51.447Z",
 		"size": 139664,
 		"path": "../public/media/work/ford-interior.webp"
-	},
-	"/media/work/lucid.webp": {
-		"type": "image/webp",
-		"etag": "\"62f14-1jFKY/mynal7jm6Q+OyegaEYooM\"",
-		"mtime": "2026-12-30T01:51:45.237Z",
-		"size": 405268,
-		"path": "../public/media/work/lucid.webp"
 	},
 	"/media/work/ram-blue.webp": {
 		"type": "image/webp",
 		"etag": "\"27ab2-rztP014yBwQ8WIEaevvMiowfJ1s\"",
-		"mtime": "2026-12-30T01:51:45.245Z",
+		"mtime": "2026-12-30T02:18:51.447Z",
 		"size": 162482,
 		"path": "../public/media/work/ram-blue.webp"
+	},
+	"/media/work/lucid.webp": {
+		"type": "image/webp",
+		"etag": "\"62f14-1jFKY/mynal7jm6Q+OyegaEYooM\"",
+		"mtime": "2026-12-30T02:18:51.447Z",
+		"size": 405268,
+		"path": "../public/media/work/lucid.webp"
 	},
 	"/media/work/ram-red.webp": {
 		"type": "image/webp",
 		"etag": "\"4f72e-k92IEuzK83m63q5aqChw+Pkoxew\"",
-		"mtime": "2026-12-30T01:51:45.245Z",
+		"mtime": "2026-12-30T02:18:51.447Z",
 		"size": 325422,
 		"path": "../public/media/work/ram-red.webp"
-	},
-	"/media/work/subaru-rear.webp": {
-		"type": "image/webp",
-		"etag": "\"1627e-GH9shIviEeDTIosAEKXkZZlCks0\"",
-		"mtime": "2026-12-30T01:51:45.245Z",
-		"size": 90750,
-		"path": "../public/media/work/subaru-rear.webp"
-	},
-	"/media/work/toyota-interior.webp": {
-		"type": "image/webp",
-		"etag": "\"1a114-NB/1ZuH9Njdu/gr+JVwcYAy04Rc\"",
-		"mtime": "2026-12-30T01:51:45.245Z",
-		"size": 106772,
-		"path": "../public/media/work/toyota-interior.webp"
-	},
-	"/media/work/toyota.webp": {
-		"type": "image/webp",
-		"etag": "\"306cc-yJ7xL78tX++4y1cJhUcaUNDGu+c\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
-		"size": 198348,
-		"path": "../public/media/work/toyota.webp"
-	},
-	"/media/work/urus.webp": {
-		"type": "image/webp",
-		"etag": "\"61018-Gv5XSGSG6fnFnLEYeEpCHZZqUA4\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
-		"size": 397336,
-		"path": "../public/media/work/urus.webp"
-	},
-	"/media/work/volvo.webp": {
-		"type": "image/webp",
-		"etag": "\"36156-2108JxGXGL5+Bdz5A77SWnWSPjY\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
-		"size": 221526,
-		"path": "../public/media/work/volvo.webp"
-	},
-	"/__grok/install/assets/homescreen/glass-puzzle.svg": {
-		"type": "image/svg+xml",
-		"etag": "\"713-AP2wG8KChAGjse1Fn+f/+vDN+sQ\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
-		"size": 1811,
-		"path": "../public/__grok/install/assets/homescreen/glass-puzzle.svg"
-	},
-	"/media/work/subaru-front.webp": {
-		"type": "image/webp",
-		"etag": "\"2af22-civEJdnmz44YTduIQEbBP5UGK7I\"",
-		"mtime": "2026-12-30T01:51:45.245Z",
-		"size": 175906,
-		"path": "../public/media/work/subaru-front.webp"
 	},
 	"/media/work/ram-white.webp": {
 		"type": "image/webp",
 		"etag": "\"41f5a-qJ3/OFM9yh8nXkbCYTnasTvkOOc\"",
-		"mtime": "2026-12-30T01:51:45.245Z",
+		"mtime": "2026-12-30T02:18:51.451Z",
 		"size": 270170,
 		"path": "../public/media/work/ram-white.webp"
 	},
 	"/media/work/silverado.webp": {
 		"type": "image/webp",
 		"etag": "\"366fa-3w4sMh9B6DC0YiAyg9m1NCuzY3U\"",
-		"mtime": "2026-12-30T01:51:45.245Z",
+		"mtime": "2026-12-30T02:18:51.451Z",
 		"size": 222970,
 		"path": "../public/media/work/silverado.webp"
 	},
-	"/__grok/install/assets/homescreen/glass-share.svg": {
+	"/media/work/subaru-front.webp": {
+		"type": "image/webp",
+		"etag": "\"2af22-civEJdnmz44YTduIQEbBP5UGK7I\"",
+		"mtime": "2026-12-30T02:18:51.451Z",
+		"size": 175906,
+		"path": "../public/media/work/subaru-front.webp"
+	},
+	"/media/work/subaru-rear.webp": {
+		"type": "image/webp",
+		"etag": "\"1627e-GH9shIviEeDTIosAEKXkZZlCks0\"",
+		"mtime": "2026-12-30T02:18:51.451Z",
+		"size": 90750,
+		"path": "../public/media/work/subaru-rear.webp"
+	},
+	"/media/work/toyota-interior.webp": {
+		"type": "image/webp",
+		"etag": "\"1a114-NB/1ZuH9Njdu/gr+JVwcYAy04Rc\"",
+		"mtime": "2026-12-30T02:18:51.451Z",
+		"size": 106772,
+		"path": "../public/media/work/toyota-interior.webp"
+	},
+	"/media/work/toyota.webp": {
+		"type": "image/webp",
+		"etag": "\"306cc-yJ7xL78tX++4y1cJhUcaUNDGu+c\"",
+		"mtime": "2026-12-30T02:18:51.455Z",
+		"size": 198348,
+		"path": "../public/media/work/toyota.webp"
+	},
+	"/media/work/urus.webp": {
+		"type": "image/webp",
+		"etag": "\"61018-Gv5XSGSG6fnFnLEYeEpCHZZqUA4\"",
+		"mtime": "2026-12-30T02:18:51.451Z",
+		"size": 397336,
+		"path": "../public/media/work/urus.webp"
+	},
+	"/media/work/volvo.webp": {
+		"type": "image/webp",
+		"etag": "\"36156-2108JxGXGL5+Bdz5A77SWnWSPjY\"",
+		"mtime": "2026-12-30T02:18:51.455Z",
+		"size": 221526,
+		"path": "../public/media/work/volvo.webp"
+	},
+	"/__grok/install/assets/homescreen/glass-puzzle.svg": {
 		"type": "image/svg+xml",
-		"etag": "\"954-jb3ATcKjqgMOYrA/4w1v21j0Jvg\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
-		"size": 2388,
-		"path": "../public/__grok/install/assets/homescreen/glass-share.svg"
+		"etag": "\"713-AP2wG8KChAGjse1Fn+f/+vDN+sQ\"",
+		"mtime": "2026-12-30T02:18:51.459Z",
+		"size": 1811,
+		"path": "../public/__grok/install/assets/homescreen/glass-puzzle.svg"
 	},
 	"/__grok/install/assets/homescreen/logo-grok.svg": {
 		"type": "image/svg+xml",
 		"etag": "\"423-5mXO+yh9KW40jM3to5JlWPhxNK8\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.459Z",
 		"size": 1059,
 		"path": "../public/__grok/install/assets/homescreen/logo-grok.svg"
 	},
 	"/__grok/install/assets/homescreen/ob-ipad.png": {
 		"type": "image/png",
 		"etag": "\"18dd3-wlRwrpmBImStuiu+4poVz7ANin4\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.459Z",
 		"size": 101843,
 		"path": "../public/__grok/install/assets/homescreen/ob-ipad.png"
+	},
+	"/__grok/install/assets/homescreen/glass-share.svg": {
+		"type": "image/svg+xml",
+		"etag": "\"954-jb3ATcKjqgMOYrA/4w1v21j0Jvg\"",
+		"mtime": "2026-12-30T02:18:51.455Z",
+		"size": 2388,
+		"path": "../public/__grok/install/assets/homescreen/glass-share.svg"
 	},
 	"/media/hero-bg.webm": {
 		"type": "video/webm",
 		"etag": "\"360ec3-Dyw//S7g9F5A5HWD6TsUWvfYgjI\"",
-		"mtime": "2026-12-30T01:51:45.213Z",
+		"mtime": "2026-12-30T02:18:51.419Z",
 		"size": 3542723,
 		"path": "../public/media/hero-bg.webm"
-	},
-	"/__grok/install/assets/homescreen/plus.svg": {
-		"type": "image/svg+xml",
-		"etag": "\"961-sSBPunx/13vbMNAlPxb7UeO3l3A\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
-		"size": 2401,
-		"path": "../public/__grok/install/assets/homescreen/plus.svg"
 	},
 	"/__grok/install/assets/homescreen/ob-phone.png": {
 		"type": "image/png",
 		"etag": "\"194bc-oZradWHIHO68q2glHU0Gk5ttpWA\"",
-		"mtime": "2026-12-30T01:51:45.249Z",
+		"mtime": "2026-12-30T02:18:51.459Z",
 		"size": 103612,
 		"path": "../public/__grok/install/assets/homescreen/ob-phone.png"
+	},
+	"/__grok/install/assets/homescreen/plus.svg": {
+		"type": "image/svg+xml",
+		"etag": "\"961-sSBPunx/13vbMNAlPxb7UeO3l3A\"",
+		"mtime": "2026-12-30T02:18:51.459Z",
+		"size": 2401,
+		"path": "../public/__grok/install/assets/homescreen/plus.svg"
 	},
 	"/media/hero-bg.mp4": {
 		"type": "video/mp4",
 		"etag": "\"660c92-tBMh2aD2AwSOE6O13rMeK7QYHGE\"",
-		"mtime": "2026-12-30T01:51:45.217Z",
+		"mtime": "2026-12-30T02:18:51.423Z",
 		"size": 6687890,
 		"path": "../public/media/hero-bg.mp4"
 	}
@@ -1302,6 +1302,22 @@ async function agentRoutes(event, next) {
 	}
 	return next();
 }
+// server/middleware/canonical-host.ts
+function requestHost$1(event) {
+	return event.req.headers.get("x-forwarded-host") ?? event.req.headers.get("host") ?? event.url.host;
+}
+/** Production: one 301 from www.rhinoridesllc.com to the same path on the bare domain. */
+function canonicalHost(event, next) {
+	if ((requestHost$1(event).split(",")[0]?.trim().split(":")[0]?.toLowerCase() ?? "") !== "www.rhinoridesllc.com") return next();
+	const location = `https://rhinoridesllc.com${event.url.pathname}${event.url.search}`;
+	return new Response("Moved Permanently", {
+		status: 301,
+		headers: {
+			location,
+			"content-type": "text/plain; charset=utf-8"
+		}
+	});
+}
 // scripts/install-page.html?raw
 var install_page_default = "<!DOCTYPE html>\n<html lang=\"en\" class=\"device-desktop\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta\n      name=\"viewport\"\n      content=\"width=device-width, initial-scale=1, viewport-fit=cover\"\n    />\n    <meta name=\"color-scheme\" content=\"dark\" />\n    <meta name=\"theme-color\" content=\"#000000\" />\n    <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"{{APP_NAME}}\" />\n    <title>Add {{APP_NAME}} to your Home Screen</title>\n    <link rel=\"manifest\" href=\"/__grok/manifest.webmanifest\" />\n    <link rel=\"apple-touch-icon\" href=\"/__grok/icon-180.png\" />\n    <link rel=\"stylesheet\" href=\"/__grok/install/styles.css\" />\n    <script>\n      (function () {\n        var ua = navigator.userAgent || \"\";\n        var touch = navigator.maxTouchPoints || 0;\n        var isiPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && touch > 1);\n        var isiPhone = /iPhone|iPod/.test(ua);\n        var isIOS = isiPhone || isiPad;\n        var isAndroid = /Android/i.test(ua);\n        var isAndroidPhone = isAndroid && /Mobile/i.test(ua);\n        var isAndroidTablet = isAndroid && !/Mobile/i.test(ua);\n        var minSide = Math.min(screen.width || 0, screen.height || 0);\n        var maxSide = Math.max(screen.width || 0, screen.height || 0);\n\n        var type = \"desktop\";\n        if (isiPhone) type = \"phone\";\n        else if (isiPad || isAndroidTablet) type = \"tablet\";\n        else if (isAndroidPhone) type = \"phone\";\n        else if (touch > 0 && minSide > 0 && minSide <= 500) type = \"phone\";\n        else if (touch > 0 && minSide > 500 && maxSide <= 1400) type = \"tablet\";\n\n        var iosMajor = null;\n        var osToken = null;\n        var safariToken = null;\n        var iphoneOs = ua.match(/iPhone OS (\\d+)[._]/);\n        var ipadOs = ua.match(/CPU OS (\\d+)[._](\\d+) like Mac OS X/);\n        var safariVer = ua.match(/Version\\/(\\d+)[._]/);\n        if (iphoneOs) osToken = parseInt(iphoneOs[1], 10);\n        else if (ipadOs) osToken = parseInt(ipadOs[1], 10);\n        if (isIOS && safariVer) safariToken = parseInt(safariVer[1], 10);\n        if (osToken != null || safariToken != null) {\n          iosMajor = Math.max(osToken || 0, safariToken || 0);\n        }\n\n        var root = document.documentElement;\n        var classes = [\"device-\" + type];\n        if (iosMajor != null) {\n          root.dataset.ios = String(iosMajor);\n          classes.push(iosMajor >= 27 ? \"ios-27-plus\" : \"ios-below-27\");\n        }\n        root.className = classes.join(\" \");\n      })();\n    <\/script>\n  </head>\n  <body>\n    <div class=\"page\">\n      <header class=\"powered\" aria-label=\"Powered by Grok\">\n        <span class=\"powered-by\">Powered by</span>\n        <span class=\"powered-brand\">\n          <img\n            class=\"grok-logo\"\n            src=\"/__grok/install/assets/homescreen/logo-grok.svg\"\n            width=\"14\"\n            height=\"14\"\n            alt=\"\"\n          />\n          <span class=\"powered-grok\">Grok</span>\n        </span>\n      </header>\n\n      <main class=\"content\">\n        <div class=\"ob\" aria-hidden=\"true\">\n          <img\n            class=\"ob-img ob-phone\"\n            src=\"/__grok/install/assets/homescreen/ob-phone.png\"\n            width=\"338\"\n            height=\"294\"\n            alt=\"\"\n          />\n          <img\n            class=\"ob-img ob-ipad\"\n            src=\"/__grok/install/assets/homescreen/ob-ipad.png\"\n            width=\"634\"\n            height=\"294\"\n            alt=\"\"\n          />\n        </div>\n\n        <section class=\"copy\">\n          <h1>Add {{APP_NAME}} to your&nbsp;Home&nbsp;Screen</h1>\n\n          <div class=\"steps\">\n            <p class=\"step step-tap step-ios27\">\n              <span class=\"muted\">Tap</span>\n              <span class=\"glass glass--icon\" aria-hidden=\"true\">\n                <img src=\"/__grok/install/assets/homescreen/glass-puzzle.svg\" width=\"24\" height=\"24\" alt=\"\" />\n              </span>\n              <span class=\"muted loc loc-phone\">in the bottom bar, then</span>\n              <span class=\"muted loc loc-ipad\">in the tool bar, then</span>\n              <span class=\"glass glass--icon\" aria-hidden=\"true\">\n                <img src=\"/__grok/install/assets/homescreen/glass-share.svg\" width=\"24\" height=\"24\" alt=\"\" />\n              </span>\n            </p>\n\n            <p class=\"step step-tap step-ios-legacy\">\n              <span class=\"muted\">Tap</span>\n              <span class=\"glass glass--icon\" aria-hidden=\"true\">\n                <img src=\"/__grok/install/assets/homescreen/glass-share.svg\" width=\"24\" height=\"24\" alt=\"\" />\n              </span>\n              <span class=\"muted loc loc-phone\">in the bottom bar</span>\n              <span class=\"muted loc loc-ipad\">in the tool bar</span>\n            </p>\n\n            <p class=\"step step-select\">\n              <span class=\"muted\">Select</span>\n              <span class=\"add-label\">\n                <img\n                  class=\"plus-icon\"\n                  src=\"/__grok/install/assets/homescreen/plus.svg\"\n                  width=\"16\"\n                  height=\"16\"\n                  alt=\"\"\n                />\n                <span class=\"add-text\">Add to Home Screen</span>\n              </span>\n            </p>\n          </div>\n        </section>\n      </main>\n\n      <main class=\"content content-desktop\">\n        <section class=\"copy\">\n          <h1>Open this link on your iPhone&nbsp;or&nbsp;iPad</h1>\n          <p class=\"desktop-note\">\n            This page shows how to add {{APP_NAME}} to an iOS Home Screen.\n          </p>\n          <a class=\"desktop-open\" href=\"{{APP_URL}}\">Open {{APP_NAME}}</a>\n        </section>\n      </main>\n    </div>\n  </body>\n</html>\n";
 // \0virtual:grok-og-identity
@@ -1749,17 +1765,18 @@ var LEGACY_REDIRECTS = Object.fromEntries([
 		"/hamptonroads",
 		"/hamptonroads-ceramic",
 		"/hamptonroads-services",
-		"/hamptonroads-contactus",
 		"/hamptonroadsextra",
 		"/careers",
 		"/services",
 		"/gallery",
 		"/blog",
 		"/education",
-		"/landing"
+		"/landing",
+		"/home"
 	].map((path) => [path, LEGACY_REDIRECT_TARGET]),
 	["/about-us", "/about"],
 	["/contact-us", "/contact"],
+	["/hamptonroads-contactus", "/contact"],
 	["/terms-and-conditions", "/terms"]
 ]);
 Object.keys(LEGACY_REDIRECTS);
@@ -1782,6 +1799,29 @@ function legacyRedirects(event, next) {
 			location: target,
 			"content-type": "text/plain; charset=utf-8"
 		}
+	});
+}
+// server/middleware/wordpress-404.ts
+var PREFIXES = [
+	"/author",
+	"/category",
+	"/tag",
+	"/wp-json",
+	"/wp-content",
+	"/wp-admin",
+	"/feed",
+	"/why-use-a-grit-guard"
+];
+function isGoneWordPressPath(pathname) {
+	const bare = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+	return PREFIXES.some((prefix) => bare === prefix || bare.startsWith(`${prefix}/`));
+}
+/** These old WordPress paths stay missing. Answer 404 before a trailing-slash redirect. */
+function wordpress404(event, next) {
+	if (!isGoneWordPressPath(event.url.pathname)) return next();
+	return new Response("Not Found", {
+		status: 404,
+		headers: { "content-type": "text/plain; charset=utf-8" }
 	});
 }
 // #nitro/virtual/routing
@@ -1836,7 +1876,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $6 = [{
 		name: "redirect",
-		route: "/hamptonroads-contactus",
+		route: "/hamptonroadsextra",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1844,7 +1884,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $7 = [{
 		name: "redirect",
-		route: "/hamptonroads-contactus/",
+		route: "/hamptonroadsextra/",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1852,7 +1892,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $8 = [{
 		name: "redirect",
-		route: "/hamptonroadsextra",
+		route: "/careers",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1860,7 +1900,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $9 = [{
 		name: "redirect",
-		route: "/hamptonroadsextra/",
+		route: "/careers/",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1868,7 +1908,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $10 = [{
 		name: "redirect",
-		route: "/careers",
+		route: "/services",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1876,7 +1916,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $11 = [{
 		name: "redirect",
-		route: "/careers/",
+		route: "/services/",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1884,7 +1924,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $12 = [{
 		name: "redirect",
-		route: "/services",
+		route: "/gallery",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1892,7 +1932,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $13 = [{
 		name: "redirect",
-		route: "/services/",
+		route: "/gallery/",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1900,7 +1940,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $14 = [{
 		name: "redirect",
-		route: "/gallery",
+		route: "/blog",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1908,7 +1948,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $15 = [{
 		name: "redirect",
-		route: "/gallery/",
+		route: "/blog/",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1916,7 +1956,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $16 = [{
 		name: "redirect",
-		route: "/blog",
+		route: "/education",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1924,7 +1964,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $17 = [{
 		name: "redirect",
-		route: "/blog/",
+		route: "/education/",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1932,7 +1972,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $18 = [{
 		name: "redirect",
-		route: "/education",
+		route: "/landing",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1940,7 +1980,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $19 = [{
 		name: "redirect",
-		route: "/education/",
+		route: "/landing/",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1948,7 +1988,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $20 = [{
 		name: "redirect",
-		route: "/landing",
+		route: "/home",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1956,7 +1996,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $21 = [{
 		name: "redirect",
-		route: "/landing/",
+		route: "/home/",
 		handler: redirect,
 		options: {
 			"to": "https://rhinoridesllc.com/",
@@ -1996,13 +2036,29 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		}
 	}], $26 = [{
 		name: "redirect",
+		route: "/hamptonroads-contactus",
+		handler: redirect,
+		options: {
+			"to": "/contact",
+			"status": 301
+		}
+	}], $27 = [{
+		name: "redirect",
+		route: "/hamptonroads-contactus/",
+		handler: redirect,
+		options: {
+			"to": "/contact",
+			"status": 301
+		}
+	}], $28 = [{
+		name: "redirect",
 		route: "/terms-and-conditions",
 		handler: redirect,
 		options: {
 			"to": "/terms",
 			"status": 301
 		}
-	}], $27 = [{
+	}], $29 = [{
 		name: "redirect",
 		route: "/terms-and-conditions/",
 		handler: redirect,
@@ -2010,7 +2066,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 			"to": "/terms",
 			"status": 301
 		}
-	}], $28 = [{
+	}], $30 = [{
 		name: "redirect",
 		route: "/coastalmaine",
 		handler: redirect,
@@ -2018,7 +2074,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 			"to": "https://rhinoridesllc.com/",
 			"status": 301
 		}
-	}], $29 = [{
+	}], $31 = [{
 		name: "redirect",
 		route: "/coastalmaine/",
 		handler: redirect,
@@ -2026,7 +2082,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 			"to": "https://rhinoridesllc.com/",
 			"status": 301
 		}
-	}], $30 = [{
+	}], $32 = [{
 		name: "redirect",
 		route: "/coastalmaine/**",
 		handler: redirect,
@@ -2035,7 +2091,7 @@ var findRouteRules = /* @__PURE__ */ (() => {
 			"status": 301,
 			"_redirectStripBase": "/coastalmaine"
 		}
-	}], $31 = [{
+	}], $33 = [{
 		name: "headers",
 		route: "/assets/**",
 		handler: headers,
@@ -2053,28 +2109,28 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		} else if (p === "/hamptonroads-services") {
 			r.unshift({ data: $4 });
 			r.unshift({ data: $5 });
-		} else if (p === "/hamptonroads-contactus") {
+		} else if (p === "/hamptonroadsextra") {
 			r.unshift({ data: $6 });
 			r.unshift({ data: $7 });
-		} else if (p === "/hamptonroadsextra") {
+		} else if (p === "/careers") {
 			r.unshift({ data: $8 });
 			r.unshift({ data: $9 });
-		} else if (p === "/careers") {
+		} else if (p === "/services") {
 			r.unshift({ data: $10 });
 			r.unshift({ data: $11 });
-		} else if (p === "/services") {
+		} else if (p === "/gallery") {
 			r.unshift({ data: $12 });
 			r.unshift({ data: $13 });
-		} else if (p === "/gallery") {
+		} else if (p === "/blog") {
 			r.unshift({ data: $14 });
 			r.unshift({ data: $15 });
-		} else if (p === "/blog") {
+		} else if (p === "/education") {
 			r.unshift({ data: $16 });
 			r.unshift({ data: $17 });
-		} else if (p === "/education") {
+		} else if (p === "/landing") {
 			r.unshift({ data: $18 });
 			r.unshift({ data: $19 });
-		} else if (p === "/landing") {
+		} else if (p === "/home") {
 			r.unshift({ data: $20 });
 			r.unshift({ data: $21 });
 		} else if (p === "/about-us") {
@@ -2083,21 +2139,24 @@ var findRouteRules = /* @__PURE__ */ (() => {
 		} else if (p === "/contact-us") {
 			r.unshift({ data: $24 });
 			r.unshift({ data: $25 });
-		} else if (p === "/terms-and-conditions") {
+		} else if (p === "/hamptonroads-contactus") {
 			r.unshift({ data: $26 });
 			r.unshift({ data: $27 });
-		} else if (p === "/coastalmaine") {
+		} else if (p === "/terms-and-conditions") {
 			r.unshift({ data: $28 });
 			r.unshift({ data: $29 });
+		} else if (p === "/coastalmaine") {
+			r.unshift({ data: $30 });
+			r.unshift({ data: $31 });
 		}
 		let s = p.split("/");
 		if (s.length > 1) {
 			if (s[1] === "coastalmaine") r.unshift({
-				data: $30,
+				data: $32,
 				params: { "_": s.slice(2).join("/") }
 			});
 			else if (s[1] === "assets") r.unshift({
-				data: $31,
+				data: $33,
 				params: { "_": s.slice(2).join("/") }
 			});
 		}
@@ -2120,8 +2179,10 @@ var findRoute = /* @__PURE__ */ (() => {
 var globalMiddleware = [
 	toEventHandler(static_default),
 	toEventHandler(agentRoutes),
+	toEventHandler(canonicalHost),
 	toEventHandler(grokPwaMiddleware),
-	toEventHandler(legacyRedirects)
+	toEventHandler(legacyRedirects),
+	toEventHandler(wordpress404)
 ].filter(Boolean);
 // node_modules/nitro/dist/runtime/internal/error/prod.mjs
 var errorHandler = (error, event) => {

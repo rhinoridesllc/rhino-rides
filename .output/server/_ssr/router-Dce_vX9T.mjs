@@ -441,7 +441,7 @@ function parseLegalSource(source) {
 		blocks
 	};
 }
-// node_modules/.nitro/vite/services/ssr/assets/router-BiDtXUI1.js
+// node_modules/.nitro/vite/services/ssr/assets/router-Dce_vX9T.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -454,6 +454,16 @@ var __exportAll = (all, no_symbols) => {
 	if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
 	return target;
 };
+function NotFoundPage() {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
+		className: "flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Not Found" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+			href: "/",
+			className: "font-semibold underline",
+			children: "Back to the homepage"
+		})]
+	});
+}
 var FALLBACK_MESSAGE = "An unexpected error occurred. Try reloading the page.";
 function errorMessage(error) {
 	if (error instanceof Error && error.message) return error.message;
@@ -2216,6 +2226,74 @@ var localBusinessJsonLd = {
 		}
 	]
 };
+var sharedGraph = localBusinessJsonLd["@graph"].slice(0, 3);
+var PAGE_WEBPAGES = {
+	"/terms": {
+		url: `${SITE}/terms`,
+		name: "Terms of Service | Rhino Rides"
+	},
+	"/policies": {
+		url: `${SITE}/policies`,
+		name: "Policies | Rhino Rides"
+	},
+	"/policies/booking-cancellation": {
+		url: `${SITE}/policies/booking-cancellation`,
+		name: "Booking & Cancellation Policy | Rhino Rides"
+	},
+	"/policies/service-satisfaction": {
+		url: `${SITE}/policies/service-satisfaction`,
+		name: "Service & Satisfaction Policy | Rhino Rides"
+	},
+	"/policies/ceramic-coating": {
+		url: `${SITE}/policies/ceramic-coating`,
+		name: "Ceramic Coating Warranty & Aftercare | Rhino Rides"
+	},
+	"/policies/privacy": {
+		url: `${SITE}/policies/privacy`,
+		name: "Privacy Policy | Rhino Rides"
+	}
+};
+function pagePath(pathname) {
+	const path = pathname.split("?")[0] || "/";
+	if (path.length > 1) return path.replace(/\/+$/, "");
+	return "/";
+}
+function jsonLdForPath(pathname, notFound = false) {
+	if (notFound) return {
+		"@context": "https://schema.org",
+		"@graph": sharedGraph
+	};
+	const path = pagePath(pathname);
+	if (path === "/") return {
+		"@context": "https://schema.org",
+		"@graph": localBusinessJsonLd["@graph"].slice(0, 5)
+	};
+	if (path === "/contact") return {
+		"@context": "https://schema.org",
+		"@graph": [...sharedGraph, localBusinessJsonLd["@graph"][5]]
+	};
+	if (path === "/about") return {
+		"@context": "https://schema.org",
+		"@graph": [...sharedGraph, localBusinessJsonLd["@graph"][6]]
+	};
+	const page = PAGE_WEBPAGES[path];
+	if (!page) return {
+		"@context": "https://schema.org",
+		"@graph": sharedGraph
+	};
+	return {
+		"@context": "https://schema.org",
+		"@graph": [...sharedGraph, {
+			"@type": "WebPage",
+			"@id": `${page.url}#webpage`,
+			url: page.url,
+			name: page.name,
+			isPartOf: { "@id": WEBSITE_ID },
+			about: { "@id": BUSINESS_ID },
+			inLanguage: "en-US"
+		}]
+	};
+}
 /** Inline bootstrap so in-browser agents see registerTool in the first HTML response. */
 function webMcpBootstrap() {
 	const catalog = PACKAGES.map((pkg) => ({
@@ -2288,74 +2366,78 @@ else register();
 }
 var styles_default = "/assets/styles-ktDVsXUk.css";
 var Route$9 = createRootRoute({
-	head: () => ({
-		meta: [
-			{ charSet: "utf-8" },
-			{
-				name: "viewport",
-				content: "width=device-width, initial-scale=1"
-			},
-			{ title: "Mobile Auto Detailing & Ceramic Coating in Chesapeake, VA | Rhino Rides" },
-			{
-				name: "description",
-				content: "Rhino Rides Mobile Auto Detailing and Ceramic Coating in Chesapeake, VA. Calls every day, 8 am-8 pm. Detailing Saturday & Sunday, 8 am-8 pm. Call 757.276.1298."
-			},
-			{
-				name: "theme-color",
-				content: "#0a0a0a"
-			}
-		],
-		links: [
-			{
-				rel: "icon",
-				href: "/favicon.ico",
-				sizes: "16x16 32x32 48x48",
-				type: "image/x-icon"
-			},
-			{
-				rel: "icon",
-				type: "image/png",
-				sizes: "32x32",
-				href: "/favicon-32.png"
-			},
-			{
-				rel: "icon",
-				type: "image/png",
-				sizes: "16x16",
-				href: "/favicon-16.png"
-			},
-			{
-				rel: "apple-touch-icon",
-				sizes: "180x180",
-				href: "/apple-touch-icon.png"
-			},
-			{
-				rel: "manifest",
-				href: "/site.webmanifest"
-			},
-			{
-				rel: "stylesheet",
-				href: styles_default
-			},
-			{
-				rel: "preconnect",
-				href: "https://fonts.googleapis.com"
-			},
-			{
-				rel: "preconnect",
-				href: "https://fonts.gstatic.com",
-				crossOrigin: "anonymous"
-			},
-			{
-				rel: "stylesheet",
-				href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap"
-			}
-		],
-		scripts: [{
-			type: "application/ld+json",
-			children: JSON.stringify(localBusinessJsonLd)
-		}, { children: webMcpBootstrap() }]
-	}),
+	head: ({ matches }) => {
+		const notFound = matches.some((match) => match.status === "notFound" || match._notFound);
+		const pathname = matches[matches.length - 1]?.pathname ?? "/";
+		return {
+			meta: [
+				{ charSet: "utf-8" },
+				{
+					name: "viewport",
+					content: "width=device-width, initial-scale=1"
+				},
+				{ title: notFound ? "Page Not Found | Rhino Rides" : "Mobile Auto Detailing & Ceramic Coating in Chesapeake, VA | Rhino Rides" },
+				{
+					name: "description",
+					content: "Rhino Rides Mobile Auto Detailing and Ceramic Coating in Chesapeake, VA. Calls every day, 8 am-8 pm. Detailing Saturday & Sunday, 8 am-8 pm. Call 757.276.1298."
+				},
+				{
+					name: "theme-color",
+					content: "#0a0a0a"
+				}
+			],
+			links: [
+				{
+					rel: "icon",
+					href: "/favicon.ico",
+					sizes: "16x16 32x32 48x48",
+					type: "image/x-icon"
+				},
+				{
+					rel: "icon",
+					type: "image/png",
+					sizes: "32x32",
+					href: "/favicon-32.png"
+				},
+				{
+					rel: "icon",
+					type: "image/png",
+					sizes: "16x16",
+					href: "/favicon-16.png"
+				},
+				{
+					rel: "apple-touch-icon",
+					sizes: "180x180",
+					href: "/apple-touch-icon.png"
+				},
+				{
+					rel: "manifest",
+					href: "/site.webmanifest"
+				},
+				{
+					rel: "stylesheet",
+					href: styles_default
+				},
+				{
+					rel: "preconnect",
+					href: "https://fonts.googleapis.com"
+				},
+				{
+					rel: "preconnect",
+					href: "https://fonts.gstatic.com",
+					crossOrigin: "anonymous"
+				},
+				{
+					rel: "stylesheet",
+					href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Oswald:wght@500;600;700&display=swap"
+				}
+			],
+			scripts: [{
+				type: "application/ld+json",
+				children: JSON.stringify(jsonLdForPath(pathname, notFound))
+			}, { children: webMcpBootstrap() }]
+		};
+	},
 	component: () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("html", {
 		lang: "en",
 		suppressHydrationWarning: true,
@@ -2370,7 +2452,7 @@ var Route$9 = createRootRoute({
 		] })]
 	})
 });
-var $$splitComponentImporter$8 = () => import("./routes-BSSGcK1V.mjs");
+var $$splitComponentImporter$8 = () => import("./routes-DF8NCCqs.mjs");
 var Route$8 = createFileRoute("/")({
 	component: lazyRouteComponent($$splitComponentImporter$8, "component"),
 	head: () => ({
@@ -2378,7 +2460,7 @@ var Route$8 = createFileRoute("/")({
 			{ title: "Mobile Auto Detailing & Ceramic Coating in Chesapeake, VA | Rhino Rides" },
 			{
 				name: "description",
-				content: "Rhino Rides Mobile Auto Detailing and Ceramic Coating in Chesapeake, VA. Calls every day, 8 am-8 pm. Detailing Saturday & Sunday, 8 am-8 pm. Call 757.276.1298."
+				content: "Veteran-owned mobile auto detailing and ceramic coating in Chesapeake, VA and across Hampton Roads. We come to your driveway or work lot. Call 757.276.1298."
 			},
 			{
 				property: "og:title",
@@ -2407,7 +2489,7 @@ var Route$8 = createFileRoute("/")({
 		}]
 	})
 });
-var $$splitComponentImporter$7 = () => import("./about-Fx3k68w9.mjs");
+var $$splitComponentImporter$7 = () => import("./about-Ccya6kp0.mjs");
 var Route$7 = createFileRoute("/about")({
 	component: lazyRouteComponent($$splitComponentImporter$7, "component"),
 	head: () => ({
@@ -2421,7 +2503,7 @@ var Route$7 = createFileRoute("/about")({
 		}]
 	})
 });
-var $$splitComponentImporter$6 = () => import("./contact-79Aj-CCY.mjs");
+var $$splitComponentImporter$6 = () => import("./contact-DBvC7n38.mjs");
 var Route$6 = createFileRoute("/contact")({
 	component: lazyRouteComponent($$splitComponentImporter$6, "component"),
 	head: () => ({
@@ -2436,7 +2518,7 @@ var Route$6 = createFileRoute("/contact")({
 	})
 });
 var page$5 = LEGAL_PAGES.terms;
-var $$splitComponentImporter$5 = () => import("./terms--_N8fUGB.mjs");
+var $$splitComponentImporter$5 = () => import("./terms-BttkJFLt.mjs");
 var Route$5 = createFileRoute("/terms")({
 	component: lazyRouteComponent($$splitComponentImporter$5, "component"),
 	head: () => ({
@@ -2451,7 +2533,7 @@ var Route$5 = createFileRoute("/terms")({
 	})
 });
 var page$4 = LEGAL_PAGES.policies;
-var $$splitComponentImporter$4 = () => import("./policies-B-D5aDOj.mjs");
+var $$splitComponentImporter$4 = () => import("./policies-Br74GgTV.mjs");
 var Route$4 = createFileRoute("/policies/")({
 	component: lazyRouteComponent($$splitComponentImporter$4, "component"),
 	head: () => ({
@@ -2466,7 +2548,7 @@ var Route$4 = createFileRoute("/policies/")({
 	})
 });
 var page$3 = LEGAL_PAGES["booking-cancellation"];
-var $$splitComponentImporter$3 = () => import("./booking-cancellation-B4SleHXZ.mjs");
+var $$splitComponentImporter$3 = () => import("./booking-cancellation-BzFoft7y.mjs");
 var Route$3 = createFileRoute("/policies/booking-cancellation")({
 	component: lazyRouteComponent($$splitComponentImporter$3, "component"),
 	head: () => ({
@@ -2481,7 +2563,7 @@ var Route$3 = createFileRoute("/policies/booking-cancellation")({
 	})
 });
 var page$2 = LEGAL_PAGES["ceramic-coating"];
-var $$splitComponentImporter$2 = () => import("./ceramic-coating-CferKZOp.mjs");
+var $$splitComponentImporter$2 = () => import("./ceramic-coating-ByiRq4lT.mjs");
 var Route$2 = createFileRoute("/policies/ceramic-coating")({
 	component: lazyRouteComponent($$splitComponentImporter$2, "component"),
 	head: () => ({
@@ -2496,7 +2578,7 @@ var Route$2 = createFileRoute("/policies/ceramic-coating")({
 	})
 });
 var page$1 = LEGAL_PAGES.privacy;
-var $$splitComponentImporter$1 = () => import("./privacy-BB25KY0V.mjs");
+var $$splitComponentImporter$1 = () => import("./privacy-rdnwC5Es.mjs");
 var Route$1 = createFileRoute("/policies/privacy")({
 	component: lazyRouteComponent($$splitComponentImporter$1, "component"),
 	head: () => ({
@@ -2511,7 +2593,7 @@ var Route$1 = createFileRoute("/policies/privacy")({
 	})
 });
 var page = LEGAL_PAGES["service-satisfaction"];
-var $$splitComponentImporter = () => import("./service-satisfaction-j74Y_9kP.mjs");
+var $$splitComponentImporter = () => import("./service-satisfaction-Cf2QPsq_.mjs");
 var Route = createFileRoute("/policies/service-satisfaction")({
 	component: lazyRouteComponent($$splitComponentImporter, "component"),
 	head: () => ({
@@ -2583,7 +2665,8 @@ function getRouter() {
 	return createRouter({
 		routeTree,
 		rewrite: previewPathRewrite(),
-		defaultErrorComponent: AppErrorComponent
+		defaultErrorComponent: AppErrorComponent,
+		defaultNotFoundComponent: NotFoundPage
 	});
 }
 export { SOCIALS as C, parseLegalSource as E, SIZES as S, formatPrice as T, PACKAGES as _, page$3 as a, POLICIES as b, ADDONS as c, CERAMIC_POINTS as d, EMAIL as f, HOURS_LINE as g, GOOGLE_REVIEWS as h, page$2 as i, ADDRESS as l, FAQS as m, page as n, page$4 as o, EMAIL_MAILTO as p, page$1 as r, page$5 as s, router_exports as t, AREAS as u, PHONE_DISPLAY as v, WORK as w, REVIEWS as x, PHONE_TEL as y };

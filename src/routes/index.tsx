@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Rhino Rides Mobile Auto Detailing and Ceramic Coating in Chesapeake, VA. Calls every day, 8 am-8 pm. Detailing Saturday & Sunday, 8 am-8 pm. Call 757.276.1298.",
+          "Veteran-owned mobile auto detailing and ceramic coating in Chesapeake, VA and across Hampton Roads. We come to your driveway or work lot. Call 757.276.1298.",
       },
       { property: "og:title", content: "Mobile Auto Detailing & Ceramic Coating in Chesapeake, VA | Rhino Rides" },
       {

@@ -186,3 +186,78 @@ export const localBusinessJsonLd = {
     },
   ],
 };
+
+const sharedGraph = localBusinessJsonLd["@graph"].slice(0, 3);
+
+const PAGE_WEBPAGES: Record<string, { url: string; name: string }> = {
+  "/terms": { url: `${SITE}/terms`, name: "Terms of Service | Rhino Rides" },
+  "/policies": { url: `${SITE}/policies`, name: "Policies | Rhino Rides" },
+  "/policies/booking-cancellation": {
+    url: `${SITE}/policies/booking-cancellation`,
+    name: "Booking & Cancellation Policy | Rhino Rides",
+  },
+  "/policies/service-satisfaction": {
+    url: `${SITE}/policies/service-satisfaction`,
+    name: "Service & Satisfaction Policy | Rhino Rides",
+  },
+  "/policies/ceramic-coating": {
+    url: `${SITE}/policies/ceramic-coating`,
+    name: "Ceramic Coating Warranty & Aftercare | Rhino Rides",
+  },
+  "/policies/privacy": { url: `${SITE}/policies/privacy`, name: "Privacy Policy | Rhino Rides" },
+};
+
+function pagePath(pathname: string) {
+  const path = pathname.split("?")[0] || "/";
+  if (path.length > 1) return path.replace(/\/+$/, "");
+  return "/";
+}
+
+export function jsonLdForPath(pathname: string, notFound = false) {
+  if (notFound) {
+    return { "@context": "https://schema.org", "@graph": sharedGraph };
+  }
+
+  const path = pagePath(pathname);
+  if (path === "/") {
+    return {
+      "@context": "https://schema.org",
+      "@graph": localBusinessJsonLd["@graph"].slice(0, 5),
+    };
+  }
+
+  if (path === "/contact") {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [...sharedGraph, localBusinessJsonLd["@graph"][5]],
+    };
+  }
+
+  if (path === "/about") {
+    return {
+      "@context": "https://schema.org",
+      "@graph": [...sharedGraph, localBusinessJsonLd["@graph"][6]],
+    };
+  }
+
+  const page = PAGE_WEBPAGES[path];
+  if (!page) {
+    return { "@context": "https://schema.org", "@graph": sharedGraph };
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      ...sharedGraph,
+      {
+        "@type": "WebPage",
+        "@id": `${page.url}#webpage`,
+        url: page.url,
+        name: page.name,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": BUSINESS_ID },
+        inLanguage: "en-US",
+      },
+    ],
+  };
+}

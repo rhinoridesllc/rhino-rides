@@ -1,1 +1,0 @@
-import{a as e,k as t}from"./index-iPQgewe9.js";import{t as n}from"./legal-page-Cp7_MUSm.js";var r=t();function i(){return(0,r.jsx)(n,{page:e})}export{i as component};

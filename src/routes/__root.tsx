@@ -3,18 +3,25 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { QuickQuoteWidget } from "@/components/quick-quote-widget";
 import { SiteAnalytics } from "@/components/site-analytics";
-import { localBusinessJsonLd } from "@/lib/seo";
+import { jsonLdForPath } from "@/lib/seo";
 import { webMcpBootstrap } from "@/lib/webmcp";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "Rhino Rides";
 
 export const Route = createRootRoute({
-  head: () => ({
+  head: ({ matches }) => {
+    const notFound = matches.some((match) => match.status === "notFound" || match._notFound);
+    const pathname = matches[matches.length - 1]?.pathname ?? "/";
+    return {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Mobile Auto Detailing & Ceramic Coating in Chesapeake, VA | Rhino Rides" },
+      {
+        title: notFound
+          ? "Page Not Found | Rhino Rides"
+          : "Mobile Auto Detailing & Ceramic Coating in Chesapeake, VA | Rhino Rides",
+      },
       {
         name: "description",
         content:
@@ -37,10 +44,11 @@ export const Route = createRootRoute({
       },
     ],
     scripts: [
-      { type: "application/ld+json", children: JSON.stringify(localBusinessJsonLd) },
+      { type: "application/ld+json", children: JSON.stringify(jsonLdForPath(pathname, notFound)) },
       { children: webMcpBootstrap() },
     ],
-  }),
+    };
+  },
   component: () => (
     <html lang="en" suppressHydrationWarning>
       <head>

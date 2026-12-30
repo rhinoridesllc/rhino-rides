@@ -4,3 +4,7 @@ RewriteRule ^coastalmaine(/.*)?$ / [R=301,L]
 
 # Existing /landing redirect
 RewriteRule ^landing/?$ https://rhinoridesllc.com/ [R=301,L]
+RewriteRule ^home/?$ https://rhinoridesllc.com/ [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^www\.rhinoridesllc\.com$ [NC]
+RewriteRule ^(.*)$ https://rhinoridesllc.com/$1 [R=301,L]

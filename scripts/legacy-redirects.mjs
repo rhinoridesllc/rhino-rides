@@ -5,7 +5,6 @@ const HOME = [
   "/hamptonroads",
   "/hamptonroads-ceramic",
   "/hamptonroads-services",
-  "/hamptonroads-contactus",
   "/hamptonroadsextra",
   "/careers",
   "/services",
@@ -13,6 +12,7 @@ const HOME = [
   "/blog",
   "/education",
   "/landing",
+  "/home",
 ];
 
 /** pathname -> absolute or site path */
@@ -20,6 +20,7 @@ export const LEGACY_REDIRECTS = Object.fromEntries([
   ...HOME.map((path) => [path, LEGACY_REDIRECT_TARGET]),
   ["/about-us", "/about"],
   ["/contact-us", "/contact"],
+  ["/hamptonroads-contactus", "/contact"],
   ["/terms-and-conditions", "/terms"],
 ]);
 

@@ -1,8 +1,8 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { C as SOCIALS, f as EMAIL, g as HOURS_LINE, p as EMAIL_MAILTO, v as PHONE_DISPLAY, y as PHONE_TEL } from "./router-BiDtXUI1.mjs";
+import { C as SOCIALS, f as EMAIL, g as HOURS_LINE, p as EMAIL_MAILTO, v as PHONE_DISPLAY, y as PHONE_TEL } from "./router-Dce_vX9T.mjs";
 import { qt as require_react, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { c as Menu, l as Instagram, n as X, o as Phone, t as Youtube, u as Facebook } from "../_libs/lucide-react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/site-chrome-CXp9PLjB.js
+// node_modules/.nitro/vite/services/ssr/assets/site-chrome-DOdWXeED.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function isHomePath(pathname = window.location.pathname) {

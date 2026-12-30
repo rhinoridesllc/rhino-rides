@@ -1,7 +1,7 @@
-import { n as SiteHeader, t as SiteFooter } from "./site-chrome-CXp9PLjB.mjs";
-import { g as HOURS_LINE } from "./router-BiDtXUI1.mjs";
+import { n as SiteHeader, t as SiteFooter } from "./site-chrome-DOdWXeED.mjs";
+import { g as HOURS_LINE } from "./router-Dce_vX9T.mjs";
 import { x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-// node_modules/.nitro/vite/services/ssr/assets/about-Fx3k68w9.js
+// node_modules/.nitro/vite/services/ssr/assets/about-Ccya6kp0.js
 var import_jsx_runtime = require_jsx_runtime();
 function AboutPage() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {

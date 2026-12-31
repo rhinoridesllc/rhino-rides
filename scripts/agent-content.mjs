@@ -7,7 +7,7 @@ export const business = {
   email: "rhinoridesllc@gmail.com",
   hours: "Calls every day, 8 am-8 pm. Detailing Saturday & Sunday, 8 am-8 pm.",
   address: "2811 Number 10 Lane, Chesapeake, VA 23323",
-  areas: "Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, and portions of North Carolina",
+  areas: "Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, Suffolk, and portions of North Carolina",
   tagline: "Detailed. Convenient. Professional.",
 };
 
@@ -110,7 +110,7 @@ These Terms of Service apply when you book or receive services from Rhino Rides 
 
 ## 1. Who we are
 
-Rhino Rides LLC is a veteran-owned mobile auto detailing and ceramic coating business based in Chesapeake, Virginia. We serve Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, and portions of North Carolina. We come to your driveway, work lot, or apartment lot. You can also drop your vehicle off at our garage in Chesapeake.
+Rhino Rides LLC is a veteran-owned mobile auto detailing and ceramic coating business based in Chesapeake, Virginia. We serve Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, Suffolk, and portions of North Carolina. We come to your driveway, work lot, or apartment lot. You can also drop your vehicle off at our garage in Chesapeake.
 
 ## 2. Our policies
 
@@ -215,7 +215,7 @@ ${links}
 ## Booking
 
 - You can request an appointment through the booking forms on our website, by phone, or by email. We confirm every request with you before it is scheduled.
-- Please send the service address when you book. We serve Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, and portions of North Carolina, and we will confirm we can reach you.
+- Please send the service address when you book. We serve Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, Suffolk, and portions of North Carolina, and we will confirm we can reach you.
 - Please tell us when you book about anything that takes extra time, such as heavy sand, pet hair, stains, or odors, so the time on the schedule is honest.
 - We take calls every day, 8 am to 8 pm. Detailing appointments are currently on Saturdays and Sundays, 8 am to 8 pm.
 

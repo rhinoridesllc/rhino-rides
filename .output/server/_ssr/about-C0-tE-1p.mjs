@@ -1,7 +1,7 @@
-import { n as SiteHeader, t as SiteFooter } from "./site-chrome-PoUgm89K.mjs";
-import { g as HOURS_LINE } from "./router-DCdKXT0_.mjs";
+import { n as SiteHeader, t as SiteFooter } from "./site-chrome-D49cVKNF.mjs";
+import { g as HOURS_LINE } from "./router-BwQ-0vu2.mjs";
 import { x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-// node_modules/.nitro/vite/services/ssr/assets/about-Ca_wD3Z1.js
+// node_modules/.nitro/vite/services/ssr/assets/about-C0-tE-1p.js
 var import_jsx_runtime = require_jsx_runtime();
 function AboutPage() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -29,7 +29,7 @@ function AboutPage() {
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 						className: "mt-4 text-muted",
-						children: ["Service covers Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, and portions of North Carolina. ", HOURS_LINE]
+						children: ["Service covers Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, Suffolk, and portions of North Carolina. ", HOURS_LINE]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "mt-6 text-sm font-semibold tracking-widest text-muted uppercase",

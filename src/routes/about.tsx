@@ -31,7 +31,7 @@ function AboutPage() {
           We come to the driveway, the work lot, or an apartment while you are on shift, at the yard, or home with the kids. You can also drop the car at our garage in Chesapeake. We shuttle both ways.
         </p>
         <p className="mt-4 text-muted">
-          Service covers Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, and portions of North Carolina. {HOURS_LINE}
+          Service covers Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, Suffolk, and portions of North Carolina. {HOURS_LINE}
         </p>
         <p className="mt-6 text-sm font-semibold tracking-widest text-muted uppercase">Detailed. Convenient. Professional.</p>
       </main>

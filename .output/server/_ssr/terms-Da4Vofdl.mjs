@@ -1,7 +1,7 @@
-import { s as page$5 } from "./router-DCdKXT0_.mjs";
-import { t as LegalPageView } from "./legal-page-D-EX5aRG.mjs";
+import { s as page$5 } from "./router-BwQ-0vu2.mjs";
+import { t as LegalPageView } from "./legal-page-DIZvQKXu.mjs";
 import { x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-// node_modules/.nitro/vite/services/ssr/assets/terms-Crt5zIEE.js
+// node_modules/.nitro/vite/services/ssr/assets/terms-Da4Vofdl.js
 var import_jsx_runtime = require_jsx_runtime();
 function TermsPage() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LegalPageView, { page: page$5 });

@@ -1,9 +1,9 @@
 import { i as __toESM } from "../_runtime.mjs";
-import { n as SiteHeader, r as scrollToHash, t as SiteFooter } from "./site-chrome-PoUgm89K.mjs";
-import { S as SIZES, T as formatPrice, _ as PACKAGES, b as POLICIES, c as ADDONS, d as CERAMIC_POINTS, g as HOURS_LINE, h as GOOGLE_REVIEWS, m as FAQS, u as AREAS, w as WORK, x as REVIEWS } from "./router-DCdKXT0_.mjs";
+import { n as SiteHeader, r as scrollToHash, t as SiteFooter } from "./site-chrome-D49cVKNF.mjs";
+import { S as SIZES, T as formatPrice, _ as PACKAGES, b as POLICIES, c as ADDONS, d as CERAMIC_POINTS, g as HOURS_LINE, h as GOOGLE_REVIEWS, m as FAQS, u as AREAS, w as WORK, x as REVIEWS } from "./router-BwQ-0vu2.mjs";
 import { qt as require_react, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Sparkles, d as ChevronRight, f as ChevronLeft, i as Star } from "../_libs/lucide-react.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/routes-CdlbcPQa.js
+// node_modules/.nitro/vite/services/ssr/assets/routes-BSWNYP6b.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function prefersReducedMotion() {

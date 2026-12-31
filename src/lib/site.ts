@@ -100,7 +100,7 @@ export const REVIEWS = [
 export const FAQS = [
   {
     q: "Where do you come to the car?",
-    a: "Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, and portions of North Carolina. Home, work, or an apartment lot. Send the address when you book and we will confirm we can reach it.",
+    a: "Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, Suffolk, and portions of North Carolina. Home, work, or an apartment lot. Send the address when you book and we will confirm we can reach it.",
   },
   {
     q: "How do I pick a vehicle size?",

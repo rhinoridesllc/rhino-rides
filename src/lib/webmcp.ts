@@ -17,7 +17,7 @@ export function webMcpBootstrap(): string {
     emailMailto: EMAIL_MAILTO,
     hours: HOURS_LINE,
     website: "https://rhinoridesllc.com/",
-    areas: ["Chesapeake", "Virginia Beach", "Norfolk", "Portsmouth", "Hampton", "Portions of North Carolina"],
+    areas: ["Chesapeake", "Virginia Beach", "Norfolk", "Portsmouth", "Hampton", "Suffolk", "Portions of North Carolina"],
   };
 
   return `(function(){

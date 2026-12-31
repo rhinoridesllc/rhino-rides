@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Veteran-owned mobile detailing and ceramic coating in Chesapeake, Virginia Beach, Norfolk, Portsmouth, and Hampton.",
+          "Veteran-owned mobile detailing and ceramic coating in Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, and Suffolk.",
       },
       { property: "og:url", content: "https://rhinoridesllc.com/" },
       { property: "og:image", content: "https://rhinoridesllc.com/brand/logo-og.png" },

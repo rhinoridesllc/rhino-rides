@@ -130,6 +130,7 @@ export const localBusinessJsonLd = {
         { "@type": "City", name: "Norfolk" },
         { "@type": "City", name: "Portsmouth" },
         { "@type": "City", name: "Hampton" },
+        { "@type": "City", name: "Suffolk" },
         { "@type": "AdministrativeArea", name: "North Carolina" },
       ],
       hasOfferCatalog: {

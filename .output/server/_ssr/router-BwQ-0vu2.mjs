@@ -2,7 +2,7 @@ import { i as __toESM } from "../_runtime.mjs";
 import { _ as lazyRouteComponent, b as useRouter, d as Scripts, f as HeadContent, g as Outlet, h as createRouter, p as useRouterState, qt as require_react, v as createFileRoute, x as require_jsx_runtime, y as createRootRoute } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as X, o as Phone, r as TriangleAlert, s as MessageCircle } from "../_libs/lucide-react.mjs";
 import { a as union, i as string, n as number, r as object, t as literal } from "../_libs/zod.mjs";
-// node_modules/.nitro/vite/services/ssr/assets/legal-pages-DW91wWQy.js
+// node_modules/.nitro/vite/services/ssr/assets/legal-pages-DLsnlIJp.js
 var LEGAL_PAGES = {
 	terms: {
 		id: "terms",
@@ -18,7 +18,7 @@ These Terms of Service apply when you book or receive services from Rhino Rides 
 
 ## 1. Who we are
 
-Rhino Rides LLC is a veteran-owned mobile auto detailing and ceramic coating business based in Chesapeake, Virginia. We serve Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, and portions of North Carolina. We come to your driveway, work lot, or apartment lot. You can also drop your vehicle off at our garage in Chesapeake.
+Rhino Rides LLC is a veteran-owned mobile auto detailing and ceramic coating business based in Chesapeake, Virginia. We serve Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, Suffolk, and portions of North Carolina. We come to your driveway, work lot, or apartment lot. You can also drop your vehicle off at our garage in Chesapeake.
 
 ## 2. Our policies
 
@@ -127,7 +127,7 @@ Call or text 757.276.1298 or email rhinoridesllc@gmail.com. We take calls every 
 ## Booking
 
 - You can request an appointment through the booking forms on our website, by phone, or by email. We confirm every request with you before it is scheduled.
-- Please send the service address when you book. We serve Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, and portions of North Carolina, and we will confirm we can reach you.
+- Please send the service address when you book. We serve Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, Suffolk, and portions of North Carolina, and we will confirm we can reach you.
 - Please tell us when you book about anything that takes extra time, such as heavy sand, pet hair, stains, or odors, so the time on the schedule is honest.
 - We take calls every day, 8 am to 8 pm. Detailing appointments are currently on Saturdays and Sundays, 8 am to 8 pm.
 
@@ -441,7 +441,7 @@ function parseLegalSource(source) {
 		blocks
 	};
 }
-// node_modules/.nitro/vite/services/ssr/assets/router-DCdKXT0_.js
+// node_modules/.nitro/vite/services/ssr/assets/router-BwQ-0vu2.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var __defProp = Object.defineProperty;
@@ -973,7 +973,7 @@ var REVIEWS = [
 var FAQS = [
 	{
 		q: "Where do you come to the car?",
-		a: "Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, and portions of North Carolina. Home, work, or an apartment lot. Send the address when you book and we will confirm we can reach it."
+		a: "Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, Suffolk, and portions of North Carolina. Home, work, or an apartment lot. Send the address when you book and we will confirm we can reach it."
 	},
 	{
 		q: "How do I pick a vehicle size?",
@@ -2166,6 +2166,10 @@ var localBusinessJsonLd = {
 					name: "Hampton"
 				},
 				{
+					"@type": "City",
+					name: "Suffolk"
+				},
+				{
 					"@type": "AdministrativeArea",
 					name: "North Carolina"
 				}
@@ -2323,6 +2327,7 @@ var business=${JSON.stringify({
 			"Norfolk",
 			"Portsmouth",
 			"Hampton",
+			"Suffolk",
 			"Portions of North Carolina"
 		]
 	})};
@@ -2452,7 +2457,7 @@ var Route$9 = createRootRoute({
 		] })]
 	})
 });
-var $$splitComponentImporter$8 = () => import("./routes-CdlbcPQa.mjs");
+var $$splitComponentImporter$8 = () => import("./routes-BSWNYP6b.mjs");
 var Route$8 = createFileRoute("/")({
 	component: lazyRouteComponent($$splitComponentImporter$8, "component"),
 	head: () => ({
@@ -2468,7 +2473,7 @@ var Route$8 = createFileRoute("/")({
 			},
 			{
 				property: "og:description",
-				content: "Veteran-owned mobile detailing and ceramic coating in Chesapeake, Virginia Beach, Norfolk, Portsmouth, and Hampton."
+				content: "Veteran-owned mobile detailing and ceramic coating in Chesapeake, Virginia Beach, Norfolk, Portsmouth, Hampton, and Suffolk."
 			},
 			{
 				property: "og:url",
@@ -2489,7 +2494,7 @@ var Route$8 = createFileRoute("/")({
 		}]
 	})
 });
-var $$splitComponentImporter$7 = () => import("./about-Ca_wD3Z1.mjs");
+var $$splitComponentImporter$7 = () => import("./about-C0-tE-1p.mjs");
 var Route$7 = createFileRoute("/about")({
 	component: lazyRouteComponent($$splitComponentImporter$7, "component"),
 	head: () => ({
@@ -2503,7 +2508,7 @@ var Route$7 = createFileRoute("/about")({
 		}]
 	})
 });
-var $$splitComponentImporter$6 = () => import("./contact-BYD2_sEA.mjs");
+var $$splitComponentImporter$6 = () => import("./contact-DccLEXlY.mjs");
 var Route$6 = createFileRoute("/contact")({
 	component: lazyRouteComponent($$splitComponentImporter$6, "component"),
 	head: () => ({
@@ -2518,7 +2523,7 @@ var Route$6 = createFileRoute("/contact")({
 	})
 });
 var page$5 = LEGAL_PAGES.terms;
-var $$splitComponentImporter$5 = () => import("./terms-Crt5zIEE.mjs");
+var $$splitComponentImporter$5 = () => import("./terms-Da4Vofdl.mjs");
 var Route$5 = createFileRoute("/terms")({
 	component: lazyRouteComponent($$splitComponentImporter$5, "component"),
 	head: () => ({
@@ -2533,7 +2538,7 @@ var Route$5 = createFileRoute("/terms")({
 	})
 });
 var page$4 = LEGAL_PAGES.policies;
-var $$splitComponentImporter$4 = () => import("./policies-4X2WlT22.mjs");
+var $$splitComponentImporter$4 = () => import("./policies-CxIVgZYz.mjs");
 var Route$4 = createFileRoute("/policies/")({
 	component: lazyRouteComponent($$splitComponentImporter$4, "component"),
 	head: () => ({
@@ -2548,7 +2553,7 @@ var Route$4 = createFileRoute("/policies/")({
 	})
 });
 var page$3 = LEGAL_PAGES["booking-cancellation"];
-var $$splitComponentImporter$3 = () => import("./booking-cancellation-DJqNFN_8.mjs");
+var $$splitComponentImporter$3 = () => import("./booking-cancellation-oVt17jy5.mjs");
 var Route$3 = createFileRoute("/policies/booking-cancellation")({
 	component: lazyRouteComponent($$splitComponentImporter$3, "component"),
 	head: () => ({
@@ -2563,7 +2568,7 @@ var Route$3 = createFileRoute("/policies/booking-cancellation")({
 	})
 });
 var page$2 = LEGAL_PAGES["ceramic-coating"];
-var $$splitComponentImporter$2 = () => import("./ceramic-coating-D7o9QAUQ.mjs");
+var $$splitComponentImporter$2 = () => import("./ceramic-coating-BhL7ZfwG.mjs");
 var Route$2 = createFileRoute("/policies/ceramic-coating")({
 	component: lazyRouteComponent($$splitComponentImporter$2, "component"),
 	head: () => ({
@@ -2578,7 +2583,7 @@ var Route$2 = createFileRoute("/policies/ceramic-coating")({
 	})
 });
 var page$1 = LEGAL_PAGES.privacy;
-var $$splitComponentImporter$1 = () => import("./privacy-BZf5Uuf-.mjs");
+var $$splitComponentImporter$1 = () => import("./privacy-DAmaWLsW.mjs");
 var Route$1 = createFileRoute("/policies/privacy")({
 	component: lazyRouteComponent($$splitComponentImporter$1, "component"),
 	head: () => ({
@@ -2593,7 +2598,7 @@ var Route$1 = createFileRoute("/policies/privacy")({
 	})
 });
 var page = LEGAL_PAGES["service-satisfaction"];
-var $$splitComponentImporter = () => import("./service-satisfaction-Bhn1M5u5.mjs");
+var $$splitComponentImporter = () => import("./service-satisfaction-iw-QoNoF.mjs");
 var Route = createFileRoute("/policies/service-satisfaction")({
 	component: lazyRouteComponent($$splitComponentImporter, "component"),
 	head: () => ({
